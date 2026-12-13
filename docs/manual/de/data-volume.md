@@ -10,7 +10,7 @@ keywords:
   - WLAN
   - Senderate
 last_update:
-  date: 2026-10-25
+  date: 2026-12-13
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -28,7 +28,7 @@ Mit der Gruppe **Gerät** sendet die App die Summen für heute und den Monat auc
 
 ## Wie die App zählt
 
-Die App zählt jede Nachricht, die sie mit optiCLOUD austauscht, mit ihrer Größe. Für Verschlüsselung und Netzwerkprotokolle rechnet sie pro Nachricht einen festen Zuschlag dazu. Das Ergebnis ist eine Schätzung: Dein Mobilfunkanbieter rechnet anders und kann auf einen etwas anderen Wert kommen. Andere Apps zählen nicht mit.
+Die App zählt jede Nachricht, die sie mit optiCLOUD austauscht, mit ihrer Größe. Für Verschlüsselung und Netzwerkprotokolle rechnet sie pro Nachricht einen festen Zuschlag dazu. Das Ergebnis ist eine Schätzung: Dein Mobilfunkanbieter rechnet anders und kann auf einen etwas anderen Wert kommen. Andere Apps zählen nicht mit, und gezählt wird nur, solange die App aktiv ist.
 
 Die Zähler gelten pro Tag in der Ortszeit des Telefons. Welches Netz gilt, entscheidet iOS im Moment der Nachricht.
 
