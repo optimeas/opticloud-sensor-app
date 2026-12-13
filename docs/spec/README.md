@@ -18,7 +18,7 @@ This directory is the master for the behavior of optiCLOUD Sensor. The iOS app a
 | [journal.md](journal.md) | Journal entries as notes, the quick note | Draft |
 | [whats-new.md](whats-new.md) | Welcome screen, what is new after an update, version history | Draft |
 | [vectors/](vectors/) | Test vectors shared by both apps | Draft |
-| [tools/](tools/) | Scripts that check data exported from optiCLOUD | Draft |
+| [tools/](tools/) | Scripts that check data exported from optiCLOUD, and a check of a server against the interfaces of the app | Draft |
 
 Planned, not yet written:
 
@@ -30,6 +30,16 @@ Planned, not yet written:
 - Time stamps are whole milliseconds since 1970-01-01T00:00:00Z.
 - Payloads are JSON encoded as UTF-8 without a byte order mark.
 - Each document ends with its open points. An open point is not yet part of the specification.
+
+## Checking a server
+
+[`tools/check-server.py`](tools/check-server.py) goes through the steps of the app against an optiCLOUD server: sign-in, project, device, binding, favorites, a note, renewing the session, and the device connection over MQTT. It then reads back what it sent, because a server can acknowledge data that it does not store. It needs Python 3.9 or newer and nothing else, so it also runs on a build server; it creates a device for the check and deletes it at the end.
+
+```bash
+python3 docs/spec/tools/check-server.py https://opticloud.example.com user@example.com --tenant "Example"
+```
+
+Run it against every new version of optiCLOUD before the apps are used with it.
 
 ## Test vectors
 
