@@ -15,7 +15,7 @@ Done:
 Still to do in App Store Connect:
 
 1. **Test Information:** the beta app description and the feedback e-mail address for each language, the privacy policy URL, and optionally the marketing URL.
-2. **Beta App Review Information:** a contact person with name, phone, and e-mail, and the sign-in for the review: an optiCLOUD account on a server the reviewers can reach, with a tenant and a project in which it may create a device. Enter the address of the server, the e-mail address, and the password, and add the review notes below.
+2. **Beta App Review Information:** a contact person with name, phone, and e-mail, and the sign-in for the review: an optiCLOUD account on a server the reviewers can reach, with a tenant and a project in which it may create a device. For the review there is a prepared device with a demo dashboard set as its default dashboard; the review notes ask the reviewers to pick it. Enter the address of the server, the e-mail address, and the password, and add the review notes below.
 3. **External group:** create a group, add the build, and submit it for Beta App Review. The first build of each version is reviewed; later builds of the same version usually go out without a new review.
 4. **Public link:** after the review, switch on the public link of the group and, if wanted, limit the number of testers.
 
@@ -133,7 +133,11 @@ English only; entered under **Beta App Review Information → Review Notes**, wi
 
 > optiCLOUD Sensor is the companion app of optiCLOUD, the IoT platform of optiMEAS. It sends sensor values of the phone to a device in optiCLOUD.
 >
-> To test: on the start screen, tap Sign In, enter the server address, e-mail address, and password given in the sign-in fields, pick the tenant and the project, and create a new device or pick an existing one. Then tap Start Sending on the Live tab. The values appear in the optiCLOUD web application at the same address, signed in with the same account.
+> To test: on the start screen, tap Sign In. The server address https://dashboard.opticloud.io is already filled in; enter the e-mail address and password given in the sign-in fields. Pick the tenant "App Review" and its project, and then pick the existing device "App Review iPhone" instead of creating a new one. Then tap Start Sending on the Live tab.
+>
+> The tab Favorites opens the dashboard "optiCLOUD Sensor – Demo", which shows the values of this device: an overview with a map and gauges, and pages for motion, location, environment, and the device. The same dashboard is in the optiCLOUD web application at the same address, signed in with the same account.
+>
+> The device can be bound to one phone at a time. On a second phone the app shows it as bound to another phone; it can be taken over there after a confirmation.
 >
 > Background location: the app uses the location background mode only while the user has switched sending on and has selected location as a sensor. The location is a measured value that is sent to the user's own optiCLOUD device; it is also what keeps the other selected sensors sending with the screen locked. The app asks for "Always" only after "While Using the App" and explains why in the permission text. Sending stops with the Stop Sending button, the Stop button of the Live Activity, or the control in Control Center.
 >

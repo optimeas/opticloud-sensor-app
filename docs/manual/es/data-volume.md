@@ -10,7 +10,7 @@ keywords:
   - Wi-Fi
   - frecuencia de envío
 last_update:
-  date: 2026-10-25
+  date: 2026-12-13
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -28,7 +28,7 @@ Con el grupo **Dispositivo**, la app envía también a optiCLOUD los totales de 
 
 ## Cómo cuenta la app
 
-La app cuenta cada mensaje que intercambia con optiCLOUD con su tamaño. Por el cifrado y los protocolos de red, añade un recargo fijo por mensaje. El resultado es una estimación: tu operador de telefonía móvil calcula de otra forma y puede llegar a un valor algo distinto. Lo que usan otras apps no se cuenta.
+La app cuenta cada mensaje que intercambia con optiCLOUD con su tamaño. Por el cifrado y los protocolos de red, añade un recargo fijo por mensaje. El resultado es una estimación: tu operador de telefonía móvil calcula de otra forma y puede llegar a un valor algo distinto. Lo que usan otras apps no se cuenta, y la app solo cuenta mientras está activa.
 
 Los contadores se aplican por día, en la hora local del teléfono. Qué red cuenta lo decide iOS en el momento del mensaje.
 
