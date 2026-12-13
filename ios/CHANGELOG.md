@@ -2,6 +2,12 @@
 
 Every version of the iOS app, newest first, in the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The app shows the same changes in its version history (`OptiCloudSensor/WhatsNew/ReleaseNotes.swift`), and the user manual on the page [What's New](../docs/manual/en/whats-new.md). A change to one goes into all three. The behavior of the screens is in [docs/spec/whats-new.md](../docs/spec/whats-new.md).
 
+## 1.0.0 – 2026-12-13
+
+### Changed
+
+- The first version for public testing. The functions are the same as in version 0.9.0.
+
 ## 0.9.0 – 2026-10-28
 
 ### Added

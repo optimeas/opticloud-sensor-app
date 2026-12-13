@@ -7160,6 +7160,35 @@
         }
       }
     },
+    "The first version for public testing. The functions are the same as in version 0.9.0." : {
+      "comment" : "Change in version 1.0",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die erste Version für öffentliche Tests. Die Funktionen sind dieselben wie in Version 0.9.0."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La première version pour les tests publics. Les fonctions sont les mêmes que dans la version 0.9.0."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La prima versione per i test pubblici. Le funzioni sono le stesse della versione 0.9.0."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La primera versión para pruebas públicas. Las funciones son las mismas que en la versión 0.9.0."
+          }
+        }
+      }
+    },
     "The license of the tenant allows no further device." : {
       "localizations" : {
         "de" : {
