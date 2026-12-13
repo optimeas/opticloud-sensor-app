@@ -10,7 +10,7 @@ keywords:
   - historique des modifications
   - bienvenue
 last_update:
-  date: 2026-10-28
+  date: 2026-12-13
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH et optiMEAS Switzerland GmbH
@@ -25,6 +25,12 @@ Cette page liste toutes les versions de l’app pour iOS, la plus récente en pr
 - Au premier démarrage, l’app vous accueille avec un **écran de bienvenue**. Il montre en quelques points ce que fait l’app. **Commencer** vous mène à la connexion.
 - Après une mise à jour, l’app affiche une fois **Nouveautés d’optiCLOUD Sensor** avec les principales nouveautés de la version. Si vous avez sauté des versions, elle montre celles de chaque version depuis la dernière que vous avez vue. **Continuer** ferme l’écran. Les nouveaux builds de la même version ne l’affichent plus.
 - Vous trouvez les deux écrans à tout moment sous **Réglages** → **À propos d’optiCLOUD Sensor** : **Bienvenue** et **Historique des versions**. Dans l’historique, chaque modification est marquée comme nouvelle (✦), améliorée (↑) ou corrigée (clé).
+
+## Version 1.0.0
+
+13 décembre 2026
+
+- **Nouveau :** la première version pour les tests publics. Les fonctions sont les mêmes que dans la version 0.9.0.
 
 ## Version 0.9.0
 

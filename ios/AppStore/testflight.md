@@ -65,7 +65,7 @@ Necesitas una cuenta de optiCLOUD con permiso para crear dispositivos. La app in
 
 Además en la app: notas rápidas con un toque o con Siri, tus Dashboards y favoritos en una pestaña, una Actividad en Vivo en la pantalla bloqueada mientras envía y un control para el centro de control. La app es de código abierto con licencia MIT.
 
-## What to test – version 0.9.0
+## What to test – version 1.0.0
 
 ### English
 

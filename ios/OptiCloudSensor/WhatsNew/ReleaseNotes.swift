@@ -40,6 +40,13 @@ enum ReleaseNotes {
 
     static let all: [Release] = [
         Release(
+            version: "1.0.0", build: nil, date: day(2026, 12, 13),
+            highlights: [],
+            changes: [
+                Change(.new, LocalizedStringResource("The first version for public testing. The functions are the same as in version 0.9.0.", comment: "Change in version 1.0")),
+            ]
+        ),
+        Release(
             version: "0.9.0", build: nil, date: day(2026, 10, 28),
             highlights: [
                 Highlight(
