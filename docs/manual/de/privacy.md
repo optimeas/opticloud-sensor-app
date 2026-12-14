@@ -11,7 +11,7 @@ keywords:
   - Access Token
   - Schlüsselbund
 last_update:
-  date: 2026-10-26
+  date: 2026-12-14
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -24,7 +24,7 @@ Die App misst Dinge, die viel über dich verraten können: wo du bist, wie du di
 ## Das Wichtigste
 
 - Die App sendet nur an den optiCLOUD-Server, den du bei der Anmeldung angibst, und dort nur an das Gerät, das du gewählt hast.
-- Sie sendet nur, solange du das Senden eingeschaltet hast, und nur die Sensoren, die du gewählt hast.
+- Sie sendet Sensorwerte nur, solange du das Senden eingeschaltet hast, und nur die Sensoren, die du gewählt hast. Notizen gehen an optiCLOUD, wenn du sie sicherst.
 - Sie enthält keine Werbung, keine Analyse- oder Tracking-Dienste und spricht mit keinem anderen Dienst.
 - Sie nimmt keinen Ton auf. Vom Mikrofon nutzt sie nur die Lautstärke.
 - Sie speichert dein Passwort nicht.
@@ -38,6 +38,8 @@ Die App misst Dinge, die viel über dich verraten können: wo du bist, wie du di
 | Antworten auf Befehle | Wenn optiCLOUD einen Befehl schickt |
 | Werte, die du im Tab Diagnose von Hand sendest | Wenn du sie sendest |
 | E-Mail-Adresse und Passwort | Nur bei der Anmeldung, um dich anzumelden |
+| Notizen: Titel, Text, Status, Priorität, der Zeitpunkt des Sicherns und, wenn du den Standort erlaubt hast, die Position | Wenn du eine Notiz sicherst; ohne Netz oder Anmeldung sobald wie möglich danach |
+| Eine Kennung dieser Installation, als Attribut des Geräts | Wenn du das Gerät wählst oder übernimmst; sie bindet das Gerät an dieses Telefon |
 
 In optiCLOUD gehören diese Daten zum Gerät in deinem Tenant. Wer sie dort sehen kann, regeln die Rechte in deinem Tenant. Denk daran, besonders beim Standort: Alle, die das Gerät in optiCLOUD sehen dürfen, sehen auch, wo das Telefon war.
 
