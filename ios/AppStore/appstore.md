@@ -13,6 +13,24 @@ Limits of App Store Connect: name and subtitle 30 characters, promotional text 1
 | Marketing URL | `https://www.optimeas.ch` |
 | Copyright | 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH |
 
+## Screenshots
+
+In [`screenshots/`](screenshots/), in English and German; French, Italian, and Spanish show the English ones. App Store Connect requires the size of the medium display (6.1" and 6.3"): the files in `screenshots/<language>/6.3-inch/`, 1206 × 2622 pixels, JPEG without alpha channel. The PNG files beside them are the originals for the 6.9" display, 1320 × 2868 pixels. All were taken in the tenant for the review.
+
+| No. | Screen | Taken on |
+| --- | --- | --- |
+| 01 | Welcome | Simulator |
+| 02 | Live tab while sending | iPhone |
+| 03 | Sensor selection | iPhone |
+| 04 | Demo dashboard | iPhone |
+| 05 | Quick note | Simulator |
+| 06 | Favorites | Simulator |
+| 07 | Lock Screen with the Live Activity | iPhone |
+
+## Age rating
+
+4+ in App Store Connect. All questions are answered with no, except "shared location": the position the app sends is visible in optiCLOUD to everyone who may see the device.
+
 ## English
 
 **Subtitle:** Your iPhone as an IoT sensor
