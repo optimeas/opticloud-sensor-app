@@ -11,7 +11,7 @@ keywords:
   - Access Token
   - portachiavi
 last_update:
-  date: 2026-10-26
+  date: 2026-12-14
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -24,7 +24,7 @@ L’app misura cose che possono rivelare molto di te: dove sei, come ti muovi, q
 ## L’essenziale
 
 - L’app invia solo al server optiCLOUD che indichi all’accesso, e lì solo al dispositivo che hai scelto.
-- Invia solo finché hai attivato l’invio, e solo i sensori che hai selezionato.
+- Invia valori dei sensori solo finché hai attivato l’invio, e solo i sensori che hai selezionato. Le note vanno a optiCLOUD quando le salvi.
 - Non contiene pubblicità né servizi di analisi o di tracciamento e non comunica con nessun altro servizio.
 - Non registra audio. Del microfono usa solo il volume.
 - Non salva la tua password.
@@ -38,6 +38,8 @@ L’app misura cose che possono rivelare molto di te: dove sei, come ti muovi, q
 | Risposte ai comandi | Quando optiCLOUD invia un comando |
 | Valori che invii a mano nel tab Diagnostica | Quando li invii |
 | Indirizzo e-mail e password | Solo all’accesso, per autenticarti |
+| Note: titolo, testo, stato, priorità, il momento del salvataggio e, se hai consentito la posizione, la posizione | Quando salvi una nota; senza rete o senza accesso, appena possibile dopo |
+| Un identificativo di questa installazione, come attributo del dispositivo | Quando scegli o rilevi il dispositivo; collega il dispositivo a questo telefono |
 
 In optiCLOUD questi dati appartengono al dispositivo nel tuo tenant. Chi può vederli lì lo stabiliscono le autorizzazioni nel tuo tenant. Tienilo presente, soprattutto per la posizione: tutti coloro che possono vedere il dispositivo in optiCLOUD vedono anche dove è stato il telefono.
 

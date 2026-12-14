@@ -11,7 +11,7 @@ keywords:
   - access token
   - keychain
 last_update:
-  date: 2026-10-26
+  date: 2026-12-14
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -24,7 +24,7 @@ The app measures things that can reveal a lot about you: where you are, how you 
 ## The essentials
 
 - The app sends only to the optiCLOUD server you enter when signing in, and there only to the device you chose.
-- It sends only while you have switched sending on, and only the sensors you selected.
+- It sends sensor values only while you have switched sending on, and only the sensors you selected. Notes go to optiCLOUD when you save them.
 - It contains no advertising and no analytics or tracking services, and talks to no other service.
 - It records no audio. From the microphone it uses only the loudness.
 - It does not store your password.
@@ -38,6 +38,8 @@ The app measures things that can reveal a lot about you: where you are, how you 
 | Answers to commands | When optiCLOUD sends a command |
 | Values you send by hand on the Diagnosis tab | When you send them |
 | E-mail address and password | Only when signing in, to sign you in |
+| Notes: title, text, status, priority, the time of saving and, if you allowed location, the position | When you save a note; without a network or sign-in, as soon as possible after that |
+| An identifier of this installation, as an attribute of the device | When you pick or take over the device; it binds the device to this phone |
 
 In optiCLOUD this data belongs to the device in your tenant. Who can see it there is governed by the permissions in your tenant. Keep this in mind, especially for location: everyone who may see the device in optiCLOUD also sees where the phone was.
 

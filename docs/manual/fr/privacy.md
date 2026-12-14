@@ -11,7 +11,7 @@ keywords:
   - Access Token
   - trousseau
 last_update:
-  date: 2026-10-26
+  date: 2026-12-14
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -24,7 +24,7 @@ L’app mesure des choses qui peuvent en dire beaucoup sur vous : où vous êtes
 ## L’essentiel
 
 - L’app n’envoie qu’au serveur optiCLOUD que vous indiquez lors de la connexion, et là uniquement à l’appareil que vous avez choisi.
-- Elle n’envoie que tant que vous avez activé l’envoi, et uniquement les capteurs que vous avez sélectionnés.
+- Elle n’envoie de valeurs de capteurs que tant que vous avez activé l’envoi, et uniquement les capteurs que vous avez sélectionnés. Les notes partent vers optiCLOUD quand vous les enregistrez.
 - Elle ne contient ni publicité ni service d’analyse ou de suivi, et ne communique avec aucun autre service.
 - Elle n’enregistre aucun son. Du micro, elle n’utilise que le volume sonore.
 - Elle n’enregistre pas votre mot de passe.
@@ -38,6 +38,8 @@ L’app mesure des choses qui peuvent en dire beaucoup sur vous : où vous êtes
 | Réponses aux commandes | Quand optiCLOUD envoie une commande |
 | Valeurs que vous envoyez à la main dans l’onglet Diagnostic | Quand vous les envoyez |
 | Adresse e-mail et mot de passe | Uniquement lors de la connexion, pour vous connecter |
+| Notes : titre, texte, statut, priorité, l’heure de l’enregistrement et, si vous avez autorisé la localisation, la position | Quand vous enregistrez une note ; sans réseau ou sans connexion, dès que possible ensuite |
+| Un identifiant de cette installation, comme attribut de l’appareil | Quand vous choisissez ou reprenez l’appareil ; il lie l’appareil à ce téléphone |
 
 Dans optiCLOUD, ces données appartiennent à l’appareil de votre Tenant. Qui peut les y voir est déterminé par les droits de votre Tenant. Pensez-y, en particulier pour la localisation : toutes les personnes autorisées à voir l’appareil dans optiCLOUD voient aussi où le téléphone s’est trouvé.
 

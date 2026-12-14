@@ -11,7 +11,7 @@ keywords:
   - Access Token
   - llavero
 last_update:
-  date: 2026-10-26
+  date: 2026-12-14
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -24,7 +24,7 @@ La app mide cosas que pueden revelar mucho sobre ti: dónde estás, cómo te mue
 ## Lo más importante
 
 - La app solo envía al servidor de optiCLOUD que indicas al iniciar sesión, y allí solo al dispositivo que has elegido.
-- Solo envía mientras tienes el envío activado, y solo los sensores que has seleccionado.
+- Solo envía valores de sensores mientras tienes el envío activado, y solo los sensores que has seleccionado. Las notas van a optiCLOUD cuando las guardas.
 - No contiene publicidad ni servicios de análisis o de seguimiento, y no se comunica con ningún otro servicio.
 - No graba sonido. Del micrófono solo usa el volumen.
 - No guarda tu contraseña.
@@ -38,6 +38,8 @@ La app mide cosas que pueden revelar mucho sobre ti: dónde estás, cómo te mue
 | Respuestas a comandos | Cuando optiCLOUD envía un comando |
 | Valores que envías a mano en la pestaña Diagnóstico | Cuando los envías |
 | Correo electrónico y contraseña | Solo al iniciar sesión, para identificarte |
+| Notas: título, texto, estado, prioridad, el momento de guardarlas y, si has permitido la ubicación, la posición | Cuando guardas una nota; sin red o sin sesión, en cuanto sea posible después |
+| Un identificador de esta instalación, como atributo del dispositivo | Cuando eliges o tomas el dispositivo; vincula el dispositivo a este teléfono |
 
 En optiCLOUD, estos datos pertenecen al dispositivo de tu Tenant. Quién puede verlos allí lo determinan los permisos de tu Tenant. Tenlo en cuenta, sobre todo con la ubicación: todos los que pueden ver el dispositivo en optiCLOUD ven también dónde ha estado el teléfono.
 
