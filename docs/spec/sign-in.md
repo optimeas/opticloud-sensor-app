@@ -149,7 +149,7 @@ A device in optiCLOUD belongs to one phone. A new phone is always a new device. 
 
 - On its first start the app creates a random UUID, the **installation identifier**, written in lower case with hyphens, and stores it in the Keychain or Keystore-backed storage.
 - The binding is the shared attribute **`sensorAppInstallation`** of the device. Its value is the installation identifier of the phone the device belongs to.
-- The app writes it through the user's session with `POST /api/plugins/telemetry/DEVICE/<deviceId>/attributes/SHARED_SCOPE` and the body `{ "sensorAppInstallation": "<installation identifier>" }`.
+- The app writes it through the user's session to `/api/plugins/telemetry/DEVICE/<deviceId>/attributes/SHARED_SCOPE` with the body `{ "sensorAppInstallation": "<installation identifier>" }`. optiCLOUD creates a shared attribute with `POST` and answers 400 "Attribute already exists" when the key exists; it changes one with `PUT` and answers 400 "Attributes do not exist!" when the key is missing. So the app first reads the shared attributes, then uses `PUT` for the keys that exist and `POST` for the others. This holds for every shared attribute the app writes, also `dashboard` (see [onboarding.md](onboarding.md)). Checked on the development server on 2026-12-15: taking over a device with `POST` alone failed with 400.
 - The app reads it with `GET /api/plugins/telemetry/DEVICE/<deviceId>/values/attributes/SHARED_SCOPE`. The answer is a list of `{ "key", "value", "lastUpdateTs" }`.
 
 Rules:

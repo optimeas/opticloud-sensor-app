@@ -315,10 +315,21 @@ public actor OptiCloudClient {
         try await authorized("GET", "/api/plugins/telemetry/DEVICE/\(deviceId)/values/attributes/SHARED_SCOPE")
     }
 
+    /// Writes shared attributes (see `docs/spec/sign-in.md`, Binding). optiCLOUD creates keys with POST and refuses
+    /// one that exists; it changes keys with PUT and refuses one that is missing. So the client reads the keys first,
+    /// then changes the existing ones and creates the new ones.
     public func setSharedAttributes(deviceId: String, _ attributes: [String: JSONValue]) async throws {
-        let _: Empty = try await authorized(
-            "POST", "/api/plugins/telemetry/DEVICE/\(deviceId)/attributes/SHARED_SCOPE", body: attributes
-        )
+        guard !attributes.isEmpty else { return }
+        let path = "/api/plugins/telemetry/DEVICE/\(deviceId)/attributes/SHARED_SCOPE"
+        let existing = Set(try await sharedAttributes(deviceId: deviceId).map(\.key))
+        let changed = attributes.filter { existing.contains($0.key) }
+        let added = attributes.filter { !existing.contains($0.key) }
+        if !changed.isEmpty {
+            let _: Empty = try await authorized("PUT", path, body: changed)
+        }
+        if !added.isEmpty {
+            let _: Empty = try await authorized("POST", path, body: added)
+        }
     }
 
     // MARK: Requests

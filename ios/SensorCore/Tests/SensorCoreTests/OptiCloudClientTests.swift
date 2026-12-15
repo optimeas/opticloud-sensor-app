@@ -307,6 +307,7 @@ struct OptiCloudClientTests {
             .init(status: 200, body: #"[{"id":{"id":"root"},"name":"Root","children":[{"id":{"id":"p1"},"name":"Main","children":[]}]}]"#),
             .init(status: 200, body: #"{"credentialsType":"ACCESS_TOKEN","credentialsId":"device-token","enabled":true}"#),
             .init(status: 200, body: #"[{"key":"sensorAppInstallation","value":"abc","lastUpdateTs":1760000000000}]"#),
+            .init(status: 200, body: #"[{"key":"sensorAppInstallation","value":"abc","lastUpdateTs":1760000000000}]"#),
             .init(status: 200, body: ""),
         ])
         let client = OptiCloudClient(
@@ -321,6 +322,27 @@ struct OptiCloudClientTests {
         #expect(attributes.first?.value == .string("abc"))
         try await client.setSharedAttributes(deviceId: "d1", ["sensorAppInstallation": .string("abc")])
         #expect(transport.requests.last?.url?.path() == "/api/plugins/telemetry/DEVICE/d1/attributes/SHARED_SCOPE")
+        #expect(transport.requests.last?.httpMethod == "PUT")
+    }
+
+    /// optiCLOUD refuses POST for a key that exists and PUT for a key that is missing (see `docs/spec/sign-in.md`).
+    @Test func sharedAttributesChangeExistingKeysAndCreateNewOnes() async throws {
+        let transport = MockTransport([
+            .init(status: 200, body: #"[{"key":"sensorAppInstallation","value":"other","lastUpdateTs":1760000000000}]"#),
+            .init(status: 204, body: ""),
+            .init(status: 200, body: ""),
+        ])
+        let client = OptiCloudClient(
+            address: address, tokens: TokenPair(token: validToken, refreshToken: "r"), transport: transport, now: { now }
+        )
+        try await client.setSharedAttributes(deviceId: "d1", ["sensorAppInstallation": .string("mine"), "dashboard": .string("x")])
+        let requests = transport.requests
+        #expect(requests.count == 3)
+        #expect(requests[0].httpMethod == "GET")
+        #expect(requests[1].httpMethod == "PUT")
+        #expect(try body(of: requests[1]) == .object(["sensorAppInstallation": .string("mine")]))
+        #expect(requests[2].httpMethod == "POST")
+        #expect(try body(of: requests[2]) == .object(["dashboard": .string("x")]))
     }
 }
 
@@ -361,20 +383,23 @@ struct OnboardingClientTests {
         let transport = MockTransport([
             .init(status: 200, body: #"{"descriptor":{"defaultConfig":"{\"showTitle\":true,\"settings\":{\"units\":\"m\"}}"}}"#),
             .init(status: 200, body: #"{"id":{"id":"dash1","entityType":"DASHBOARD"}}"#),
+            .init(status: 200, body: #"[{"key":"sensorAppInstallation","value":"abc","lastUpdateTs":1760000000000}]"#),
             .init(status: 200, body: ""),
         ])
         let client = OptiCloudClient(address: address, tokens: TokenPair(token: token, refreshToken: "r"), transport: transport)
         let id = try await client.createDashboard(fromTemplate: template, deviceId: "dev1", deviceName: "iPhone Anna")
         #expect(id == "dash1")
         let requests = transport.requests
-        #expect(requests.count == 3)
+        #expect(requests.count == 4)
         #expect(requests[0].url?.path() == "/api/widgetDescriptor")
         #expect(requests[0].url?.query()?.contains("bundleAlias=cards") == true)
         #expect(requests[1].url?.path() == "/api/dashboard")
         let created = try body(of: requests[1])
         #expect(created.jsonText.contains(#""id":"dev1""#))
         #expect(created.jsonText.contains(#""showTitle":true"#))
-        #expect(requests[2].url?.path() == "/api/plugins/telemetry/DEVICE/dev1/attributes/SHARED_SCOPE")
-        #expect(try body(of: requests[2]) == .object(["dashboard": .string("dash1")]))
+        #expect(requests[2].url?.path() == "/api/plugins/telemetry/DEVICE/dev1/values/attributes/SHARED_SCOPE")
+        #expect(requests[3].url?.path() == "/api/plugins/telemetry/DEVICE/dev1/attributes/SHARED_SCOPE")
+        #expect(requests[3].httpMethod == "POST")
+        #expect(try body(of: requests[3]) == .object(["dashboard": .string("dash1")]))
     }
 }
