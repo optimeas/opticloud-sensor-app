@@ -31,6 +31,8 @@ Diese Seite listet alle Versionen der App für iOS, die neueste zuerst.
 15. Dezember 2026
 
 - **Neu:** Wenn du ein Gerät anlegst, legt die App dazu ein Dashboard in optiCLOUD an und macht es zum Standard-Dashboard. Ein Schalter im Formular schaltet das aus.
+- **Verbessert:** Das Standard-Dashboard eines Geräts erscheint im Tab Favoriten, sobald du das Gerät wählst, noch bevor das Telefon sendet.
+- **Behoben:** Ein Gerät zu übernehmen, das an ein anderes Telefon gebunden ist, scheiterte mit HTTP 400. Das funktioniert jetzt.
 
 ## Version 1.0.0
 

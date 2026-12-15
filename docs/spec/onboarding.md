@@ -85,7 +85,9 @@ The app creates the dashboard like this:
 3. It sets `title` and `name` to "optiCLOUD Sensor – " followed by the name of the device.
 4. It completes the configuration of every widget with the defaults of its widget type, see [Defaults of the widgets](#defaults-of-the-widgets).
 5. It creates the dashboard with `POST /api/dashboard`. The server puts it into the project of the session and answers with the dashboard; its identifier is `id.id`.
-6. It sets the shared attribute `dashboard` of the device to the identifier of the new dashboard. The app then shows it as the default dashboard in the tab Favorites (see [favorites.md](favorites.md)).
+6. It sets the shared attribute `dashboard` of the device to the identifier of the new dashboard, with `POST` or `PUT` as described in [sign-in.md](sign-in.md#binding-to-the-phone). The app then shows it as the default dashboard in the tab Favorites (see [favorites.md](favorites.md)).
+
+After a device is picked or created, the app reads its shared attributes once with `GET /api/plugins/telemetry/DEVICE/<device id>/values/attributes/SHARED_SCOPE` and applies `sendRate`, `sensors`, and `dashboard` as if they came over the connection. So the default dashboard shows before the phone connects for the first time.
 
 If one of the steps 4 to 6 fails, the device stays and is used; the app says that the dashboard could not be created. A dashboard that was created in step 5 stays as well. The test vectors are in [`dashboard-template.json`](vectors/dashboard-template.json).
 

@@ -8,6 +8,14 @@ Every version of the iOS app, newest first, in the format of [Keep a Changelog](
 
 - When you create a device, the app also creates a dashboard for it in optiCLOUD from a template and makes it the default dashboard. A switch in the form turns this off.
 
+### Changed
+
+- The default dashboard of a device shows in the tab Favorites right after you pick the device, before the phone sends.
+
+### Fixed
+
+- Taking over a device that is bound to another phone failed with HTTP 400. It works now.
+
 ## 1.0.0 – 2026-12-13
 
 ### Changed

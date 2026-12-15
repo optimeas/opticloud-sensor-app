@@ -31,6 +31,8 @@ Questa pagina elenca tutte le versioni dell’app per iOS, la più recente per p
 15 dicembre 2026
 
 - **Nuovo:** quando crei un dispositivo, l’app crea anche un Dashboard in optiCLOUD e lo rende il Dashboard predefinito. Un interruttore nel modulo lo disattiva.
+- **Migliorato:** Il Dashboard predefinito di un dispositivo compare nella scheda Preferiti appena scegli il dispositivo, prima ancora che il telefono invii.
+- **Corretto:** Rilevare un dispositivo collegato a un altro telefono non riusciva con HTTP 400. Ora funziona.
 
 ## Versione 1.0.0
 

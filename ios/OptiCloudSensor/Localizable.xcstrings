@@ -7128,6 +7128,35 @@
         }
       }
     },
+    "Taking over a device that is bound to another phone failed with HTTP 400. It works now." : {
+      "comment" : "Change in version 1.1",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Gerät zu übernehmen, das an ein anderes Telefon gebunden ist, scheiterte mit HTTP 400. Das funktioniert jetzt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre un appareil lié à un autre téléphone échouait avec HTTP 400. Cela fonctionne maintenant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rilevare un dispositivo collegato a un altro telefono non riusciva con HTTP 400. Ora funziona."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacerse cargo de un dispositivo vinculado a otro teléfono fallaba con HTTP 400. Ahora funciona."
+          }
+        }
+      }
+    },
     "Telemetry %@" : {
       "localizations" : {
         "de" : {
@@ -7521,6 +7550,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El control «Enviar a optiCLOUD» inicia y detiene el envío desde el centro de control, la pantalla bloqueada o el botón de acción."
+          }
+        }
+      }
+    },
+    "The default dashboard of a device shows in the tab Favorites right after you pick the device, before the phone sends." : {
+      "comment" : "Change in version 1.1",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Standard-Dashboard eines Geräts erscheint im Tab Favoriten, sobald du das Gerät wählst, noch bevor das Telefon sendet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Dashboard par défaut d’un appareil apparaît dans l’onglet Favoris dès que vous choisissez l’appareil, avant même que le téléphone n’envoie."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il Dashboard predefinito di un dispositivo compare nella scheda Preferiti appena scegli il dispositivo, prima ancora che il telefono invii."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Dashboard predeterminado de un dispositivo aparece en la pestaña Favoritos en cuanto eliges el dispositivo, antes de que el teléfono envíe."
           }
         }
       }

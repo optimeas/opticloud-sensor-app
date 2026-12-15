@@ -31,6 +31,8 @@ This page lists every version of the app for iOS, newest first.
 December 15, 2026
 
 - **New:** When you create a device, the app also creates a dashboard for it in optiCLOUD and makes it the default dashboard. A switch in the form turns this off.
+- **Improved:** The default dashboard of a device shows in the tab Favorites right after you pick the device, before the phone sends.
+- **Fixed:** Taking over a device that is bound to another phone failed with HTTP 400. It works now.
 
 ## Version 1.0.0
 
