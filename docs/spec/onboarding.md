@@ -135,8 +135,11 @@ The dashboard from the template does not depend on this switch.
 
 ## Open points
 
+The points 1 to 4 and 6 were requested from the optiCLOUD developers on 2026-12-15; deleting the account comes first, because without it the store versions cannot offer "Try optiCLOUD".
+
 1. **Deleting the account.** An app that creates accounts must also delete them. Planned: a tenant administrator of a tenant created by "Try optiCLOUD" deletes the account and with it the tenant, its devices, and its data, in the app and in the web application. In other tenants a user deletes only their own account. optiCLOUD has no interface for this yet.
 2. **Free accounts.** Planned limits for tenants created by "Try optiCLOUD": up to 3 phones and 2 other devices, data kept for 2 months. Tenants that were not activated are deleted after 7 days; tenants without sign-in and without data from devices for 12 months are deleted after warnings by e-mail. This needs a separate tenant profile and jobs in optiCLOUD.
 3. **Protection against misuse** of the open registration, agreed with the optiCLOUD developers.
-4. **Terms of use** for free accounts. optiMEAS proposes them to the optiCLOUD developers, who keep them in optiCLOUD and serve them at a fixed public address, in English and German; the form then links them, and optiCLOUD stores which version the user accepted.
+4. **Terms of use** for free accounts. optiMEAS proposes them to the optiCLOUD developers, who keep them in optiCLOUD and serve them at a fixed public address, in English and German; the form then links them, and optiCLOUD stores which version the user accepted. The proposal is [terms-free-accounts.md](terms-free-accounts.md), a draft that a lawyer still has to review.
 5. **Returning to the app** after the activation, for example with a link that opens the app; for now the user switches back by hand.
+6. **News of a sign-up.** optiMEAS learns about every new account created by "Try optiCLOUD" by e-mail to its info addresses in Switzerland and Germany.
