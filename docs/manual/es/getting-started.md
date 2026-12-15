@@ -11,7 +11,7 @@ keywords:
   - dispositivo
   - Access Token
 last_update:
-  date: 2026-10-27
+  date: 2026-12-15
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -37,7 +37,7 @@ La app no guarda tu contraseña. Solo la necesita para iniciar sesión.
 La app envía a un dispositivo de optiCLOUD, igual que cualquier otro hardware. La lista muestra solo dispositivos del tipo «optiCLOUD Sensor App» del proyecto seleccionado.
 
 - **Dispositivo existente:** toca el dispositivo.
-- **Dispositivo nuevo:** toca **Nuevo dispositivo**, introduce un nombre y toca **Crear**. El nombre debe ser único en el Tenant, por ejemplo «iPhone Anna».
+- **Dispositivo nuevo:** toca **Nuevo dispositivo**, introduce un nombre y toca **Crear**. El nombre debe ser único en el Tenant, por ejemplo «iPhone Anna». Con **Crear Dashboard** activado, como al principio, la app crea además en optiCLOUD un Dashboard que muestra los valores del nuevo dispositivo y lo convierte en el Dashboard predeterminado de la pestaña Favoritos.
 
 A continuación, la app vincula el dispositivo a este teléfono y lee su Access Token. Con el Access Token se identifica después ante optiCLOUD como dispositivo.
 

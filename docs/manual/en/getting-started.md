@@ -11,7 +11,7 @@ keywords:
   - device
   - access token
 last_update:
-  date: 2026-10-27
+  date: 2026-12-15
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -37,7 +37,7 @@ The app does not store your password. It needs it only to sign in.
 The app sends to a device in optiCLOUD, like any other hardware. The list shows only devices of the type "optiCLOUD Sensor App" in the chosen project.
 
 - **Existing device:** tap the device.
-- **New device:** tap **New Device**, enter a name, and tap **Create**. The name must be unique in the tenant, for example "iPhone Anna".
+- **New device:** tap **New Device**, enter a name, and tap **Create**. The name must be unique in the tenant, for example "iPhone Anna". With **Create Dashboard** switched on, which it is at first, the app also creates a dashboard in optiCLOUD that shows the values of the new device, and makes it the default dashboard in the tab Favorites.
 
 The app then binds the device to this phone and reads its access token. With the access token it later signs on to optiCLOUD as the device.
 

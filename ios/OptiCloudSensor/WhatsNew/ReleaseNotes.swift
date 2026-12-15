@@ -40,6 +40,19 @@ enum ReleaseNotes {
 
     static let all: [Release] = [
         Release(
+            version: "1.1.0", build: nil, date: day(2026, 12, 15),
+            highlights: [
+                Highlight(
+                    symbol: "rectangle.3.group",
+                    title: LocalizedStringResource("A Dashboard for Every Device", comment: "Highlight of version 1.1"),
+                    text: LocalizedStringResource("A new device gets a dashboard in optiCLOUD that shows its values. You find it right away in the tab Favorites.", comment: "Highlight of version 1.1")
+                ),
+            ],
+            changes: [
+                Change(.new, LocalizedStringResource("When you create a device, the app also creates a dashboard for it in optiCLOUD and makes it the default dashboard. A switch in the form turns this off.", comment: "Change in version 1.1")),
+            ]
+        ),
+        Release(
             version: "1.0.0", build: nil, date: day(2026, 12, 13),
             highlights: [],
             changes: [

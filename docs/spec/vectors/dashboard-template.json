@@ -1,0 +1,158 @@
+{
+  "description": "Building the dashboard for a new device from a template. Input: template (a dashboard as in templates/dashboard.json, here made up and small), deviceId, deviceName, and defaults, the defaultConfig of each widget type keyed by \"<bundleAlias>/<typeAlias>\". Expected: dashboard, the body of POST /api/dashboard, and requests, the widget types the app reads, each as \"<bundleAlias>/<typeAlias>\", compared as a set. See onboarding.md, Dashboard from the template.",
+  "cases": [
+    {
+      "name": "the device is filled in, title and name are set, settings are merged",
+      "template": {
+        "title": "optiCLOUD Sensor",
+        "name": "optiCLOUD Sensor",
+        "description": "Dashboard of a device of the app optiCLOUD Sensor",
+        "configuration": {
+          "entityAliases": {
+            "a1": {
+              "id": "a1",
+              "alias": "optiCLOUD Sensor device",
+              "filter": { "type": "singleEntity", "singleEntity": { "entityType": "DEVICE", "id": "${deviceId}" }, "resolveMultiple": false }
+            }
+          },
+          "widgets": {
+            "w1": {
+              "id": "w1",
+              "bundleAlias": "cards",
+              "typeAlias": "value_card",
+              "isSystemType": true,
+              "sizeX": 4,
+              "sizeY": 2,
+              "config": {
+                "title": "Battery",
+                "datasources": [ { "type": "entity", "entityAliasId": "a1", "dataKeys": [ { "name": "batteryLevel", "type": "timeseries" } ] } ],
+                "settings": { "units": "%" }
+              }
+            }
+          },
+          "states": { "default": { "name": "Overview", "root": true } }
+        }
+      },
+      "deviceId": "0f6c2a10-0000-4000-8000-000000000001",
+      "deviceName": "iPhone Anna",
+      "defaults": {
+        "cards/value_card": {
+          "title": "Value",
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "settings": { "units": "", "decimals": 1 }
+        }
+      },
+      "requests": [ "cards/value_card" ],
+      "dashboard": {
+        "title": "optiCLOUD Sensor – iPhone Anna",
+        "name": "optiCLOUD Sensor – iPhone Anna",
+        "description": "Dashboard of a device of the app optiCLOUD Sensor",
+        "configuration": {
+          "entityAliases": {
+            "a1": {
+              "id": "a1",
+              "alias": "optiCLOUD Sensor device",
+              "filter": { "type": "singleEntity", "singleEntity": { "entityType": "DEVICE", "id": "0f6c2a10-0000-4000-8000-000000000001" }, "resolveMultiple": false }
+            }
+          },
+          "widgets": {
+            "w1": {
+              "id": "w1",
+              "bundleAlias": "cards",
+              "typeAlias": "value_card",
+              "isSystemType": true,
+              "sizeX": 4,
+              "sizeY": 2,
+              "config": {
+                "title": "Battery",
+                "showTitle": true,
+                "backgroundColor": "#fff",
+                "datasources": [ { "type": "entity", "entityAliasId": "a1", "dataKeys": [ { "name": "batteryLevel", "type": "timeseries" } ] } ],
+                "settings": { "units": "%", "decimals": 1 }
+              }
+            }
+          },
+          "states": { "default": { "name": "Overview", "root": true } }
+        }
+      }
+    },
+    {
+      "name": "an object in the template replaces the whole default object; members only in the template stay",
+      "template": {
+        "title": "optiCLOUD Sensor",
+        "name": "optiCLOUD Sensor",
+        "configuration": {
+          "widgets": {
+            "w1": {
+              "id": "w1",
+              "bundleAlias": "charts",
+              "typeAlias": "line",
+              "isSystemType": true,
+              "config": {
+                "legendConfig": { "position": "bottom" },
+                "settings": { "yaxis": { "min": 0 }, "smooth": true }
+              }
+            }
+          }
+        }
+      },
+      "deviceId": "0f6c2a10-0000-4000-8000-000000000002",
+      "deviceName": "Lab",
+      "defaults": {
+        "charts/line": {
+          "legendConfig": { "position": "top", "showMin": true },
+          "settings": { "yaxis": { "min": null, "max": null }, "grid": { "color": "#eee" } }
+        }
+      },
+      "requests": [ "charts/line" ],
+      "dashboard": {
+        "title": "optiCLOUD Sensor – Lab",
+        "name": "optiCLOUD Sensor – Lab",
+        "configuration": {
+          "widgets": {
+            "w1": {
+              "id": "w1",
+              "bundleAlias": "charts",
+              "typeAlias": "line",
+              "isSystemType": true,
+              "config": {
+                "legendConfig": { "position": "bottom" },
+                "settings": { "yaxis": { "min": 0 }, "grid": { "color": "#eee" }, "smooth": true }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "defaults given as JSON text; each widget type is read once",
+      "template": {
+        "title": "optiCLOUD Sensor",
+        "name": "optiCLOUD Sensor",
+        "configuration": {
+          "widgets": {
+            "w1": { "id": "w1", "bundleAlias": "cards", "typeAlias": "value_card", "isSystemType": true, "config": { "title": "Steps" } },
+            "w2": { "id": "w2", "bundleAlias": "cards", "typeAlias": "value_card", "isSystemType": true, "config": { "title": "Network", "settings": { "units": "" } } }
+          }
+        }
+      },
+      "deviceId": "0f6c2a10-0000-4000-8000-000000000003",
+      "deviceName": "Phone \"Nord\"",
+      "defaults": {
+        "cards/value_card": "{\"showTitle\":true,\"settings\":{\"units\":\"m\"}}"
+      },
+      "requests": [ "cards/value_card" ],
+      "dashboard": {
+        "title": "optiCLOUD Sensor – Phone \"Nord\"",
+        "name": "optiCLOUD Sensor – Phone \"Nord\"",
+        "configuration": {
+          "widgets": {
+            "w1": { "id": "w1", "bundleAlias": "cards", "typeAlias": "value_card", "isSystemType": true, "config": { "title": "Steps", "showTitle": true, "settings": { "units": "m" } } },
+            "w2": { "id": "w2", "bundleAlias": "cards", "typeAlias": "value_card", "isSystemType": true, "config": { "title": "Network", "showTitle": true, "settings": { "units": "" } } }
+          }
+        }
+      }
+    }
+  ]
+}

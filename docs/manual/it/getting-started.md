@@ -11,7 +11,7 @@ keywords:
   - dispositivo
   - Access Token
 last_update:
-  date: 2026-10-27
+  date: 2026-12-15
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -37,7 +37,7 @@ L’app non salva la tua password. Le serve solo per l’accesso.
 L’app invia i dati a un dispositivo in optiCLOUD, proprio come qualsiasi altro hardware. L’elenco mostra solo i dispositivi di tipo «optiCLOUD Sensor App» nel progetto selezionato.
 
 - **Dispositivo esistente:** tocca il dispositivo.
-- **Nuovo dispositivo:** tocca **Nuovo dispositivo**, inserisci un nome e tocca **Crea**. Il nome deve essere univoco nel tenant, per esempio «iPhone Anna».
+- **Nuovo dispositivo:** tocca **Nuovo dispositivo**, inserisci un nome e tocca **Crea**. Il nome deve essere univoco nel tenant, per esempio «iPhone Anna». Con **Crea Dashboard** attivo, come all’inizio, l’app crea anche in optiCLOUD un Dashboard che mostra i valori del nuovo dispositivo e lo rende il Dashboard predefinito nella scheda Preferiti.
 
 L’app associa quindi il dispositivo a questo telefono e ne legge l’Access Token. Con l’Access Token in seguito si autentica in optiCLOUD come dispositivo.
 

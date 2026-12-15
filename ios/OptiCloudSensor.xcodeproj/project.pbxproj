@@ -10,6 +10,7 @@
 		AA0000000000000000000012 /* SensorCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000011 /* SensorCore */; };
 		AA0000000000000000000018 /* DeviceLink in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000017 /* DeviceLink */; };
 		AA0000000000000000000026 /* OptiCloudSensorWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001B /* OptiCloudSensorWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AA0000000000000000000028 /* dashboard.json in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000027 /* dashboard.json */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -42,6 +43,7 @@
 		AA0000000000000000000015 /* SensorCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = SensorCore; sourceTree = "<group>"; };
 		AA0000000000000000000016 /* Local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text; path = Local.xcconfig.example; sourceTree = "<group>"; };
 		AA000000000000000000001B /* OptiCloudSensorWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OptiCloudSensorWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000027 /* dashboard.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = dashboard.json; path = ../docs/spec/templates/dashboard.json; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -90,6 +92,7 @@
 				AA000000000000000000001A /* Shared */,
 				AA0000000000000000000015 /* SensorCore */,
 				AA0000000000000000000014 /* Config */,
+				AA0000000000000000000027 /* dashboard.json */,
 				AA0000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -213,6 +216,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA0000000000000000000028 /* dashboard.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -272,7 +276,7 @@
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -297,7 +301,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;

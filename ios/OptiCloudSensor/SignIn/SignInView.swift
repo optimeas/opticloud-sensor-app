@@ -66,6 +66,16 @@ struct SignInView: View {
                     }
                     .disabled(!model.canSignIn)
                 }
+
+                if model.offersTrial {
+                    Section {
+                        NavigationLink(value: SignInStep.register) {
+                            Label("Try optiCLOUD", systemImage: "sparkles")
+                        }
+                    } footer: {
+                        Text("No account yet? Create one with a tenant of your own. The app then sets up a device and a dashboard for you.")
+                    }
+                }
             }
             .navigationTitle("Sign In")
             .toolbar {
@@ -78,6 +88,8 @@ struct SignInView: View {
             }
             .navigationDestination(for: SignInStep.self) { step in
                 switch step {
+                case .register: RegisterView(model: model)
+                case .activation: ActivationView(model: model)
                 case .tenant: TenantListView(model: model)
                 case .code: CodeEntryView(model: model)
                 case .project: ProjectListView(model: model)
@@ -189,5 +201,111 @@ struct ProjectListView: View {
             if model.isWorking { ProgressView() }
         }
         .navigationTitle("Project")
+    }
+}
+
+/// "Try optiCLOUD": creates an account with a tenant of its own (see `docs/spec/onboarding.md`, Creating an account).
+struct RegisterView: View {
+    @Bindable var model: SignInModel
+    @FocusState private var focus: Field?
+
+    private enum Field {
+        case email, firstName, lastName
+    }
+
+    var body: some View {
+        Form {
+            Section {
+                TextField("E-mail address", text: $model.email)
+                    .textContentType(.emailAddress)
+                    .keyboardType(.emailAddress)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .focused($focus, equals: .email)
+                    .submitLabel(.next)
+                    .onSubmit { focus = .firstName }
+                TextField("First name", text: $model.firstName)
+                    .textContentType(.givenName)
+                    .focused($focus, equals: .firstName)
+                    .submitLabel(.next)
+                    .onSubmit { focus = .lastName }
+                TextField("Last name", text: $model.lastName)
+                    .textContentType(.familyName)
+                    .focused($focus, equals: .lastName)
+                    .submitLabel(.done)
+            } footer: {
+                Text("optiCLOUD creates a tenant for you and sends you an e-mail to activate the account. There you set your password.")
+            }
+
+            Section {
+                Toggle(isOn: $model.acceptsPrivacy) {
+                    Text("I accept the privacy policy of optiMEAS.")
+                }
+                Link("Privacy Policy", destination: Self.privacyPolicy)
+            }
+
+            Section {
+                Button {
+                    focus = nil
+                    Task { await model.register() }
+                } label: {
+                    HStack {
+                        Text("Create Account")
+                        Spacer()
+                        if model.isWorking { ProgressView() }
+                    }
+                }
+                .disabled(!model.canRegister)
+            }
+        }
+        .navigationTitle("Try optiCLOUD")
+        .onAppear { focus = model.email.isEmpty ? .email : .firstName }
+    }
+
+    /// The privacy policy of optiMEAS, in German or in English.
+    static var privacyPolicy: URL {
+        Locale.current.language.languageCode == .german
+            ? URL(string: "https://www.optimeas.ch/datenschutz/")!
+            : URL(string: "https://www.optimeas.ch/en/datenschutz/")!
+    }
+}
+
+/// After creating an account: the user activates it from the e-mail and comes back to sign in.
+struct ActivationView: View {
+    let model: SignInModel
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                Image(systemName: "envelope.badge")
+                    .font(.system(size: 56))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(.tint)
+                    .accessibilityHidden(true)
+                Text("Check Your E-Mail")
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Text("We sent an e-mail to \(model.email). Open the link in it and set your password. Then come back here and sign in.")
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.secondary)
+                Button {
+                    model.signInAfterRegistration()
+                } label: {
+                    Text("Sign In")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                Text("No e-mail? Look in the spam folder. If the address is wrong, go back and correct it.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            .padding(24)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
+        }
+        .navigationTitle("Activate Account")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

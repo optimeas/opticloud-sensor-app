@@ -11,7 +11,7 @@ keywords:
   - Gerät
   - Access Token
 last_update:
-  date: 2026-10-27
+  date: 2026-12-15
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -37,7 +37,7 @@ Die App speichert dein Passwort nicht. Sie braucht es nur für die Anmeldung.
 Die App sendet an ein Gerät in optiCLOUD, so wie jede andere Hardware auch. Die Liste zeigt nur Geräte vom Typ „optiCLOUD Sensor App“ im gewählten Projekt.
 
 - **Vorhandenes Gerät:** Tippe auf das Gerät.
-- **Neues Gerät:** Tippe auf **Neues Gerät**, gib einen Namen ein und tippe auf **Erstellen**. Der Name muss im Tenant eindeutig sein, zum Beispiel „iPhone Anna“.
+- **Neues Gerät:** Tippe auf **Neues Gerät**, gib einen Namen ein und tippe auf **Erstellen**. Der Name muss im Tenant eindeutig sein, zum Beispiel „iPhone Anna“. Ist **Dashboard anlegen** eingeschaltet, wie anfangs, legt die App dazu ein Dashboard in optiCLOUD an, das die Werte des neuen Geräts zeigt, und macht es zum Standard-Dashboard im Tab Favoriten.
 
 Die App bindet das Gerät dann an dieses Telefon und liest sein Access Token. Mit dem Access Token meldet sie sich später als Gerät bei optiCLOUD an.
 
