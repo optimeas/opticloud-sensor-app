@@ -113,6 +113,11 @@ private struct NewDeviceView: View {
                 } footer: {
                     Text("The name must be unique in the tenant.")
                 }
+                Section {
+                    Toggle("Create Dashboard", isOn: $model.createsDashboard)
+                } footer: {
+                    Text("A dashboard in optiCLOUD that shows the values of this device. It becomes the default dashboard in the tab Favorites.")
+                }
             }
             .navigationTitle("New Device")
             .navigationBarTitleDisplayMode(.inline)
@@ -127,7 +132,7 @@ private struct NewDeviceView: View {
                         Button("Create") {
                             Task {
                                 await model.createDevice()
-                                if model.error == nil { dismiss() }
+                                if model.error == nil && model.deviceWithoutDashboard == nil { dismiss() }
                             }
                         }
                         .disabled(model.newDeviceName.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -135,7 +140,20 @@ private struct NewDeviceView: View {
                 }
             }
             .onAppear { focused = true }
+            .alert(
+                "Dashboard Not Created",
+                isPresented: .constant(model.deviceWithoutDashboard != nil)
+            ) {
+                Button("OK") {
+                    Task {
+                        await model.continueWithoutDashboard()
+                        if model.error == nil { dismiss() }
+                    }
+                }
+            } message: {
+                Text("The device was created, but its dashboard could not be created. You can create one in optiCLOUD.")
+            }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
     }
 }

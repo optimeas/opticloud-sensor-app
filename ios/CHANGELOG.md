@@ -2,6 +2,20 @@
 
 Every version of the iOS app, newest first, in the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The app shows the same changes in its version history (`OptiCloudSensor/WhatsNew/ReleaseNotes.swift`), and the user manual on the page [What's New](../docs/manual/en/whats-new.md). A change to one goes into all three. The behavior of the screens is in [docs/spec/whats-new.md](../docs/spec/whats-new.md).
 
+## 1.1.0 – 2026-12-15
+
+### Added
+
+- When you create a device, the app also creates a dashboard for it in optiCLOUD from a template and makes it the default dashboard. A switch in the form turns this off.
+
+### Changed
+
+- The default dashboard of a device shows in the tab Favorites right after you pick the device, before the phone sends.
+
+### Fixed
+
+- Taking over a device that is bound to another phone failed with HTTP 400. It works now.
+
 ## 1.0.0 – 2026-12-13
 
 ### Changed

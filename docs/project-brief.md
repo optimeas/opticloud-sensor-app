@@ -99,6 +99,13 @@ Nobody handles tokens by hand. The details are in [docs/spec/sign-in.md](spec/si
 
 After that the user only has to connect and start transmitting.
 
+### Onboarding
+
+Planned on 2026-12-15, details in [docs/spec/onboarding.md](spec/onboarding.md).
+
+- **Dashboard from a template.** A new device of the app gets a dashboard made from a template the app carries, and it becomes the default dashboard of the device. The iOS app implements this.
+- **Try optiCLOUD.** A newcomer without an account creates one from the app: optiCLOUD creates a tenant and a user, one per e-mail address, and the app sets up a device with its dashboard after the first sign-in. The iOS app implements it in development builds only. It is offered in the stores only after optiCLOUD supports deleting the account from the app and the web application, limits for free tenants, protection against misuse, and the deletion of tenants that were not activated within 7 days or not used for 12 months.
+
 ### Favorites
 
 The tab Favorites opens pages of the optiCLOUD web application in a browser view of the app, already signed in: first the default dashboard from the settings, or the home view of optiCLOUD if none is set; then the favorites the user keeps in the web application; then pages the user picks on the phone from the lists of dashboards and devices. Details in [docs/spec/favorites.md](spec/favorites.md).

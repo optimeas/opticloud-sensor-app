@@ -23,6 +23,10 @@ struct DeviceRow: Identifiable, Hashable {
 /// The steps of sign-in and device selection (see `docs/spec/sign-in.md`, Overview).
 /// E-mail address and password are the root of the flow; the steps follow on the navigation stack.
 enum SignInStep: Hashable {
+    /// Creating an account ("Try optiCLOUD", see `docs/spec/onboarding.md`).
+    case register
+    /// The note to activate the account from the e-mail.
+    case activation
     case tenant
     case code
     case project
@@ -40,6 +44,15 @@ final class SignInModel {
     var password = ""
     var code = ""
     var newDeviceName = UIDevice.current.name
+    /// Whether a new device gets a dashboard from the template (see `docs/spec/onboarding.md`).
+    var createsDashboard = true
+    /// A new device whose dashboard could not be created; the flow finishes with it once the user has read the note.
+    private(set) var deviceWithoutDashboard: Device?
+
+    // Creating an account
+    var firstName = ""
+    var lastName = ""
+    var acceptsPrivacy = false
 
     var path: [SignInStep] = []
     private(set) var roles: [Role] = []
@@ -58,6 +71,10 @@ final class SignInModel {
     init(app: AppModel) {
         self.app = app
         addressText = app.address.text
+        if let pending = PendingRegistration.stored {
+            email = pending.email
+            firstName = pending.firstName
+        }
     }
 
     var canSignIn: Bool {
@@ -149,8 +166,107 @@ final class SignInModel {
         await run {
             let device = try await client.createDevice(name: name)
             try await self.bind(device.id, client)
+            if self.createsDashboard, !(await self.createDashboard(for: device, client)) {
+                self.deviceWithoutDashboard = device
+                return
+            }
             try await self.finish(with: device, client)
         }
+    }
+
+    /// Finishes with the new device after the note that its dashboard is missing.
+    func continueWithoutDashboard() async {
+        guard let client = app.client, let device = deviceWithoutDashboard else { return }
+        deviceWithoutDashboard = nil
+        await run { try await self.finish(with: device, client) }
+    }
+
+    /// Creates the dashboard of a new device from the template. A failure does not stop the flow.
+    private func createDashboard(for device: Device, _ client: OptiCloudClient) async -> Bool {
+        guard let url = Bundle.main.url(forResource: "dashboard", withExtension: "json"),
+              let template = try? Data(contentsOf: url)
+        else { return false }
+        do {
+            _ = try await client.createDashboard(fromTemplate: template, deviceId: device.id, deviceName: device.name)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    // MARK: Try optiCLOUD
+
+    /// Whether "Try optiCLOUD" is offered for the address in the form (see `docs/spec/onboarding.md`, Availability).
+    var offersTrial: Bool {
+        guard let address = ServerAddress(parsing: addressText) else { return false }
+        return Self.offersTrial(at: address)
+    }
+
+    /// Switched on for the stores once optiCLOUD can delete accounts and runs free tenants.
+    static let trialInStoreBuilds = false
+
+    static func offersTrial(at address: ServerAddress) -> Bool {
+        #if DEBUG
+        return true
+        #else
+        return trialInStoreBuilds && address == .official
+        #endif
+    }
+
+    var canRegister: Bool {
+        let filled = [email, firstName, lastName].allSatisfy { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        return filled && email.contains("@") && acceptsPrivacy && !isWorking && ServerAddress(parsing: addressText) != nil
+    }
+
+    /// Creates the account. On success the next step tells the user to activate it from the e-mail.
+    func register() async {
+        guard let address = ServerAddress(parsing: addressText) else { return }
+        let client = OptiCloudClient(address: address)
+        await run {
+            do {
+                try await client.register(email: self.email, firstName: self.firstName, lastName: self.lastName)
+            } catch OptiCloudClient.RegistrationError.accountExists {
+                throw SignInError.accountExists
+            } catch OptiCloudClient.RegistrationError.invalidInput {
+                throw SignInError.invalidEmail
+            }
+            self.email = self.email.trimmingCharacters(in: .whitespaces).lowercased()
+            PendingRegistration.stored = PendingRegistration(
+                email: self.email, firstName: self.firstName.trimmingCharacters(in: .whitespaces)
+            )
+            self.path.append(.activation)
+        }
+    }
+
+    /// Back to the sign-in form, with the e-mail address filled in.
+    func signInAfterRegistration() {
+        password = ""
+        path = []
+    }
+
+    /// Sets up a new tenant after the first sign-in of an account the app created: a device named after the phone and
+    /// the user, bound to this phone, with a dashboard. Returns false when this is not such a sign-in.
+    private func setUpNewAccount(_ client: OptiCloudClient) async throws -> Bool {
+        guard let pending = PendingRegistration.stored,
+              pending.email == email.trimmingCharacters(in: .whitespaces).lowercased(),
+              devices.isEmpty
+        else { return false }
+        // The setup is tried once only.
+        PendingRegistration.stored = nil
+        let base = "\(UIDevice.current.name) \(pending.firstName)".trimmingCharacters(in: .whitespaces)
+        var device: Device?
+        for number in 1...5 where device == nil {
+            do {
+                device = try await client.createDevice(name: number == 1 ? base : "\(base) \(number)")
+            } catch let error as OptiCloudError where error.errorCode == OptiCloudError.Code.invalidRequest && number < 5 {
+                continue
+            }
+        }
+        guard let device else { return false }
+        try await bind(device.id, client)
+        _ = await createDashboard(for: device, client)
+        try await finish(with: device, client)
+        return true
     }
 
     func cancel() {
@@ -189,6 +305,12 @@ final class SignInModel {
                 try await client.selectProject(id: projectId)
             }
             try await loadDevices(client)
+            do {
+                if try await setUpNewAccount(client) { return }
+            } catch {
+                path.append(.device)
+                throw error
+            }
             path.append(.device)
         } else {
             path.append(.project)
@@ -279,6 +401,8 @@ enum SignInError: Error, Identifiable {
     case notAccessToken
     case deviceBlocked
     case step(Step, OptiCloudError)
+    case accountExists
+    case invalidEmail
 
     var id: String { message }
 
@@ -315,6 +439,10 @@ enum SignInError: Error, Identifiable {
             return String(localized: "You do not have the permission to bind the device to this phone.")
         case .step(.readToken, _):
             return String(localized: "You do not have the permission to read the access token of the device.")
+        case .accountExists:
+            return String(localized: "An account with this e-mail address already exists. Sign in with it.")
+        case .invalidEmail:
+            return String(localized: "The server did not accept the e-mail address.")
         }
     }
 
@@ -335,6 +463,26 @@ enum SignInError: Error, Identifiable {
             return String(localized: "Roles: \(authorities.joined(separator: ", "))")
         default:
             return nil
+        }
+    }
+}
+
+/// An account the app created and that was not yet signed in to: its e-mail address, to fill in the sign-in, and the
+/// first name, for the name of the device (see `docs/spec/onboarding.md`, Waiting for activation).
+struct PendingRegistration: Codable, Equatable {
+    var email: String
+    var firstName: String
+
+    private static let key = "pendingRegistration"
+
+    static var stored: PendingRegistration? {
+        get { UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(Self.self, from: $0) } }
+        set {
+            if let newValue, let data = try? JSONEncoder().encode(newValue) {
+                UserDefaults.standard.set(data, forKey: key)
+            } else {
+                UserDefaults.standard.removeObject(forKey: key)
+            }
         }
     }
 }

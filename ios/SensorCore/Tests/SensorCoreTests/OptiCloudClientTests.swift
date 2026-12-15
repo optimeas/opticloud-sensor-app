@@ -307,6 +307,7 @@ struct OptiCloudClientTests {
             .init(status: 200, body: #"[{"id":{"id":"root"},"name":"Root","children":[{"id":{"id":"p1"},"name":"Main","children":[]}]}]"#),
             .init(status: 200, body: #"{"credentialsType":"ACCESS_TOKEN","credentialsId":"device-token","enabled":true}"#),
             .init(status: 200, body: #"[{"key":"sensorAppInstallation","value":"abc","lastUpdateTs":1760000000000}]"#),
+            .init(status: 200, body: #"[{"key":"sensorAppInstallation","value":"abc","lastUpdateTs":1760000000000}]"#),
             .init(status: 200, body: ""),
         ])
         let client = OptiCloudClient(
@@ -321,5 +322,84 @@ struct OptiCloudClientTests {
         #expect(attributes.first?.value == .string("abc"))
         try await client.setSharedAttributes(deviceId: "d1", ["sensorAppInstallation": .string("abc")])
         #expect(transport.requests.last?.url?.path() == "/api/plugins/telemetry/DEVICE/d1/attributes/SHARED_SCOPE")
+        #expect(transport.requests.last?.httpMethod == "PUT")
+    }
+
+    /// optiCLOUD refuses POST for a key that exists and PUT for a key that is missing (see `docs/spec/sign-in.md`).
+    @Test func sharedAttributesChangeExistingKeysAndCreateNewOnes() async throws {
+        let transport = MockTransport([
+            .init(status: 200, body: #"[{"key":"sensorAppInstallation","value":"other","lastUpdateTs":1760000000000}]"#),
+            .init(status: 204, body: ""),
+            .init(status: 200, body: ""),
+        ])
+        let client = OptiCloudClient(
+            address: address, tokens: TokenPair(token: validToken, refreshToken: "r"), transport: transport, now: { now }
+        )
+        try await client.setSharedAttributes(deviceId: "d1", ["sensorAppInstallation": .string("mine"), "dashboard": .string("x")])
+        let requests = transport.requests
+        #expect(requests.count == 3)
+        #expect(requests[0].httpMethod == "GET")
+        #expect(requests[1].httpMethod == "PUT")
+        #expect(try body(of: requests[1]) == .object(["sensorAppInstallation": .string("mine")]))
+        #expect(requests[2].httpMethod == "POST")
+        #expect(try body(of: requests[2]) == .object(["dashboard": .string("x")]))
+    }
+}
+
+/// Creating an account and the dashboard from the template (see `docs/spec/onboarding.md`).
+struct OnboardingClientTests {
+    let address = ServerAddress(parsing: "https://cloud.example.com")!
+
+    @Test func registrationSendsTrimmedLowerCaseInputWithoutToken() async throws {
+        let transport = MockTransport([.init(status: 200, body: #"{"id":{"id":"u1"},"email":"anna@example.com"}"#)])
+        let client = OptiCloudClient(address: address, transport: transport)
+        try await client.register(email: " Anna@Example.com ", firstName: " Anna ", lastName: "Muster")
+        let request = try #require(transport.requests.first)
+        #expect(request.url?.path() == "/api/noauth/registration")
+        #expect(request.httpMethod == "POST")
+        #expect(request.value(forHTTPHeaderField: "X-Authorization") == nil)
+        #expect(try body(of: request) == .object(["email": .string("anna@example.com"), "firstName": .string("Anna"), "lastName": .string("Muster")]))
+    }
+
+    @Test func registrationOfAnExistingAddressIsRecognized() async throws {
+        let transport = MockTransport([.init(status: 400, body: #"{"message":"User with specified email already exists!","errorCode":31,"status":400}"#)])
+        let client = OptiCloudClient(address: address, transport: transport)
+        await #expect(throws: OptiCloudClient.RegistrationError.accountExists) {
+            try await client.register(email: "anna@example.com", firstName: "Anna", lastName: "Muster")
+        }
+    }
+
+    @Test func registrationWithAnInvalidAddressIsRecognized() async throws {
+        let transport = MockTransport([.init(status: 400, body: #"{"message":"Email is invalid","errorCode":31,"status":400}"#)])
+        let client = OptiCloudClient(address: address, transport: transport)
+        await #expect(throws: OptiCloudClient.RegistrationError.invalidInput(message: "Email is invalid")) {
+            try await client.register(email: "anna", firstName: "Anna", lastName: "Muster")
+        }
+    }
+
+    @Test func dashboardFromTemplateReadsDefaultsCreatesAndSetsTheAttribute() async throws {
+        let token = jwt(["tenantId": "t1", "projectId": "p1", "userId": "u1", "authorityDataId": "a1", "exp": 4_000_000_000])
+        let template = Data(#"{"title":"x","configuration":{"entityAliases":{"a":{"filter":{"singleEntity":{"id":"${deviceId}"}}}},"widgets":{"w1":{"bundleAlias":"cards","typeAlias":"value_card","isSystemType":true,"config":{"title":"Steps"}}}}}"#.utf8)
+        let transport = MockTransport([
+            .init(status: 200, body: #"{"descriptor":{"defaultConfig":"{\"showTitle\":true,\"settings\":{\"units\":\"m\"}}"}}"#),
+            .init(status: 200, body: #"{"id":{"id":"dash1","entityType":"DASHBOARD"}}"#),
+            .init(status: 200, body: #"[{"key":"sensorAppInstallation","value":"abc","lastUpdateTs":1760000000000}]"#),
+            .init(status: 200, body: ""),
+        ])
+        let client = OptiCloudClient(address: address, tokens: TokenPair(token: token, refreshToken: "r"), transport: transport)
+        let id = try await client.createDashboard(fromTemplate: template, deviceId: "dev1", deviceName: "iPhone Anna")
+        #expect(id == "dash1")
+        let requests = transport.requests
+        #expect(requests.count == 4)
+        #expect(requests[0].url?.path() == "/api/widgetDescriptor")
+        #expect(requests[0].url?.query()?.contains("bundleAlias=cards") == true)
+        #expect(requests[1].url?.path() == "/api/dashboard")
+        let created = try body(of: requests[1])
+        #expect(created.jsonText.contains(#""id":"dev1""#))
+        #expect(created.jsonText.contains(#""showTitle":true"#))
+        #expect(requests[2].url?.path() == "/api/plugins/telemetry/DEVICE/dev1/values/attributes/SHARED_SCOPE")
+        #expect(requests[3].url?.path() == "/api/plugins/telemetry/DEVICE/dev1/attributes/SHARED_SCOPE")
+        #expect(requests[3].httpMethod == "POST")
+        #expect(try body(of: requests[3]) == .object(["dashboard": .string("dash1")]))
     }
 }

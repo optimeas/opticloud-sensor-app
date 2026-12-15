@@ -1,0 +1,3109 @@
+{
+  "title": "optiCLOUD Sensor",
+  "name": "optiCLOUD Sensor",
+  "description": "Dashboard of a device of the app optiCLOUD Sensor",
+  "configuration": {
+    "states": {
+      "device": {
+        "name": "Device",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "19172b34-59f4-4995-8c91-79f56bf5bbed": {
+                "col": 12,
+                "row": 7,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 5
+              },
+              "365fdea9-33d1-4ce7-9fc4-76864d627eaa": {
+                "col": 18,
+                "row": 9,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 10
+              },
+              "5e5d5251-0b57-4ba8-aa70-0ab6ad54dad5": {
+                "col": 6,
+                "row": 9,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 8
+              },
+              "7a4f5acf-ffcb-40e7-aba5-a2d454654768": {
+                "col": 0,
+                "row": 11,
+                "sizeX": 24,
+                "sizeY": 2,
+                "mobileOrder": 11,
+                "mobileHeight": 2
+              },
+              "93889ea5-ec33-4942-8a42-a4034a255377": {
+                "col": 12,
+                "row": 9,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 9
+              },
+              "9467b5ba-e20b-4653-8508-0e80e463ba99": {
+                "col": 0,
+                "row": 7,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 3
+              },
+              "98bc6f69-aeb6-4d8a-87c3-c739cdf79ca9": {
+                "col": 6,
+                "row": 7,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 4
+              },
+              "a7e97772-2898-44c7-ac6d-c148ecc0100b": {
+                "col": 0,
+                "row": 2,
+                "sizeX": 24,
+                "sizeY": 5,
+                "mobileOrder": 2
+              },
+              "b9a7f841-13c6-44c7-b5f2-6a128a13229d": {
+                "col": 18,
+                "row": 7,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 6
+              },
+              "d311155d-a31c-4944-adf0-06d6fe7cb472": {
+                "col": 0,
+                "row": 9,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 7
+              },
+              "ff715b24-3c95-41df-b9fe-4d82fff7ed52": {
+                "col": 0,
+                "row": 0,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 1
+              }
+            },
+            "gridSettings": {
+              "margin": 10,
+              "columns": 24,
+              "backgroundColor": "#eeeeee",
+              "mobileRowHeight": 40,
+              "backgroundSizeMode": "100%",
+              "mobileAutoFillHeight": false
+            }
+          }
+        }
+      },
+      "motion": {
+        "name": "Motion",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "03a1f0bf-ec6f-40da-8f06-d62d17efad76": {
+                "col": 12,
+                "row": 2,
+                "sizeX": 12,
+                "sizeY": 6,
+                "mobileOrder": 3
+              },
+              "6ee44444-e223-4d96-955d-1810ea8f1413": {
+                "col": 0,
+                "row": 14,
+                "sizeX": 24,
+                "sizeY": 6,
+                "mobileOrder": 6
+              },
+              "6f7bc684-4bee-46dd-92fa-5add645a9572": {
+                "col": 0,
+                "row": 2,
+                "sizeX": 12,
+                "sizeY": 6,
+                "mobileOrder": 2
+              },
+              "9eed7101-980e-4cdf-b153-9db194e5e549": {
+                "col": 0,
+                "row": 0,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 1
+              },
+              "c95aa530-113c-450f-857f-e399f3750d6b": {
+                "col": 12,
+                "row": 8,
+                "sizeX": 12,
+                "sizeY": 6,
+                "mobileOrder": 5
+              },
+              "faf3a27c-bfad-4558-a577-2966dd7da205": {
+                "col": 0,
+                "row": 8,
+                "sizeX": 12,
+                "sizeY": 6,
+                "mobileOrder": 4
+              }
+            },
+            "gridSettings": {
+              "margin": 10,
+              "columns": 24,
+              "backgroundColor": "#eeeeee",
+              "mobileRowHeight": 40,
+              "backgroundSizeMode": "100%",
+              "mobileAutoFillHeight": false
+            }
+          }
+        }
+      },
+      "default": {
+        "name": "Overview",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "0852fb6a-bdde-445a-985e-bf81cb6c57aa": {
+                "col": 18,
+                "row": 8,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 9
+              },
+              "12446186-cf82-4105-a6eb-54b69dce91a2": {
+                "col": 0,
+                "row": 8,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 6
+              },
+              "458cc7d8-46cf-4a8e-bd41-747408d2fc7a": {
+                "col": 0,
+                "row": 0,
+                "sizeX": 12,
+                "sizeY": 8,
+                "mobileOrder": 1
+              },
+              "4e046c4b-9f95-47fb-8791-7bcad54630bb": {
+                "col": 16,
+                "row": 0,
+                "sizeX": 4,
+                "sizeY": 4,
+                "mobileOrder": 3
+              },
+              "54d6a495-ab6f-460f-aeb4-d517763b0cdd": {
+                "col": 18,
+                "row": 10,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 13
+              },
+              "7133d33b-43d8-4886-bb01-25f83adcd3f4": {
+                "col": 0,
+                "row": 10,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 10
+              },
+              "97c2d429-1ddc-4484-9a64-c84f7b00266f": {
+                "col": 12,
+                "row": 4,
+                "sizeX": 12,
+                "sizeY": 4,
+                "mobileOrder": 5
+              },
+              "ab40da25-cdc8-412b-875a-eefa86529c00": {
+                "col": 12,
+                "row": 8,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 8
+              },
+              "acc9138a-f346-4c11-b291-7a7a8cf1dd0a": {
+                "col": 6,
+                "row": 10,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 11
+              },
+              "b8f5b12a-e81b-4da6-ae1a-3c1b9908ebe7": {
+                "col": 12,
+                "row": 0,
+                "sizeX": 4,
+                "sizeY": 4,
+                "mobileOrder": 2
+              },
+              "c73accb0-f703-4357-9ae8-d4c49101259d": {
+                "col": 20,
+                "row": 0,
+                "sizeX": 4,
+                "sizeY": 4,
+                "mobileOrder": 4
+              },
+              "e7ab2751-c80c-418f-91cd-43c491f8cd46": {
+                "col": 6,
+                "row": 8,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 7
+              },
+              "f5e3a871-291a-4b6b-a323-de7afcdd181a": {
+                "col": 12,
+                "row": 10,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 12
+              }
+            },
+            "gridSettings": {
+              "margin": 10,
+              "columns": 24,
+              "backgroundColor": "#eeeeee",
+              "mobileRowHeight": 40,
+              "backgroundSizeMode": "100%",
+              "mobileAutoFillHeight": false
+            }
+          }
+        }
+      },
+      "location": {
+        "name": "Location",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "43c3fcf7-2efb-4f8d-8185-5a389d5ec5d7": {
+                "col": 16,
+                "row": 7,
+                "sizeX": 8,
+                "sizeY": 5,
+                "mobileOrder": 4
+              },
+              "5946621c-cdea-41e7-a274-c53bd1f010b2": {
+                "col": 0,
+                "row": 12,
+                "sizeX": 12,
+                "sizeY": 5,
+                "mobileOrder": 5
+              },
+              "72294f41-e0ef-4449-8aac-4d8aa028fc92": {
+                "col": 0,
+                "row": 2,
+                "sizeX": 16,
+                "sizeY": 10,
+                "mobileOrder": 2
+              },
+              "88ca74a2-3202-4644-8ad0-1a17ad32c0e5": {
+                "col": 0,
+                "row": 0,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 1
+              },
+              "992318ef-cd5e-42cf-80a0-6e21eaaff6c2": {
+                "col": 16,
+                "row": 2,
+                "sizeX": 8,
+                "sizeY": 5,
+                "mobileOrder": 3
+              },
+              "db5af995-c263-4027-ab24-b7a25670cdae": {
+                "col": 12,
+                "row": 12,
+                "sizeX": 12,
+                "sizeY": 5,
+                "mobileOrder": 6
+              }
+            },
+            "gridSettings": {
+              "margin": 10,
+              "columns": 24,
+              "backgroundColor": "#eeeeee",
+              "mobileRowHeight": 40,
+              "backgroundSizeMode": "100%",
+              "mobileAutoFillHeight": false
+            }
+          }
+        }
+      },
+      "environment": {
+        "name": "Environment & Activity",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "641387f4-6335-42f9-96a1-d6cd8f3f1499": {
+                "col": 0,
+                "row": 17,
+                "sizeX": 6,
+                "sizeY": 5,
+                "mobileOrder": 7
+              },
+              "709555a7-6569-4cff-8bda-4399be1064c3": {
+                "col": 0,
+                "row": 12,
+                "sizeX": 6,
+                "sizeY": 5,
+                "mobileOrder": 5
+              },
+              "772e6a4c-a82b-4445-9156-bc9fbadce722": {
+                "col": 0,
+                "row": 0,
+                "sizeX": 6,
+                "sizeY": 2,
+                "mobileOrder": 1
+              },
+              "d0a6e20d-de21-4786-86e1-29e94fb6b7d7": {
+                "col": 0,
+                "row": 2,
+                "sizeX": 6,
+                "sizeY": 5,
+                "mobileOrder": 2
+              },
+              "d24b4d0b-c6dc-42d5-bf51-5b0318da4c10": {
+                "col": 0,
+                "row": 7,
+                "sizeX": 24,
+                "sizeY": 5,
+                "mobileOrder": 4
+              },
+              "d8829974-e301-4e0a-92a1-809b615080e8": {
+                "col": 6,
+                "row": 17,
+                "sizeX": 18,
+                "sizeY": 5,
+                "mobileOrder": 8
+              },
+              "e9623691-50f6-4a8e-8529-cb152937d25d": {
+                "col": 6,
+                "row": 2,
+                "sizeX": 18,
+                "sizeY": 5,
+                "mobileOrder": 3
+              },
+              "eda35386-70e0-43bc-b00c-2442e6b2bfd0": {
+                "col": 6,
+                "row": 12,
+                "sizeX": 18,
+                "sizeY": 5,
+                "mobileOrder": 6
+              }
+            },
+            "gridSettings": {
+              "margin": 10,
+              "columns": 24,
+              "backgroundColor": "#eeeeee",
+              "mobileRowHeight": 40,
+              "backgroundSizeMode": "100%",
+              "mobileAutoFillHeight": false
+            }
+          }
+        }
+      }
+    },
+    "filters": {},
+    "widgets": {
+      "03a1f0bf-ec6f-40da-8f06-d62d17efad76": {
+        "id": "03a1f0bf-ec6f-40da-8f06-d62d17efad76",
+        "col": 12,
+        "row": 2,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 12,
+        "sizeY": 6,
+        "title": "New widget",
+        "config": {
+          "title": "Acceleration magnitude (m/s²)",
+          "units": "",
+          "actions": {},
+          "decimals": 2,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 2
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "decimals": 2,
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "accelMagnitudeMin",
+                  "type": "timeseries",
+                  "_hash": 0.19768416916328024,
+                  "color": "#90a4ae",
+                  "label": "Min",
+                  "units": "m/s²",
+                  "decimals": 2,
+                  "settings": {
+                    "fillLines": false,
+                    "lineWidth": 1,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                },
+                {
+                  "name": "accelMagnitudeMax",
+                  "type": "timeseries",
+                  "_hash": 0.3694644850602108,
+                  "color": "#90a4ae",
+                  "label": "Max",
+                  "units": "m/s²",
+                  "decimals": 2,
+                  "settings": {
+                    "fillLines": false,
+                    "lineWidth": 1,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                },
+                {
+                  "name": "accelMagnitude",
+                  "type": "timeseries",
+                  "_hash": 0.17667536134747386,
+                  "color": "#2196f3",
+                  "label": "Magnitude",
+                  "units": "m/s²",
+                  "decimals": 2,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 3,
+          "widgetStyle": {},
+          "legendConfig": {
+            "showAvg": false,
+            "showMax": false,
+            "showMin": false,
+            "position": "bottom",
+            "direction": "row",
+            "showTotal": false
+          },
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "0852fb6a-bdde-445a-985e-bf81cb6c57aa": {
+        "id": "0852fb6a-bdde-445a-985e-bf81cb6c57aa",
+        "col": 18,
+        "row": 8,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Steps today",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Steps today</div><div class='oc-value'>${steps:0}</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "steps",
+                  "type": "timeseries",
+                  "_hash": 0.2627724315852975,
+                  "color": "#2196f3",
+                  "label": "steps",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 9,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "12446186-cf82-4105-a6eb-54b69dce91a2": {
+        "id": "12446186-cf82-4105-a6eb-54b69dce91a2",
+        "col": 0,
+        "row": 8,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Network",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Network</div><div class='oc-value'>${network}</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "network",
+                  "type": "timeseries",
+                  "_hash": 0.831178326349166,
+                  "color": "#2196f3",
+                  "label": "network",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 6,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "19172b34-59f4-4995-8c91-79f56bf5bbed": {
+        "id": "19172b34-59f4-4995-8c91-79f56bf5bbed",
+        "col": 12,
+        "row": 7,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Thermal state",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Thermal state</div><div class='oc-value'>${thermalState}</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "thermalState",
+                  "type": "timeseries",
+                  "_hash": 0.9002613209656097,
+                  "color": "#2196f3",
+                  "label": "thermalState",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 5,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "365fdea9-33d1-4ce7-9fc4-76864d627eaa": {
+        "id": "365fdea9-33d1-4ce7-9fc4-76864d627eaa",
+        "col": 18,
+        "row": 9,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Wi-Fi data this month",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Wi-Fi data this month</div><div class='oc-value'>${dataWifiMonth:2} MB</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "dataWifiMonth",
+                  "type": "timeseries",
+                  "_hash": 0.010698270661588682,
+                  "color": "#2196f3",
+                  "label": "dataWifiMonth",
+                  "settings": {},
+                  "postFuncBody": "return value / 1000000;",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 10,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "43c3fcf7-2efb-4f8d-8185-5a389d5ec5d7": {
+        "id": "43c3fcf7-2efb-4f8d-8185-5a389d5ec5d7",
+        "col": 16,
+        "row": 7,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 8,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Location accuracy (m)",
+          "units": "",
+          "actions": {},
+          "decimals": 1,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 1
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "locationAccuracy",
+                  "type": "timeseries",
+                  "_hash": 0.7746739888990745,
+                  "color": "#2196f3",
+                  "label": "Accuracy",
+                  "units": "m",
+                  "decimals": 1,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 4,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "458cc7d8-46cf-4a8e-bd41-747408d2fc7a": {
+        "id": "458cc7d8-46cf-4a8e-bd41-747408d2fc7a",
+        "col": 0,
+        "row": 0,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 12,
+        "sizeY": 8,
+        "title": "New widget",
+        "config": {
+          "title": "Position and track (last hour)",
+          "units": "-",
+          "decimals": 2,
+          "settings": {},
+          "widgetCss": "",
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "latitude",
+                  "type": "timeseries",
+                  "_hash": 0.7253169737002276,
+                  "color": "#2196f3",
+                  "label": "latitude",
+                  "settings": {}
+                },
+                {
+                  "name": "longitude",
+                  "type": "timeseries",
+                  "_hash": 0.3273260183348091,
+                  "color": "#4caf50",
+                  "label": "longitude",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 1,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "route_map_openstreetmap",
+        "bundleAlias": "maps",
+        "description": null,
+        "isSystemType": true
+      },
+      "4e046c4b-9f95-47fb-8791-7bcad54630bb": {
+        "id": "4e046c4b-9f95-47fb-8791-7bcad54630bb",
+        "col": 16,
+        "row": 0,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 4,
+        "sizeY": 4,
+        "title": "New widget",
+        "config": {
+          "title": "Speed",
+          "units": "km/h",
+          "actions": {},
+          "decimals": 0,
+          "settings": {
+            "ranges": [
+              {
+                "to": 160,
+                "from": 0,
+                "color": "#cfd8dc"
+              }
+            ],
+            "maxValue": 160,
+            "minValue": 0,
+            "titlePattern": "${value} km/h",
+            "majorTickInterval": 20,
+            "minorTickInterval": 5
+          },
+          "showTitle": true,
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "speed",
+                  "type": "timeseries",
+                  "_hash": 0.46563076211782806,
+                  "color": "#2196f3",
+                  "label": "speed",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 3,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "backgroundColor": "#fff",
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "circular_gauge",
+        "bundleAlias": "gauges",
+        "description": null,
+        "isSystemType": true
+      },
+      "54d6a495-ab6f-460f-aeb4-d517763b0cdd": {
+        "id": "54d6a495-ab6f-460f-aeb4-d517763b0cdd",
+        "col": 18,
+        "row": 10,
+        "type": "STATIC",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Device",
+          "actions": {
+            "bodyClick": [
+              {
+                "id": "9417468f-59e2-4b13-b2ae-98b892d61667",
+                "icon": "more_horiz",
+                "name": "Device",
+                "type": "updateDashboardState",
+                "setEntityId": false,
+                "openRightLayout": false,
+                "stateEntityParamName": null,
+                "targetDashboardStateId": "device"
+              }
+            ]
+          },
+          "decimals": 1,
+          "settings": {
+            "buttonTitle": "Device"
+          },
+          "showTitle": false,
+          "widgetCss": "",
+          "mobileOrder": 13,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "button_action_widget",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "5946621c-cdea-41e7-a274-c53bd1f010b2": {
+        "id": "5946621c-cdea-41e7-a274-c53bd1f010b2",
+        "col": 0,
+        "row": 12,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 12,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Altitude (m)",
+          "units": "",
+          "actions": {},
+          "decimals": 0,
+          "settings": {
+            "yaxis": {
+              "min": 0,
+              "color": "#545454",
+              "showLabels": true
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "decimals": 0,
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "altitude",
+                  "type": "timeseries",
+                  "_hash": 0.01102420857690467,
+                  "color": "#2196f3",
+                  "label": "Altitude",
+                  "units": "m",
+                  "decimals": 1,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 5,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "5e5d5251-0b57-4ba8-aa70-0ab6ad54dad5": {
+        "id": "5e5d5251-0b57-4ba8-aa70-0ab6ad54dad5",
+        "col": 6,
+        "row": 9,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Wi-Fi data today",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Wi-Fi data today</div><div class='oc-value'>${dataWifiToday:2} MB</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "dataWifiToday",
+                  "type": "timeseries",
+                  "_hash": 0.8151451358088668,
+                  "color": "#2196f3",
+                  "label": "dataWifiToday",
+                  "settings": {},
+                  "postFuncBody": "return value / 1000000;",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 8,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "641387f4-6335-42f9-96a1-d6cd8f3f1499": {
+        "id": "641387f4-6335-42f9-96a1-d6cd8f3f1499",
+        "col": 0,
+        "row": 17,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Activity",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Activity</div><div class='oc-value'>${activityType}</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "activityType",
+                  "type": "timeseries",
+                  "_hash": 0.5514439740713694,
+                  "color": "#2196f3",
+                  "label": "activityType",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 7,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "6ee44444-e223-4d96-955d-1810ea8f1413": {
+        "id": "6ee44444-e223-4d96-955d-1810ea8f1413",
+        "col": 0,
+        "row": 14,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 24,
+        "sizeY": 6,
+        "title": "New widget",
+        "config": {
+          "title": "Attitude (°)",
+          "units": "",
+          "actions": {},
+          "decimals": 1,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 1
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "roll",
+                  "type": "timeseries",
+                  "_hash": 0.64205424407968,
+                  "color": "#2196f3",
+                  "label": "Roll",
+                  "units": "°",
+                  "decimals": 1,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "type": "timeseries",
+                  "_hash": 0.01632680724752078,
+                  "color": "#4caf50",
+                  "label": "Pitch",
+                  "units": "°",
+                  "decimals": 1,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "type": "timeseries",
+                  "_hash": 0.006249068835589067,
+                  "color": "#ff9800",
+                  "label": "Yaw",
+                  "units": "°",
+                  "decimals": 1,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 6,
+          "widgetStyle": {},
+          "legendConfig": {
+            "showAvg": false,
+            "showMax": false,
+            "showMin": false,
+            "position": "bottom",
+            "direction": "row",
+            "showTotal": false
+          },
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "6f7bc684-4bee-46dd-92fa-5add645a9572": {
+        "id": "6f7bc684-4bee-46dd-92fa-5add645a9572",
+        "col": 0,
+        "row": 2,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 12,
+        "sizeY": 6,
+        "title": "New widget",
+        "config": {
+          "title": "Acceleration (m/s²)",
+          "units": "",
+          "actions": {},
+          "decimals": 2,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 2
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "decimals": 2,
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "accelX",
+                  "type": "timeseries",
+                  "_hash": 0.5050843024159948,
+                  "color": "#2196f3",
+                  "label": "X",
+                  "units": "m/s²",
+                  "decimals": 2,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                },
+                {
+                  "name": "accelY",
+                  "type": "timeseries",
+                  "_hash": 0.4141474459134038,
+                  "color": "#4caf50",
+                  "label": "Y",
+                  "units": "m/s²",
+                  "decimals": 2,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                },
+                {
+                  "name": "accelZ",
+                  "type": "timeseries",
+                  "_hash": 0.06407615745626216,
+                  "color": "#ff9800",
+                  "label": "Z",
+                  "units": "m/s²",
+                  "decimals": 2,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 2,
+          "widgetStyle": {},
+          "legendConfig": {
+            "showAvg": false,
+            "showMax": false,
+            "showMin": false,
+            "position": "bottom",
+            "direction": "row",
+            "showTotal": false
+          },
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "709555a7-6569-4cff-8bda-4399be1064c3": {
+        "id": "709555a7-6569-4cff-8bda-4399be1064c3",
+        "col": 0,
+        "row": 12,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Steps today",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Steps today</div><div class='oc-value'>${steps:0}</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "steps",
+                  "type": "timeseries",
+                  "_hash": 0.4051386567525589,
+                  "color": "#2196f3",
+                  "label": "steps",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 5,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "7133d33b-43d8-4886-bb01-25f83adcd3f4": {
+        "id": "7133d33b-43d8-4886-bb01-25f83adcd3f4",
+        "col": 0,
+        "row": 10,
+        "type": "STATIC",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Motion",
+          "actions": {
+            "bodyClick": [
+              {
+                "id": "a1a3ac1a-c8a7-4b17-97f7-72ec55e5f08f",
+                "icon": "more_horiz",
+                "name": "Motion",
+                "type": "updateDashboardState",
+                "setEntityId": false,
+                "openRightLayout": false,
+                "stateEntityParamName": null,
+                "targetDashboardStateId": "motion"
+              }
+            ]
+          },
+          "decimals": 1,
+          "settings": {
+            "buttonTitle": "Motion"
+          },
+          "showTitle": false,
+          "widgetCss": "",
+          "mobileOrder": 10,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "button_action_widget",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "72294f41-e0ef-4449-8aac-4d8aa028fc92": {
+        "id": "72294f41-e0ef-4449-8aac-4d8aa028fc92",
+        "col": 0,
+        "row": 2,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 16,
+        "sizeY": 10,
+        "title": "New widget",
+        "config": {
+          "title": "Position and track",
+          "units": "-",
+          "decimals": 2,
+          "settings": {},
+          "widgetCss": "",
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "latitude",
+                  "type": "timeseries",
+                  "_hash": 0.7253169737002276,
+                  "color": "#2196f3",
+                  "label": "latitude",
+                  "settings": {}
+                },
+                {
+                  "name": "longitude",
+                  "type": "timeseries",
+                  "_hash": 0.3273260183348091,
+                  "color": "#4caf50",
+                  "label": "longitude",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 2,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "route_map_openstreetmap",
+        "bundleAlias": "maps",
+        "description": null,
+        "isSystemType": true
+      },
+      "772e6a4c-a82b-4445-9156-bc9fbadce722": {
+        "id": "772e6a4c-a82b-4445-9156-bc9fbadce722",
+        "col": 0,
+        "row": 0,
+        "type": "STATIC",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Back to overview",
+          "actions": {
+            "bodyClick": [
+              {
+                "id": "de81adac-0368-48b0-b7f8-9bb5f56043f4",
+                "icon": "more_horiz",
+                "name": "Back to overview",
+                "type": "updateDashboardState",
+                "setEntityId": false,
+                "openRightLayout": false,
+                "stateEntityParamName": null,
+                "targetDashboardStateId": "default"
+              }
+            ]
+          },
+          "decimals": 1,
+          "settings": {
+            "buttonTitle": "Back to overview"
+          },
+          "showTitle": false,
+          "widgetCss": "",
+          "mobileOrder": 1,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "button_action_widget",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "7a4f5acf-ffcb-40e7-aba5-a2d454654768": {
+        "id": "7a4f5acf-ffcb-40e7-aba5-a2d454654768",
+        "col": 6,
+        "row": 9,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 24,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "About the data volume",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-note{width:100%;height:100%;display:flex;align-items:center;box-sizing:border-box;padding:0 6px;font-size:12px;line-height:16px;color:#78909c;}",
+            "cardHtml": "<div class='oc-note'>The data volume is counted by the app itself, only while it is active, and is an estimate. Data used while the app is not active, and data of other apps, are not included.</div>"
+          },
+          "widgetCss": "",
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "dataWifiToday",
+                  "type": "timeseries",
+                  "_hash": 0.8151451358088668,
+                  "color": "#2196f3",
+                  "label": "dataWifiToday",
+                  "settings": {},
+                  "postFuncBody": "return value / 1000000;",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 11,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "backgroundColor": "rgba(0,0,0,0)",
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "88ca74a2-3202-4644-8ad0-1a17ad32c0e5": {
+        "id": "88ca74a2-3202-4644-8ad0-1a17ad32c0e5",
+        "col": 0,
+        "row": 0,
+        "type": "STATIC",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Back to overview",
+          "actions": {
+            "bodyClick": [
+              {
+                "id": "961634a4-b74f-4c21-ba9e-c67cb98b47cb",
+                "icon": "more_horiz",
+                "name": "Back to overview",
+                "type": "updateDashboardState",
+                "setEntityId": false,
+                "openRightLayout": false,
+                "stateEntityParamName": null,
+                "targetDashboardStateId": "default"
+              }
+            ]
+          },
+          "decimals": 1,
+          "settings": {
+            "buttonTitle": "Back to overview"
+          },
+          "showTitle": false,
+          "widgetCss": "",
+          "mobileOrder": 1,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "button_action_widget",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "93889ea5-ec33-4942-8a42-a4034a255377": {
+        "id": "93889ea5-ec33-4942-8a42-a4034a255377",
+        "col": 12,
+        "row": 9,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Mobile data this month",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Mobile data this month</div><div class='oc-value'>${dataMobileMonth:2} MB</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "dataMobileMonth",
+                  "type": "timeseries",
+                  "_hash": 0.8181145531298954,
+                  "color": "#2196f3",
+                  "label": "dataMobileMonth",
+                  "settings": {},
+                  "postFuncBody": "return value / 1000000;",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 9,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "9467b5ba-e20b-4653-8508-0e80e463ba99": {
+        "id": "9467b5ba-e20b-4653-8508-0e80e463ba99",
+        "col": 0,
+        "row": 7,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Charging",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Charging</div><div class='oc-value'>${charging}</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "charging",
+                  "type": "timeseries",
+                  "_hash": 0.7858807695946549,
+                  "color": "#2196f3",
+                  "label": "charging",
+                  "settings": {},
+                  "postFuncBody": "return (value === true || value === \"true\") ? \"Yes\" : \"No\";",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 3,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "97c2d429-1ddc-4484-9a64-c84f7b00266f": {
+        "id": "97c2d429-1ddc-4484-9a64-c84f7b00266f",
+        "col": 12,
+        "row": 4,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 12,
+        "sizeY": 4,
+        "title": "New widget",
+        "config": {
+          "title": "Vibration (m/s²) – last 15 min",
+          "units": "",
+          "actions": {},
+          "decimals": 2,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 2
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "decimals": 2,
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": false,
+          "timewindow": {
+            "realtime": {
+              "interval": 1000,
+              "realtimeType": 0,
+              "timewindowMs": 900000
+            },
+            "aggregation": {
+              "type": "NONE",
+              "limit": 5000
+            },
+            "selectedTab": 0,
+            "displayValue": ""
+          },
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "accelMagnitude",
+                  "type": "timeseries",
+                  "_hash": 0.6887443492652938,
+                  "color": "#2196f3",
+                  "label": "Acceleration magnitude",
+                  "units": "m/s²",
+                  "decimals": 2,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 5,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "displayTimewindow": true,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": false
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "98bc6f69-aeb6-4d8a-87c3-c739cdf79ca9": {
+        "id": "98bc6f69-aeb6-4d8a-87c3-c739cdf79ca9",
+        "col": 6,
+        "row": 7,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Network",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Network</div><div class='oc-value'>${network}</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "network",
+                  "type": "timeseries",
+                  "_hash": 0.725272615479283,
+                  "color": "#2196f3",
+                  "label": "network",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 4,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "992318ef-cd5e-42cf-80a0-6e21eaaff6c2": {
+        "id": "992318ef-cd5e-42cf-80a0-6e21eaaff6c2",
+        "col": 16,
+        "row": 2,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 8,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Course",
+          "units": "°",
+          "actions": {},
+          "decimals": 0,
+          "settings": {
+            "ranges": [
+              {
+                "to": 360,
+                "from": 0,
+                "color": "#cfd8dc"
+              }
+            ],
+            "maxValue": 360,
+            "minValue": 0,
+            "titlePattern": "${value} °",
+            "majorTickInterval": 45,
+            "minorTickInterval": 15
+          },
+          "showTitle": true,
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "course",
+                  "type": "timeseries",
+                  "_hash": 0.7931188383746108,
+                  "color": "#2196f3",
+                  "label": "course",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 3,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "backgroundColor": "#fff",
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "circular_gauge",
+        "bundleAlias": "gauges",
+        "description": null,
+        "isSystemType": true
+      },
+      "9eed7101-980e-4cdf-b153-9db194e5e549": {
+        "id": "9eed7101-980e-4cdf-b153-9db194e5e549",
+        "col": 0,
+        "row": 0,
+        "type": "STATIC",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Back to overview",
+          "actions": {
+            "bodyClick": [
+              {
+                "id": "7f6824b6-119f-441f-9d55-a2c578e700bc",
+                "icon": "more_horiz",
+                "name": "Back to overview",
+                "type": "updateDashboardState",
+                "setEntityId": false,
+                "openRightLayout": false,
+                "stateEntityParamName": null,
+                "targetDashboardStateId": "default"
+              }
+            ]
+          },
+          "decimals": 1,
+          "settings": {
+            "buttonTitle": "Back to overview"
+          },
+          "showTitle": false,
+          "widgetCss": "",
+          "mobileOrder": 1,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "button_action_widget",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "a7e97772-2898-44c7-ac6d-c148ecc0100b": {
+        "id": "a7e97772-2898-44c7-ac6d-c148ecc0100b",
+        "col": 0,
+        "row": 2,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 24,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Battery level (%)",
+          "units": "",
+          "actions": {},
+          "decimals": 0,
+          "settings": {
+            "yaxis": {
+              "max": 100,
+              "min": 0,
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 0
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "decimals": 0,
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "batteryLevel",
+                  "type": "timeseries",
+                  "_hash": 0.9421091836810621,
+                  "color": "#2196f3",
+                  "label": "Battery",
+                  "units": "%",
+                  "decimals": 0,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  },
+                  "postFuncBody": "return value * 100;",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 2,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "ab40da25-cdc8-412b-875a-eefa86529c00": {
+        "id": "ab40da25-cdc8-412b-875a-eefa86529c00",
+        "col": 12,
+        "row": 8,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Activity",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Activity</div><div class='oc-value'>${activityType}</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "activityType",
+                  "type": "timeseries",
+                  "_hash": 0.01248863561893665,
+                  "color": "#2196f3",
+                  "label": "activityType",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 8,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "acc9138a-f346-4c11-b291-7a7a8cf1dd0a": {
+        "id": "acc9138a-f346-4c11-b291-7a7a8cf1dd0a",
+        "col": 6,
+        "row": 10,
+        "type": "STATIC",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Location",
+          "actions": {
+            "bodyClick": [
+              {
+                "id": "14563ba9-f3eb-4265-afd3-30ed5db2e221",
+                "icon": "more_horiz",
+                "name": "Location",
+                "type": "updateDashboardState",
+                "setEntityId": false,
+                "openRightLayout": false,
+                "stateEntityParamName": null,
+                "targetDashboardStateId": "location"
+              }
+            ]
+          },
+          "decimals": 1,
+          "settings": {
+            "buttonTitle": "Location"
+          },
+          "showTitle": false,
+          "widgetCss": "",
+          "mobileOrder": 11,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "button_action_widget",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "b8f5b12a-e81b-4da6-ae1a-3c1b9908ebe7": {
+        "id": "b8f5b12a-e81b-4da6-ae1a-3c1b9908ebe7",
+        "col": 12,
+        "row": 0,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 4,
+        "sizeY": 4,
+        "title": "New widget",
+        "config": {
+          "title": "Battery",
+          "units": "%",
+          "actions": {},
+          "decimals": 0,
+          "settings": {
+            "ranges": [
+              {
+                "to": 20,
+                "from": 0,
+                "color": "#e8574f"
+              },
+              {
+                "to": 100,
+                "from": 20,
+                "color": "#a4bc9d"
+              }
+            ],
+            "maxValue": 100,
+            "minValue": 0,
+            "titlePattern": "${value} %",
+            "majorTickInterval": 20,
+            "minorTickInterval": 5
+          },
+          "showTitle": true,
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "batteryLevel",
+                  "type": "timeseries",
+                  "_hash": 0.2201664406609649,
+                  "color": "#2196f3",
+                  "label": "batteryLevel",
+                  "settings": {},
+                  "postFuncBody": "return value * 100;",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 2,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "backgroundColor": "#fff",
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "circular_gauge",
+        "bundleAlias": "gauges",
+        "description": null,
+        "isSystemType": true
+      },
+      "b9a7f841-13c6-44c7-b5f2-6a128a13229d": {
+        "id": "b9a7f841-13c6-44c7-b5f2-6a128a13229d",
+        "col": 18,
+        "row": 7,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Power saving",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Power saving</div><div class='oc-value'>${powerSaving}</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "powerSaving",
+                  "type": "timeseries",
+                  "_hash": 0.7456916027747083,
+                  "color": "#2196f3",
+                  "label": "powerSaving",
+                  "settings": {},
+                  "postFuncBody": "return (value === true || value === \"true\") ? \"Yes\" : \"No\";",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 6,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "c73accb0-f703-4357-9ae8-d4c49101259d": {
+        "id": "c73accb0-f703-4357-9ae8-d4c49101259d",
+        "col": 20,
+        "row": 0,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 4,
+        "sizeY": 4,
+        "title": "New widget",
+        "config": {
+          "title": "Sound level",
+          "units": "dB",
+          "actions": {},
+          "decimals": 0,
+          "settings": {
+            "ranges": [
+              {
+                "to": 120,
+                "from": 0,
+                "color": "#cfd8dc"
+              }
+            ],
+            "maxValue": 120,
+            "minValue": 0,
+            "titlePattern": "${value} dB",
+            "majorTickInterval": 20,
+            "minorTickInterval": 5
+          },
+          "showTitle": true,
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "soundLevel",
+                  "type": "timeseries",
+                  "_hash": 0.2262765776315484,
+                  "color": "#2196f3",
+                  "label": "soundLevel",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 4,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "backgroundColor": "#fff",
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "circular_gauge",
+        "bundleAlias": "gauges",
+        "description": null,
+        "isSystemType": true
+      },
+      "c95aa530-113c-450f-857f-e399f3750d6b": {
+        "id": "c95aa530-113c-450f-857f-e399f3750d6b",
+        "col": 12,
+        "row": 8,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 12,
+        "sizeY": 6,
+        "title": "New widget",
+        "config": {
+          "title": "Magnetic field (µT)",
+          "units": "",
+          "actions": {},
+          "decimals": 1,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 1
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "magX",
+                  "type": "timeseries",
+                  "_hash": 0.314452573479191,
+                  "color": "#2196f3",
+                  "label": "X",
+                  "units": "µT",
+                  "decimals": 1,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                },
+                {
+                  "name": "magY",
+                  "type": "timeseries",
+                  "_hash": 0.08127112100236156,
+                  "color": "#4caf50",
+                  "label": "Y",
+                  "units": "µT",
+                  "decimals": 1,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                },
+                {
+                  "name": "magZ",
+                  "type": "timeseries",
+                  "_hash": 0.1433699738772639,
+                  "color": "#ff9800",
+                  "label": "Z",
+                  "units": "µT",
+                  "decimals": 1,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 5,
+          "widgetStyle": {},
+          "legendConfig": {
+            "showAvg": false,
+            "showMax": false,
+            "showMin": false,
+            "position": "bottom",
+            "direction": "row",
+            "showTotal": false
+          },
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "d0a6e20d-de21-4786-86e1-29e94fb6b7d7": {
+        "id": "d0a6e20d-de21-4786-86e1-29e94fb6b7d7",
+        "col": 0,
+        "row": 2,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Air pressure",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Air pressure</div><div class='oc-value'>${pressure:1} hPa</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "pressure",
+                  "type": "timeseries",
+                  "_hash": 0.7672474227899968,
+                  "color": "#2196f3",
+                  "label": "pressure",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 2,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "d24b4d0b-c6dc-42d5-bf51-5b0318da4c10": {
+        "id": "d24b4d0b-c6dc-42d5-bf51-5b0318da4c10",
+        "col": 0,
+        "row": 7,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 24,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Sound level (dB)",
+          "units": "",
+          "actions": {},
+          "decimals": 0,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 0
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "decimals": 0,
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "soundLevel",
+                  "type": "timeseries",
+                  "_hash": 0.7971940961663522,
+                  "color": "#2196f3",
+                  "label": "Sound level",
+                  "units": "dB",
+                  "decimals": 0,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 4,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "d311155d-a31c-4944-adf0-06d6fe7cb472": {
+        "id": "d311155d-a31c-4944-adf0-06d6fe7cb472",
+        "col": 0,
+        "row": 9,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Mobile data today",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Mobile data today</div><div class='oc-value'>${dataMobileToday:2} MB</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "dataMobileToday",
+                  "type": "timeseries",
+                  "_hash": 0.03529591378950925,
+                  "color": "#2196f3",
+                  "label": "dataMobileToday",
+                  "settings": {},
+                  "postFuncBody": "return value / 1000000;",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 7,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "d8829974-e301-4e0a-92a1-809b615080e8": {
+        "id": "d8829974-e301-4e0a-92a1-809b615080e8",
+        "col": 6,
+        "row": 17,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 18,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Activity history",
+          "units": "",
+          "decimals": 0,
+          "settings": {
+            "yaxis": {
+              "max": 5,
+              "min": 0,
+              "color": "#545454",
+              "tickSize": 1,
+              "showLabels": true,
+              "tickDecimals": 0,
+              "ticksFormatter": "var l = [\"stationary\",\"walking\",\"running\",\"cycling\",\"automotive\",\"unknown\"]; return l[Math.round(value)] !== undefined ? l[Math.round(value)] : \"\";"
+            },
+            "legend": {
+              "show": false
+            },
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "activityType",
+                  "type": "timeseries",
+                  "_hash": 0.6339478568902328,
+                  "color": "#2196f3",
+                  "label": "Activity",
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false,
+                    "axisPosition": "left",
+                    "showSeparateAxis": false,
+                    "tooltipValueFormatter": "var l = [\"stationary\",\"walking\",\"running\",\"cycling\",\"automotive\",\"unknown\"]; return l[Math.round(value)] !== undefined ? l[Math.round(value)] : \"\";"
+                  },
+                  "postFuncBody": "var m = {stationary:0, walking:1, running:2, cycling:3, automotive:4}; return m[value] !== undefined ? m[value] : 5;",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 8,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "state_chart",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "db5af995-c263-4027-ab24-b7a25670cdae": {
+        "id": "db5af995-c263-4027-ab24-b7a25670cdae",
+        "col": 12,
+        "row": 12,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 12,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Speed (km/h)",
+          "units": "",
+          "actions": {},
+          "decimals": 1,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 1
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "speed",
+                  "type": "timeseries",
+                  "_hash": 0.9075691632291827,
+                  "color": "#2196f3",
+                  "label": "Speed",
+                  "units": "km/h",
+                  "decimals": 1,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 6,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "e7ab2751-c80c-418f-91cd-43c491f8cd46": {
+        "id": "e7ab2751-c80c-418f-91cd-43c491f8cd46",
+        "col": 6,
+        "row": 8,
+        "type": "LATEST",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Charging",
+          "units": "",
+          "padding": "4px",
+          "decimals": 1,
+          "settings": {
+            "cardCss": ".oc-card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:2px;text-align:center;}\n.oc-label{font-size:13px;line-height:18px;color:#78909c;}\n.oc-value{font-size:24px;line-height:30px;font-weight:500;color:#37474f;}",
+            "cardHtml": "<div class='oc-card'><div class='oc-label'>Charging</div><div class='oc-value'>${charging}</div></div>"
+          },
+          "widgetCss": "",
+          "dropShadow": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "charging",
+                  "type": "timeseries",
+                  "_hash": 0.0005293785019148123,
+                  "color": "#2196f3",
+                  "label": "charging",
+                  "settings": {},
+                  "postFuncBody": "return (value === true || value === \"true\") ? \"Yes\" : \"No\";",
+                  "usePostProcessing": true
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 7,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "html_value_card",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "e9623691-50f6-4a8e-8529-cb152937d25d": {
+        "id": "e9623691-50f6-4a8e-8529-cb152937d25d",
+        "col": 6,
+        "row": 2,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 18,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Air pressure (hPa)",
+          "units": "",
+          "actions": {},
+          "decimals": 1,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 1
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "pressure",
+                  "type": "timeseries",
+                  "_hash": 0.4491423448024535,
+                  "color": "#2196f3",
+                  "label": "Air pressure",
+                  "units": "hPa",
+                  "decimals": 1,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 3,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "eda35386-70e0-43bc-b00c-2442e6b2bfd0": {
+        "id": "eda35386-70e0-43bc-b00c-2442e6b2bfd0",
+        "col": 6,
+        "row": 12,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 18,
+        "sizeY": 5,
+        "title": "New widget",
+        "config": {
+          "title": "Steps",
+          "units": "",
+          "actions": {},
+          "decimals": 0,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 0
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "decimals": 0,
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": false,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "steps",
+                  "type": "timeseries",
+                  "_hash": 0.3372649407716506,
+                  "color": "#2196f3",
+                  "label": "Steps",
+                  "units": "",
+                  "decimals": 0,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 6,
+          "widgetStyle": {},
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "f5e3a871-291a-4b6b-a323-de7afcdd181a": {
+        "id": "f5e3a871-291a-4b6b-a323-de7afcdd181a",
+        "col": 12,
+        "row": 10,
+        "type": "STATIC",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Environment & Activity",
+          "actions": {
+            "bodyClick": [
+              {
+                "id": "20537c92-65e3-4ed1-9bfd-5f9a215e01a8",
+                "icon": "more_horiz",
+                "name": "Environment & Activity",
+                "type": "updateDashboardState",
+                "setEntityId": false,
+                "openRightLayout": false,
+                "stateEntityParamName": null,
+                "targetDashboardStateId": "environment"
+              }
+            ]
+          },
+          "decimals": 1,
+          "settings": {
+            "buttonTitle": "Environment & Activity"
+          },
+          "showTitle": false,
+          "widgetCss": "",
+          "mobileOrder": 12,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "button_action_widget",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      },
+      "faf3a27c-bfad-4558-a577-2966dd7da205": {
+        "id": "faf3a27c-bfad-4558-a577-2966dd7da205",
+        "col": 0,
+        "row": 8,
+        "type": "TIMESERIES",
+        "image": null,
+        "sizeX": 12,
+        "sizeY": 6,
+        "title": "New widget",
+        "config": {
+          "title": "Rotation rate (rad/s)",
+          "units": "",
+          "actions": {},
+          "decimals": 3,
+          "settings": {
+            "yaxis": {
+              "color": "#545454",
+              "showLabels": true,
+              "tickDecimals": 3
+            },
+            "legend": {
+              "show": false,
+              "position": "nw",
+              "backgroundColor": "#f0f0f0",
+              "backgroundOpacity": 0.85,
+              "labelBoxBorderColor": "rgba(1, 1, 1, 0.45)"
+            },
+            "decimals": 3,
+            "shadowSize": 0
+          },
+          "widgetCss": "",
+          "showLegend": true,
+          "datasources": [
+            {
+              "name": null,
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "gyroX",
+                  "type": "timeseries",
+                  "_hash": 0.5422980902503478,
+                  "color": "#2196f3",
+                  "label": "X",
+                  "units": "rad/s",
+                  "decimals": 3,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                },
+                {
+                  "name": "gyroY",
+                  "type": "timeseries",
+                  "_hash": 0.6527271063304578,
+                  "color": "#4caf50",
+                  "label": "Y",
+                  "units": "rad/s",
+                  "decimals": 3,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                },
+                {
+                  "name": "gyroZ",
+                  "type": "timeseries",
+                  "_hash": 0.9489170647099948,
+                  "color": "#ff9800",
+                  "label": "Z",
+                  "units": "rad/s",
+                  "decimals": 3,
+                  "settings": {
+                    "fillLines": false,
+                    "showLines": true,
+                    "showPoints": false
+                  }
+                }
+              ],
+              "entityAliasId": "696b72ff-9230-c4b6-130c-6d1115d07ba4"
+            }
+          ],
+          "mobileOrder": 4,
+          "widgetStyle": {},
+          "legendConfig": {
+            "showAvg": false,
+            "showMax": false,
+            "showMin": false,
+            "position": "bottom",
+            "direction": "row",
+            "showTotal": false
+          },
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "noDataDisplayMessage": "No data",
+          "useDashboardTimewindow": true
+        },
+        "typeAlias": "basic_timeseries",
+        "bundleAlias": "charts",
+        "description": null,
+        "isSystemType": true
+      },
+      "ff715b24-3c95-41df-b9fe-4d82fff7ed52": {
+        "id": "ff715b24-3c95-41df-b9fe-4d82fff7ed52",
+        "col": 0,
+        "row": 0,
+        "type": "STATIC",
+        "image": null,
+        "sizeX": 6,
+        "sizeY": 2,
+        "title": "New widget",
+        "config": {
+          "title": "Back to overview",
+          "actions": {
+            "bodyClick": [
+              {
+                "id": "38e6542a-af7f-4ed3-aa29-54c7d4f361e3",
+                "icon": "more_horiz",
+                "name": "Back to overview",
+                "type": "updateDashboardState",
+                "setEntityId": false,
+                "openRightLayout": false,
+                "stateEntityParamName": null,
+                "targetDashboardStateId": "default"
+              }
+            ]
+          },
+          "decimals": 1,
+          "settings": {
+            "buttonTitle": "Back to overview"
+          },
+          "showTitle": false,
+          "widgetCss": "",
+          "mobileOrder": 1,
+          "titleTooltip": "",
+          "showTitleIcon": false,
+          "enableExportData": false,
+          "enableFullscreen": false,
+          "noDataDisplayMessage": "No data"
+        },
+        "typeAlias": "button_action_widget",
+        "bundleAlias": "cards",
+        "description": null,
+        "isSystemType": true
+      }
+    },
+    "settings": {
+      "showTitle": false,
+      "stateControllerId": "entity",
+      "toolbarAlwaysOpen": true,
+      "showEntitiesSelect": false,
+      "showDashboardExport": false,
+      "showDashboardsSelect": false,
+      "showDashboardTimewindow": true
+    },
+    "timewindow": {
+      "history": {
+        "interval": 1000,
+        "historyType": 0,
+        "timewindowMs": 60000,
+        "quickInterval": "CURRENT_DAY",
+        "fixedTimewindow": {
+          "endTimeMs": 1797199050000,
+          "startTimeMs": 1797112650000
+        }
+      },
+      "realtime": {
+        "interval": 1000,
+        "realtimeType": 0,
+        "timewindowMs": 3600000,
+        "quickInterval": "CURRENT_DAY"
+      },
+      "aggregation": {
+        "type": "NONE",
+        "limit": 5000
+      },
+      "selectedTab": 0,
+      "displayValue": ""
+    },
+    "entityAliases": {
+      "696b72ff-9230-c4b6-130c-6d1115d07ba4": {
+        "id": "696b72ff-9230-c4b6-130c-6d1115d07ba4",
+        "alias": "optiCLOUD Sensor device",
+        "filter": {
+          "type": "singleEntity",
+          "singleEntity": {
+            "id": "${deviceId}",
+            "entityType": "DEVICE"
+          },
+          "resolveMultiple": false
+        }
+      }
+    }
+  }
+}

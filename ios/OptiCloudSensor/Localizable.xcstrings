@@ -345,6 +345,92 @@
         }
       }
     },
+    "A Dashboard for Every Device" : {
+      "comment" : "Highlight of version 1.1",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Dashboard für jedes Gerät"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Dashboard pour chaque appareil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Dashboard per ogni dispositivo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Dashboard para cada dispositivo"
+          }
+        }
+      }
+    },
+    "A dashboard in optiCLOUD that shows the values of this device. It becomes the default dashboard in the tab Favorites." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Dashboard in optiCLOUD, das die Werte dieses Geräts zeigt. Es wird das Standard-Dashboard im Tab Favoriten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Dashboard dans optiCLOUD qui affiche les valeurs de cet appareil. Il devient le Dashboard par défaut dans l’onglet Favoris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Dashboard in optiCLOUD che mostra i valori di questo dispositivo. Diventa il Dashboard predefinito nella scheda Preferiti."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Dashboard en optiCLOUD que muestra los valores de este dispositivo. Pasa a ser el Dashboard predeterminado en la pestaña Favoritos."
+          }
+        }
+      }
+    },
+    "A new device gets a dashboard in optiCLOUD that shows its values. You find it right away in the tab Favorites." : {
+      "comment" : "Highlight of version 1.1",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein neues Gerät bekommt ein Dashboard in optiCLOUD, das seine Werte zeigt. Du findest es sofort im Tab Favoriten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un nouvel appareil reçoit dans optiCLOUD un Dashboard qui affiche ses valeurs. Vous le trouvez aussitôt dans l’onglet Favoris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un nuovo dispositivo riceve in optiCLOUD un Dashboard che ne mostra i valori. Lo trovi subito nella scheda Preferiti."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dispositivo nuevo recibe en optiCLOUD un Dashboard que muestra sus valores. Lo encuentras enseguida en la pestaña Favoritos."
+          }
+        }
+      }
+    },
     "A note in seconds, with a tap or with Siri. Without a network, it waits and is sent later." : {
       "comment" : "Highlight of version 0.8",
       "localizations" : {
@@ -538,6 +624,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuenta"
+          }
+        }
+      }
+    },
+    "Activate Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto aktivieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activer le compte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva account"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar cuenta"
           }
         }
       }
@@ -791,6 +905,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Luz ambiental"
+          }
+        }
+      }
+    },
+    "An account with this e-mail address already exists. Sign in with it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt bereits ein Konto mit dieser E-Mail-Adresse. Melde dich damit an."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un compte existe déjà avec cette adresse e-mail. Connectez-vous avec celui-ci."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esiste già un account con questo indirizzo e-mail. Accedi con quello."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya existe una cuenta con esta dirección de correo electrónico. Inicia sesión con ella."
           }
         }
       }
@@ -1156,6 +1298,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cargando"
+          }
+        }
+      }
+    },
+    "Check Your E-Mail" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schau in deine E-Mails"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultez vos e-mails"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla la tua e-mail"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa tu correo"
           }
         }
       }
@@ -1665,6 +1835,62 @@
         }
       }
     },
+    "Create Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto anlegen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer un compte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea account"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear cuenta"
+          }
+        }
+      }
+    },
+    "Create Dashboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard anlegen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer un Dashboard"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea Dashboard"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear Dashboard"
+          }
+        }
+      }
+    },
     "Created" : {
       "comment" : "Status of a note",
       "localizations" : {
@@ -1802,6 +2028,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lista de Dashboards"
+          }
+        }
+      }
+    },
+    "Dashboard Not Created" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard nicht angelegt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard non créé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard non creato"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard no creado"
           }
         }
       }
@@ -2591,6 +2845,34 @@
         }
       }
     },
+    "First name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorname"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prénom"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre"
+          }
+        }
+      }
+    },
     "Fixed" : {
       "comment" : "Kind of change in the version history",
       "localizations" : {
@@ -2700,6 +2982,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alto"
+          }
+        }
+      }
+    },
+    "I accept the privacy policy of optiMEAS." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich akzeptiere die Datenschutzerklärung von optiMEAS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’accepte la politique de confidentialité d’optiMEAS."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accetto l’informativa sulla privacy di optiMEAS."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acepto la política de privacidad de optiMEAS."
           }
         }
       }
@@ -2982,6 +3292,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipo de actividad"
+          }
+        }
+      }
+    },
+    "Last name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachname"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cognome"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apellidos"
           }
         }
       }
@@ -3803,6 +4141,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ningún dispositivo"
+          }
+        }
+      }
+    },
+    "No account yet? Create one with a tenant of your own. The app then sets up a device and a dashboard for you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch kein Konto? Leg eines mit einem eigenen Tenant an. Die App richtet dir dann ein Gerät und ein Dashboard ein."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de compte ? Créez-en un avec votre propre Tenant. L’app configure ensuite pour vous un appareil et un Dashboard."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai ancora un account? Creane uno con un tuo tenant. L’app poi ti configura un dispositivo e un Dashboard."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Aún no tienes cuenta? Crea una con un Tenant propio. La app te configura después un dispositivo y un Dashboard."
+          }
+        }
+      }
+    },
+    "No e-mail? Look in the spam folder. If the address is wrong, go back and correct it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine E-Mail? Schau im Spam-Ordner nach. Ist die Adresse falsch, geh zurück und korrigiere sie."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’e-mail ? Regardez dans le dossier des spams. Si l’adresse est fausse, revenez en arrière pour la corriger."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna e-mail? Controlla la cartella spam. Se l’indirizzo è sbagliato, torna indietro e correggilo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿No te ha llegado? Mira en la carpeta de spam. Si la dirección es incorrecta, vuelve atrás y corrígela."
           }
         }
       }
@@ -4956,6 +5350,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prioridad"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzerklärung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informativa sulla privacy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad"
           }
         }
       }
@@ -6706,6 +7128,35 @@
         }
       }
     },
+    "Taking over a device that is bound to another phone failed with HTTP 400. It works now." : {
+      "comment" : "Change in version 1.1",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Gerät zu übernehmen, das an ein anderes Telefon gebunden ist, scheiterte mit HTTP 400. Das funktioniert jetzt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre un appareil lié à un autre téléphone échouait avec HTTP 400. Cela fonctionne maintenant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rilevare un dispositivo collegato a un altro telefono non riusciva con HTTP 400. Ora funziona."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacerse cargo de un dispositivo vinculado a otro teléfono fallaba con HTTP 400. Ahora funciona."
+          }
+        }
+      }
+    },
     "Telemetry %@" : {
       "localizations" : {
         "de" : {
@@ -7103,6 +7554,35 @@
         }
       }
     },
+    "The default dashboard of a device shows in the tab Favorites right after you pick the device, before the phone sends." : {
+      "comment" : "Change in version 1.1",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Standard-Dashboard eines Geräts erscheint im Tab Favoriten, sobald du das Gerät wählst, noch bevor das Telefon sendet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Dashboard par défaut d’un appareil apparaît dans l’onglet Favoris dès que vous choisissez l’appareil, avant même que le téléphone n’envoie."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il Dashboard predefinito di un dispositivo compare nella scheda Preferiti appena scegli il dispositivo, prima ancora che il telefono invii."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Dashboard predeterminado de un dispositivo aparece en la pestaña Favoritos en cuanto eliges el dispositivo, antes de que el teléfono envíe."
+          }
+        }
+      }
+    },
     "The device is not bound to this phone. Sign in and choose the device again." : {
       "localizations" : {
         "de" : {
@@ -7127,6 +7607,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El dispositivo no está vinculado a este teléfono. Inicia sesión y vuelve a elegir el dispositivo."
+          }
+        }
+      }
+    },
+    "The device was created, but its dashboard could not be created. You can create one in optiCLOUD." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gerät wurde angelegt, sein Dashboard aber nicht. Du kannst eines in optiCLOUD anlegen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’appareil a été créé, mais pas son Dashboard. Vous pouvez en créer un dans optiCLOUD."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il dispositivo è stato creato, ma il suo Dashboard no. Puoi crearne uno in optiCLOUD."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El dispositivo se ha creado, pero su Dashboard no. Puedes crear uno en optiCLOUD."
           }
         }
       }
@@ -7467,6 +7975,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se puede acceder al servidor. %@"
+          }
+        }
+      }
+    },
+    "The server did not accept the e-mail address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat die E-Mail-Adresse nicht akzeptiert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur n’a pas accepté l’adresse e-mail."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il server non ha accettato l’indirizzo e-mail."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servidor no ha aceptado la dirección de correo electrónico."
           }
         }
       }
@@ -8118,6 +8654,34 @@
         }
       }
     },
+    "Try optiCLOUD" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optiCLOUD ausprobieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essayer optiCLOUD"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prova optiCLOUD"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probar optiCLOUD"
+          }
+        }
+      }
+    },
     "Type" : {
       "localizations" : {
         "de" : {
@@ -8485,6 +9049,34 @@
         }
       }
     },
+    "We sent an e-mail to %@. Open the link in it and set your password. Then come back here and sign in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir haben eine E-Mail an %@ geschickt. Öffne den Link darin und leg dein Passwort fest. Komm dann hierher zurück und melde dich an."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous avons envoyé un e-mail à %@. Ouvrez le lien qu’il contient et définissez votre mot de passe. Revenez ensuite ici pour vous connecter."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbiamo inviato un’e-mail a %@. Apri il link che contiene e imposta la tua password. Poi torna qui e accedi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hemos enviado un correo electrónico a %@. Abre el enlace que contiene y establece tu contraseña. Después vuelve aquí e inicia sesión."
+          }
+        }
+      }
+    },
     "Welcome" : {
       "localizations" : {
         "de" : {
@@ -8622,6 +9214,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Novedades de optiCLOUD Sensor"
+          }
+        }
+      }
+    },
+    "When you create a device, the app also creates a dashboard for it in optiCLOUD and makes it the default dashboard. A switch in the form turns this off." : {
+      "comment" : "Change in version 1.1",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du ein Gerät anlegst, legt die App dazu ein Dashboard in optiCLOUD an und macht es zum Standard-Dashboard. Ein Schalter im Formular schaltet das aus."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand vous créez un appareil, l’app crée aussi pour lui un Dashboard dans optiCLOUD et en fait le Dashboard par défaut. Un interrupteur dans le formulaire désactive cela."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando crei un dispositivo, l’app crea anche un Dashboard in optiCLOUD e lo rende il Dashboard predefinito. Un interruttore nel modulo lo disattiva."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando creas un dispositivo, la app crea además un Dashboard para él en optiCLOUD y lo convierte en el Dashboard predeterminado. Un interruptor del formulario lo desactiva."
           }
         }
       }
@@ -9078,6 +9699,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "optiCLOUD Sensor de optiMEAS es de código abierto con licencia MIT."
+          }
+        }
+      }
+    },
+    "optiCLOUD creates a tenant for you and sends you an e-mail to activate the account. There you set your password." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optiCLOUD legt einen Tenant für dich an und schickt dir eine E-Mail, um das Konto zu aktivieren. Dort legst du dein Passwort fest."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optiCLOUD crée un Tenant pour vous et vous envoie un e-mail pour activer le compte. Vous y définissez votre mot de passe."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optiCLOUD crea un tenant per te e ti invia un’e-mail per attivare l’account. Lì imposti la tua password."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optiCLOUD crea un Tenant para ti y te envía un correo electrónico para activar la cuenta. Allí estableces tu contraseña."
           }
         }
       }

@@ -109,6 +109,33 @@ public actor OptiCloudClient {
         }
     }
 
+    // MARK: Creating an account
+
+    /// The outcome of a registration the server refused.
+    public enum RegistrationError: Error, Hashable, Sendable {
+        /// An account with this e-mail address exists.
+        case accountExists
+        /// The server did not accept the input, usually the e-mail address.
+        case invalidInput(message: String?)
+    }
+
+    /// Creates a tenant and a user in it, who gets an e-mail to activate the account
+    /// (see `docs/spec/onboarding.md`, Creating an account). Needs no sign-in.
+    public func register(email: String, firstName: String, lastName: String) async throws {
+        do {
+            let _: JSONValue = try await send("POST", "/api/noauth/registration", body: [
+                "email": email.trimmingCharacters(in: .whitespaces).lowercased(),
+                "firstName": firstName.trimmingCharacters(in: .whitespaces),
+                "lastName": lastName.trimmingCharacters(in: .whitespaces),
+            ])
+        } catch OptiCloudError.api(400, let body) {
+            if body.message?.localizedCaseInsensitiveContains("exist") == true { throw RegistrationError.accountExists }
+            throw RegistrationError.invalidInput(message: body.message)
+        } catch OptiCloudError.http(400) {
+            throw RegistrationError.invalidInput(message: nil)
+        }
+    }
+
     /// Signs in with a role. If the server requires a code, confirm it with `verify(twoFactorToken:code:)`.
     public func login(username: String, password: String, authorityId: String) async throws -> LoginResult {
         let response: LoginResponse = try await send(
@@ -238,6 +265,43 @@ public actor OptiCloudClient {
         try await authorized("GET", "/api/dashboard/info/\(id)")
     }
 
+    // MARK: Dashboard from the template
+
+    /// The `defaultConfig` of a widget type (see `docs/spec/onboarding.md`, Defaults of the widgets).
+    public func widgetDefaults(_ type: DashboardTemplate.WidgetType) async throws -> JSONValue {
+        let answer: JSONValue = try await authorized("GET", "/api/widgetDescriptor", query: [
+            URLQueryItem(name: "isSystem", value: type.isSystem ? "true" : "false"),
+            URLQueryItem(name: "bundleAlias", value: type.bundleAlias),
+            URLQueryItem(name: "alias", value: type.typeAlias),
+        ])
+        guard case .object(let members) = answer, case .object(let descriptor)? = members["descriptor"],
+              let defaults = descriptor["defaultConfig"]
+        else { throw OptiCloudError.unexpectedAnswer }
+        return defaults
+    }
+
+    /// Creates a dashboard in the project of the session and returns its identifier.
+    public func createDashboard(_ dashboard: JSONValue) async throws -> String {
+        let answer: JSONValue = try await authorized("POST", "/api/dashboard", body: dashboard)
+        guard case .object(let members) = answer, case .object(let id)? = members["id"],
+              case .string(let value)? = id["id"]
+        else { throw OptiCloudError.unexpectedAnswer }
+        return value
+    }
+
+    /// Creates the dashboard of a device from the template and makes it the default dashboard of the device
+    /// (see `docs/spec/onboarding.md`, Dashboard from the template). Returns the identifier of the dashboard.
+    public func createDashboard(fromTemplate template: Data, deviceId: String, deviceName: String) async throws -> String {
+        let filled = try DashboardTemplate.fill(template, deviceId: deviceId, deviceName: deviceName)
+        var defaults: [DashboardTemplate.WidgetType: JSONValue] = [:]
+        for type in DashboardTemplate.widgetTypes(in: filled) {
+            defaults[type] = try await widgetDefaults(type)
+        }
+        let dashboardId = try await createDashboard(DashboardTemplate.complete(filled, defaults: defaults))
+        try await setSharedAttributes(deviceId: deviceId, ["dashboard": .string(dashboardId)])
+        return dashboardId
+    }
+
     // MARK: Journal
 
     /// Creates a note on a device (see `docs/spec/journal.md`, Note). The answer, the stored note, is not needed.
@@ -251,10 +315,21 @@ public actor OptiCloudClient {
         try await authorized("GET", "/api/plugins/telemetry/DEVICE/\(deviceId)/values/attributes/SHARED_SCOPE")
     }
 
+    /// Writes shared attributes (see `docs/spec/sign-in.md`, Binding). optiCLOUD creates keys with POST and refuses
+    /// one that exists; it changes keys with PUT and refuses one that is missing. So the client reads the keys first,
+    /// then changes the existing ones and creates the new ones.
     public func setSharedAttributes(deviceId: String, _ attributes: [String: JSONValue]) async throws {
-        let _: Empty = try await authorized(
-            "POST", "/api/plugins/telemetry/DEVICE/\(deviceId)/attributes/SHARED_SCOPE", body: attributes
-        )
+        guard !attributes.isEmpty else { return }
+        let path = "/api/plugins/telemetry/DEVICE/\(deviceId)/attributes/SHARED_SCOPE"
+        let existing = Set(try await sharedAttributes(deviceId: deviceId).map(\.key))
+        let changed = attributes.filter { existing.contains($0.key) }
+        let added = attributes.filter { !existing.contains($0.key) }
+        if !changed.isEmpty {
+            let _: Empty = try await authorized("PUT", path, body: changed)
+        }
+        if !added.isEmpty {
+            let _: Empty = try await authorized("POST", path, body: added)
+        }
     }
 
     // MARK: Requests

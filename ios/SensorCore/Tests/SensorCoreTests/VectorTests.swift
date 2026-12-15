@@ -356,3 +356,32 @@ struct VectorTests {
         #expect(versions == vector.versions)
     }
 }
+
+// MARK: dashboard-template.json
+
+extension VectorTests {
+    struct DashboardTemplateCase: Decodable, CustomTestStringConvertible {
+        let name: String
+        let template: JSONValue
+        let deviceId: String
+        let deviceName: String
+        let defaults: [String: JSONValue]
+        let requests: [String]
+        let dashboard: JSONValue
+        var testDescription: String { name }
+    }
+
+    @Test(arguments: try TestVectors.cases("dashboard-template", as: DashboardTemplateCase.self))
+    func dashboardTemplate(_ vector: DashboardTemplateCase) throws {
+        let filled = try DashboardTemplate.fill(
+            JSONEncoder().encode(vector.template), deviceId: vector.deviceId, deviceName: vector.deviceName
+        )
+        let types = DashboardTemplate.widgetTypes(in: filled)
+        #expect(Set(types.map { "\($0.bundleAlias)/\($0.typeAlias)" }) == Set(vector.requests))
+        var defaults: [DashboardTemplate.WidgetType: JSONValue] = [:]
+        for type in types {
+            defaults[type] = try #require(vector.defaults["\(type.bundleAlias)/\(type.typeAlias)"])
+        }
+        #expect(try DashboardTemplate.complete(filled, defaults: defaults) == vector.dashboard)
+    }
+}

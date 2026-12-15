@@ -348,6 +348,21 @@ final class SensorService {
         } else if settings.connected {
             connect()
         }
+        if let device { readSharedAttributes(of: device) }
+    }
+
+    /// Reads the shared attributes of a newly picked device through REST, so that a default dashboard set in optiCLOUD
+    /// shows before the phone connects (see `docs/spec/onboarding.md`, Dashboard from the template).
+    private func readSharedAttributes(of device: SelectedDevice) {
+        guard let client = app.client else { return }
+        Task { @MainActor in
+            guard let entries = try? await client.sharedAttributes(deviceId: device.id),
+                  app.device?.id == device.id
+            else { return }
+            let attributes = Dictionary(entries.map { ($0.key, $0.value) }) { _, last in last }
+                .filter { ["sendRate", "sensors", "dashboard"].contains($0.key) }
+            if !attributes.isEmpty { apply(attributes, complete: false) }
+        }
     }
 
     private func callLink(_ call: @escaping (DeviceLink) async -> Void) {
