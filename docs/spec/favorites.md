@@ -48,7 +48,10 @@ The user adds a page from one of these lists:
 
 ## Default dashboard
 
-The user sets a dashboard of the second or third section as the default dashboard, or removes the default. This is not possible while optiCLOUD manages the setting through the shared attribute `dashboard` (see [messages.md](messages.md)).
+The user sets a dashboard as the default dashboard: one of the second or third section, or any dashboard of the project of the session, picked from the dashboard list. Where the app keeps the setting depends on the shared attribute `dashboard` of the device:
+
+- **Without the attribute** the app keeps the default dashboard on the phone. The user can also remove it.
+- **With the attribute** optiCLOUD manages the setting (see [messages.md](messages.md)). The app then changes the attribute of the device in optiCLOUD, the way [sign-in.md](sign-in.md) describes for shared attributes, and applies the new value only when optiCLOUD has accepted it. This needs a signed-in user who may change the device; without one, or when optiCLOUD refuses, the default dashboard stays and the app says why. The change counts for every phone and for everyone who reads the attribute. The user cannot remove the default dashboard on the phone; that is done in optiCLOUD by deleting the attribute.
 
 ## Address of a page
 

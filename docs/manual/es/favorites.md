@@ -47,9 +47,9 @@ Mantén pulsado un favorito de optiCLOUD para adoptarlo con **Añadir a este tel
 
 ## Dashboard predeterminado
 
-Mantén pulsado un Dashboard y elige **Establecer como Dashboard predeterminado**. Aparecerá arriba del todo. Con **Quitar Dashboard predeterminado** en la primera entrada, la app vuelve a mostrar ahí el Inicio de optiCLOUD.
+Mantén pulsado un Dashboard y elige **Establecer como Dashboard predeterminado**. Aparecerá arriba del todo. Para elegir cualquier otro Dashboard del proyecto, toca **Elegir Dashboard predeterminado …** debajo de la primera entrada. Con **Quitar Dashboard predeterminado** en la primera entrada, la app vuelve a mostrar ahí el Inicio de optiCLOUD.
 
-El Dashboard predeterminado también se puede fijar mediante el Shared Attribute `dashboard` del dispositivo (consulta [El dispositivo en optiCLOUD](device-in-opticloud.md)). En ese caso no se puede cambiar en el teléfono.
+El Dashboard predeterminado también puede guardarse con el dispositivo en optiCLOUD, en el Shared Attribute `dashboard` (consulta [El dispositivo en optiCLOUD](device-in-opticloud.md)). Es así cuando la app creó el Dashboard junto con el dispositivo. Si eliges entonces otro Dashboard predeterminado, la app cambia el atributo en optiCLOUD. Para ello debes haber iniciado sesión, y el cambio vale para todos los teléfonos que usan este dispositivo. Un Dashboard predeterminado así solo se puede quitar en optiCLOUD, borrando el atributo.
 
 ## Abrir páginas
 

@@ -50,6 +50,7 @@ enum ReleaseNotes {
             ],
             changes: [
                 Change(.new, LocalizedStringResource("When you create a device, the app also creates a dashboard for it in optiCLOUD and makes it the default dashboard. A switch in the form turns this off.", comment: "Change in version 1.1")),
+                Change(.new, LocalizedStringResource("In the tab Favorites you can choose any dashboard of the project as the default dashboard, also when optiCLOUD keeps it with the device.", comment: "Change in version 1.1")),
                 Change(.improved, LocalizedStringResource("The default dashboard of a device shows in the tab Favorites right after you pick the device, before the phone sends.", comment: "Change in version 1.1")),
                 Change(.fixed, LocalizedStringResource("Taking over a device that is bound to another phone failed with HTTP 400. It works now.", comment: "Change in version 1.1")),
             ]

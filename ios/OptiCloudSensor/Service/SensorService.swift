@@ -116,10 +116,40 @@ final class SensorService {
         filter.mode = mode
     }
 
-    /// Sets or removes the default dashboard. Not possible while optiCLOUD manages it.
-    func setDefaultDashboard(_ id: String?) {
-        guard !settings.managed.contains("dashboard") else { return }
+    enum DefaultDashboardError: LocalizedError {
+        case notSignedIn, managed
+
+        var errorDescription: String? {
+            switch self {
+            case .notSignedIn: String(localized: "Sign in to optiCLOUD to change the default dashboard of this device.")
+            case .managed: String(localized: "The default dashboard is kept in optiCLOUD. Remove it there.")
+            }
+        }
+    }
+
+    /// Sets or removes the default dashboard (see `docs/spec/favorites.md`, Default dashboard). Without the shared
+    /// attribute `dashboard` the phone keeps it. With the attribute the app changes it in optiCLOUD, which needs a
+    /// signed-in user, and applies the value once optiCLOUD has accepted it; it cannot be removed on the phone then.
+    func setDefaultDashboard(_ id: String?) async throws {
+        guard settings.managed.contains("dashboard") else {
+            settings.dashboard = id
+            return
+        }
+        guard let id else { throw DefaultDashboardError.managed }
+        guard id != settings.dashboard else { return }
+        guard let client = app.client, let device = app.device, await client.isSignedIn else {
+            throw DefaultDashboardError.notSignedIn
+        }
+        try await client.setSharedAttributes(deviceId: device.id, ["dashboard": .string(id)])
+        guard app.device?.id == device.id else { return }
         settings.dashboard = id
+        log.add(.sharedAttribute, String(localized: "Default dashboard changed in optiCLOUD"), detail: id)
+    }
+
+    /// Whether the user can change the default dashboard now: always while the phone keeps it, and with a signed-in
+    /// user while optiCLOUD keeps it.
+    var canChangeDefaultDashboard: Bool {
+        !settings.managed.contains("dashboard") || (app.isSignedIn && app.device != nil)
     }
 
     /// The item keys this phone offers.

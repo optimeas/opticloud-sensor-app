@@ -7,6 +7,7 @@ Every version of the iOS app, newest first, in the format of [Keep a Changelog](
 ### Added
 
 - When you create a device, the app also creates a dashboard for it in optiCLOUD from a template and makes it the default dashboard. A switch in the form turns this off.
+- In the tab Favorites you can choose any dashboard of the project as the default dashboard, also when optiCLOUD keeps it with the device in the shared attribute `dashboard`; the app then changes the attribute.
 
 ### Changed
 

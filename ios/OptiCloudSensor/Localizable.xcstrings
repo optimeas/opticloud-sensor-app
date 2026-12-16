@@ -1386,6 +1386,34 @@
         }
       }
     },
+    "Choose Default Dashboard …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard-Dashboard wählen …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir le Dashboard par défaut …"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli il Dashboard predefinito …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir Dashboard predeterminado …"
+          }
+        }
+      }
+    },
     "Choose Device" : {
       "localizations" : {
         "de" : {
@@ -2196,6 +2224,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dashboard predeterminado"
+          }
+        }
+      }
+    },
+    "Default dashboard changed in optiCLOUD" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard-Dashboard in optiCLOUD geändert"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard par défaut modifié dans optiCLOUD"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard predefinito modificato in optiCLOUD"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard predeterminado cambiado en optiCLOUD"
           }
         }
       }
@@ -3208,6 +3264,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En primer plano"
+          }
+        }
+      }
+    },
+    "In the tab Favorites you can choose any dashboard of the project as the default dashboard, also when optiCLOUD keeps it with the device." : {
+      "comment" : "Change in version 1.1",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Tab Favoriten wählst du jedes Dashboard des Projekts als Standard-Dashboard, auch wenn optiCLOUD es beim Gerät speichert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans l’onglet Favoris, vous pouvez choisir n’importe quel Dashboard du projet comme Dashboard par défaut, même quand optiCLOUD l’enregistre avec l’appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nella scheda Preferiti puoi scegliere qualsiasi Dashboard del progetto come Dashboard predefinito, anche quando optiCLOUD lo salva con il dispositivo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la pestaña Favoritos puedes elegir cualquier Dashboard del proyecto como Dashboard predeterminado, también cuando optiCLOUD lo guarda con el dispositivo."
           }
         }
       }
@@ -6340,6 +6425,34 @@
         }
       }
     },
+    "Sign in to optiCLOUD to change the default dashboard of this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich bei optiCLOUD an, um das Standard-Dashboard dieses Geräts zu ändern."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous à optiCLOUD pour modifier le Dashboard par défaut de cet appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi a optiCLOUD per modificare il Dashboard predefinito di questo dispositivo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia sesión en optiCLOUD para cambiar el Dashboard predeterminado de este dispositivo."
+          }
+        }
+      }
+    },
     "Sign Out" : {
       "localizations" : {
         "de" : {
@@ -7550,6 +7663,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El control «Enviar a optiCLOUD» inicia y detiene el envío desde el centro de control, la pantalla bloqueada o el botón de acción."
+          }
+        }
+      }
+    },
+    "The default dashboard is kept in optiCLOUD. Remove it there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Standard-Dashboard ist in optiCLOUD gespeichert. Entferne es dort."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Dashboard par défaut est enregistré dans optiCLOUD. Retirez-le là-bas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il Dashboard predefinito è salvato in optiCLOUD. Rimuovilo lì."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Dashboard predeterminado se guarda en optiCLOUD. Quítalo allí."
+          }
+        }
+      }
+    },
+    "The default dashboard is kept with the device in optiCLOUD. A change counts for every phone of the device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Standard-Dashboard ist beim Gerät in optiCLOUD gespeichert. Eine Änderung gilt für jedes Telefon dieses Geräts."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Dashboard par défaut est enregistré avec l’appareil dans optiCLOUD. Une modification vaut pour chaque téléphone de l’appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il Dashboard predefinito è salvato con il dispositivo in optiCLOUD. Una modifica vale per ogni telefono del dispositivo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Dashboard predeterminado se guarda con el dispositivo en optiCLOUD. Un cambio vale para todos los teléfonos del dispositivo."
           }
         }
       }
@@ -9727,34 +9896,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "optiCLOUD crea un Tenant para ti y te envía un correo electrónico para activar la cuenta. Allí estableces tu contraseña."
-          }
-        }
-      }
-    },
-    "optiCLOUD manages the default dashboard of this device." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "optiCLOUD verwaltet das Standard-Dashboard dieses Geräts."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "optiCLOUD gère le Dashboard par défaut de cet appareil."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "optiCLOUD gestisce il Dashboard predefinito di questo dispositivo."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "optiCLOUD gestiona el Dashboard predeterminado de este dispositivo."
           }
         }
       }
