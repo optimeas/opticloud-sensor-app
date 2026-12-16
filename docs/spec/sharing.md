@@ -1,6 +1,6 @@
 # Sharing live
 
-**Status: planned.** Sharing needs a function of optiCLOUD that does not exist yet: a dashboard shared for a limited time. It is to be requested from the optiCLOUD developers. The app does not offer sharing until optiCLOUD has it. The interfaces below are a proposal; they are settled with the optiCLOUD developers and then written here.
+**Status: planned.** Sharing needs a function of optiCLOUD that does not exist yet: a dashboard shared for a limited time. It was requested from the optiCLOUD developers on 2026-12-16. The app does not offer sharing until optiCLOUD has it. The interfaces below are a proposal; they are settled with the optiCLOUD developers and then written here.
 
 A user shares the live values of the phone for a limited time with people who have no account in optiCLOUD. For example, on the way to a customer, the customer sees where the user is, how fast they travel, and when they arrive, on the dashboard of the device, updated every second. Sharing shows people outside optiCLOUD what optiCLOUD can do, so it serves the users and the marketing of optiCLOUD alike.
 
@@ -34,6 +34,6 @@ Proposed interface, to be settled:
 
 ## Open points
 
-1. **The function in optiCLOUD**, as described above, to be requested from the optiCLOUD developers.
+1. **The function in optiCLOUD**, as described above, requested from the optiCLOUD developers on 2026-12-16.
 2. **Permissions.** Who may share: tenant administrators, and tenant users with the right to change the dashboard.
 3. **Default dashboard required.** Without a default dashboard the app does not offer sharing; decide whether it offers to pick one.
