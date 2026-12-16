@@ -16,6 +16,7 @@ This directory is the master for the behavior of optiCLOUD Sensor. The iOS app a
 | [onboarding.md](onboarding.md) | Creating an account from the app ("Try optiCLOUD"), the automatic setup, the dashboard of a new device from the template | Draft |
 | [templates/](templates/) | The dashboard template the apps carry | Draft |
 | [favorites.md](favorites.md) | Pages of the web application in the tab Favorites | Draft |
+| [sharing.md](sharing.md) | Sharing the default dashboard live for a limited time; needs a timed share in optiCLOUD | Planned |
 | [offline-queue.md](offline-queue.md) | Buffering and delivery of telemetry and journal entries | Draft |
 | [journal.md](journal.md) | Journal entries as notes, the quick note | Draft |
 | [whats-new.md](whats-new.md) | Welcome screen, what is new after an update, version history | Draft |
