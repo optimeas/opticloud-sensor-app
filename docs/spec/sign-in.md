@@ -108,7 +108,7 @@ Devices that the app uses have the device type **`optiCLOUD Sensor App`**. The a
 
 The app lists the devices with `GET /api/devices?projectId=<projectId>&limit=<n>&page=<p>`.
 
-- The list holds the devices of exactly this project, not those of its sub-projects. A device the user picks is therefore in the project the app shows. `GET /api/tenants/<tenantId>/devices?projectId=<projectId>`, which the web application uses for its device list, also returns the devices of all sub-projects; the app does not use it. Changed on 2026-10-27; the Android app still uses the list with sub-projects.
+- The list holds the devices of exactly this project, not those of its sub-projects. A device the user picks is therefore in the project the app shows. `GET /api/tenants/<tenantId>/devices?projectId=<projectId>`, which the web application uses for its device list, also returns the devices of all sub-projects; the app does not use it. Changed on 2026-10-27.
 - An optional `textSearch` filters by the start of the name, with regard to case.
 - The answer is a page: `{ "data": [ … ], "hasNext": true }`. Pages are counted from 0.
 - Each device has the members `id`, `name`, and `type`, and can have a `label`. The app shows the name.
