@@ -187,9 +187,8 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
 
     private suspend fun loadDevices(search: String) {
         val claims = client.claims ?: throw OptiCloudException.NotSignedIn()
-        val tenantId = claims.tenantId ?: throw OptiCloudException.UnexpectedAnswer()
         val projectId = claims.projectId ?: throw OptiCloudException.UnexpectedAnswer()
-        val devices = client.devices(tenantId, projectId, search.trim()).filter { it.isSensorAppDevice }
+        val devices = client.devices(projectId, search.trim()).filter { it.isSensorAppDevice }
         val rows = coroutineScope {
             devices.map { device ->
                 async { DeviceRow(device, Binding.of(client.sharedAttributes(device.id), app.installationId)) }
@@ -211,12 +210,24 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
             credentials.enabled == false -> show(UserMessage(R.string.error_device_blocked))
             else -> {
                 val claims = client.claims
-                val tenant = tenant ?: app.state.value.device?.tenant ?: Named(claims?.tenantId ?: "", "")
+                val tenant = tenant ?: sessionTenant() ?: app.state.value.device?.tenant ?: Named(claims?.tenantId ?: "", "")
                 val project = project ?: Named(claims?.projectId ?: "", "")
                 app.setDevice(DeviceChoice(tenant, project, Named(device.id, device.name)), token)
                 _state.value = SignInState(active = false)
             }
         }
+    }
+
+    /**
+     * The tenant of a running session, when the user picks a device without signing in again. Only its name is
+     * missing, so a failure here does not stop the choice of the device.
+     */
+    private suspend fun sessionTenant(): Named? = try {
+        client.sessionRole()?.tenant?.let { Named(it.id, it.name) }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
     }
 
     private fun go(step: Step) = _state.update { it.copy(step = step, message = null) }

@@ -105,6 +105,14 @@ class OptiCloudClient(
         }
     }
 
+    /** The role of the running session, read from the user's roles; it carries the name of the tenant. */
+    suspend fun sessionRole(): Role? {
+        val claims = claims ?: throw OptiCloudException.NotSignedIn()
+        val userId = claims.userId ?: throw OptiCloudException.UnexpectedAnswer("access token without userId")
+        return authorized("GET", "/api/auth/user/$userId/authorities", ListSerializer(Role.serializer()))
+            .firstOrNull { it.authorityId == claims.authorityDataId }
+    }
+
     // Projects
 
     /** The project tree of the role. */
@@ -117,8 +125,11 @@ class OptiCloudClient(
 
     // Devices
 
-    /** All devices of the project of the session, of every type. Keep those with [Device.isSensorAppDevice]. */
-    suspend fun devices(tenantId: String, projectId: String, textSearch: String? = null): List<Device> {
+    /**
+     * All devices of exactly this project, without those of its sub-projects, of every type.
+     * Keep those with [Device.isSensorAppDevice].
+     */
+    suspend fun devices(projectId: String, textSearch: String? = null): List<Device> {
         val devices = mutableListOf<Device>()
         var page = 0
         while (true) {
@@ -128,7 +139,7 @@ class OptiCloudClient(
                 add("page" to page.toString())
                 if (!textSearch.isNullOrEmpty()) add("textSearch" to textSearch)
             }
-            val result = authorized("GET", "/api/tenants/$tenantId/devices", Page.serializer(Device.serializer()), query)
+            val result = authorized("GET", "/api/devices", Page.serializer(Device.serializer()), query)
             devices += result.data
             if (!result.hasNext) return devices
             page++
@@ -147,8 +158,16 @@ class OptiCloudClient(
     suspend fun sharedAttributes(deviceId: String): List<AttributeEntry> =
         authorized("GET", "/api/plugins/telemetry/DEVICE/$deviceId/values/attributes/SHARED_SCOPE", ListSerializer(AttributeEntry.serializer()))
 
+    /**
+     * Writes shared attributes. optiCLOUD creates keys only with POST and changes them only with PUT, so the
+     * existing keys are read first.
+     */
     suspend fun setSharedAttributes(deviceId: String, attributes: JsonObject) {
-        authorized<Unit>("POST", "/api/plugins/telemetry/DEVICE/$deviceId/attributes/SHARED_SCOPE", null, body = attributes)
+        val existing = sharedAttributes(deviceId).mapTo(HashSet()) { it.key }
+        val (changed, created) = attributes.entries.partition { it.key in existing }
+        val path = "/api/plugins/telemetry/DEVICE/$deviceId/attributes/SHARED_SCOPE"
+        if (changed.isNotEmpty()) authorized<Unit>("PUT", path, null, body = JsonObject(changed.associate { it.toPair() }))
+        if (created.isNotEmpty()) authorized<Unit>("POST", path, null, body = JsonObject(created.associate { it.toPair() }))
     }
 
     // Requests

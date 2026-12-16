@@ -202,7 +202,7 @@ class OptiCloudClientTest {
     @Test
     fun devicesAreReadPageByPage() = runTest {
         val transport = FakeTransport()
-        transport.on("GET", "/api/tenants/t1/devices") { request ->
+        transport.on("GET", "/api/devices") { request ->
             if ("page=0" in request.url) {
                 ok("""{"data":[{"id":{"entityType":"DEVICE","id":"d1"},"name":"Pump","type":"default"}],"hasNext":true}""")
             } else {
@@ -211,11 +211,11 @@ class OptiCloudClientTest {
         }
         val client = OptiCloudClient(address, fresh, transport, nowMillis = { now })
 
-        val devices = client.devices("t1", "p1", textSearch = "an na")
+        val devices = client.devices("p1", textSearch = "an na")
         assertEquals(listOf("d1", "d2"), devices.map { it.id })
         assertEquals(listOf(false, true), devices.map { it.isSensorAppDevice })
         assertEquals(
-            "https://example.com/api/tenants/t1/devices?projectId=p1&limit=100&page=1&textSearch=an%20na",
+            "https://example.com/api/devices?projectId=p1&limit=100&page=1&textSearch=an%20na",
             transport.requests[1].url,
         )
     }
@@ -227,7 +227,6 @@ class OptiCloudClientTest {
         transport.on("GET", "/api/plugins/telemetry/DEVICE/d1/values/attributes/SHARED_SCOPE") {
             ok("""[{"key":"sendRate","value":5,"lastUpdateTs":1},{"key":"sensorAppInstallation","value":"abc","lastUpdateTs":2}]""")
         }
-        transport.on("POST", "/api/plugins/telemetry/DEVICE/d1/attributes/SHARED_SCOPE") { HttpResponse(200, ByteArray(0)) }
         val client = OptiCloudClient(address, fresh, transport, nowMillis = { now })
 
         assertEquals(DeviceCredentials("ACCESS_TOKEN", "tok", true), client.credentials("d1"))
@@ -235,9 +234,56 @@ class OptiCloudClientTest {
         assertEquals(Binding.THIS_PHONE, Binding.of(attributes, "abc"))
         assertEquals(Binding.OTHER_PHONE, Binding.of(attributes, "xyz"))
         assertEquals(Binding.NONE, Binding.of(attributes.take(1), "abc"))
+    }
+
+    @Test
+    fun existingSharedAttributesAreChangedWithPutNewOnesCreatedWithPost() = runTest {
+        // optiCLOUD answers POST for an existing key and PUT for a missing one with 400 (dev server, 2026-12-15).
+        val path = "/api/plugins/telemetry/DEVICE/d1/attributes/SHARED_SCOPE"
+        val transport = FakeTransport()
+        transport.on("GET", "/api/plugins/telemetry/DEVICE/d1/values/attributes/SHARED_SCOPE") {
+            ok("""[{"key":"sensorAppInstallation","value":"other","lastUpdateTs":2}]""")
+        }
+        transport.on("POST", path) { HttpResponse(200, ByteArray(0)) }
+        transport.on("PUT", path) { HttpResponse(200, ByteArray(0)) }
+        val client = OptiCloudClient(address, fresh, transport, nowMillis = { now })
+
+        client.setSharedAttributes("d1", JsonObject(mapOf(BINDING_ATTRIBUTE to JsonPrimitive("abc"), "dashboard" to JsonPrimitive("db1"))))
+        val writes = transport.requests.drop(1)
+        assertEquals(listOf("PUT", "POST"), writes.map { it.method })
+        assertEquals(JsonObject(mapOf(BINDING_ATTRIBUTE to JsonPrimitive("abc"))), writes[0].json())
+        assertEquals(JsonObject(mapOf("dashboard" to JsonPrimitive("db1"))), writes[1].json())
+    }
+
+    @Test
+    fun onlyNewSharedAttributesNeedNoPut() = runTest {
+        val path = "/api/plugins/telemetry/DEVICE/d1/attributes/SHARED_SCOPE"
+        val transport = FakeTransport()
+        transport.on("GET", "/api/plugins/telemetry/DEVICE/d1/values/attributes/SHARED_SCOPE") { ok("[]") }
+        transport.on("POST", path) { HttpResponse(200, ByteArray(0)) }
+        val client = OptiCloudClient(address, fresh, transport, nowMillis = { now })
 
         client.setSharedAttributes("d1", JsonObject(mapOf(BINDING_ATTRIBUTE to JsonPrimitive("abc"))))
-        assertEquals("abc", transport.requests.last().json().getValue(BINDING_ATTRIBUTE).jsonPrimitive.content)
+        assertEquals(listOf("GET", "POST"), transport.requests.map { it.method })
+    }
+
+    @Test
+    fun authoritiesOfTheSessionUser() = runTest {
+        val transport = FakeTransport()
+        transport.on("GET", "/api/auth/user/u1/authorities") {
+            ok("""[{"authorityId":{"id":"a0"},"authority":"TENANT_USER","tenant":{"id":{"id":"t0"},"name":"Other"},"enabled":true},{"authorityId":{"id":"a1"},"authority":"TENANT_ADMIN","tenant":{"id":{"id":"t1"},"name":"Example"},"enabled":true}]""")
+        }
+        val client = OptiCloudClient(address, fresh, transport, nowMillis = { now })
+
+        assertEquals("Example", client.sessionRole()?.tenant?.name)
+        assertEquals("Bearer ${fresh.token}", transport.requests.single().headers["X-Authorization"])
+    }
+
+    @Test
+    fun sessionRoleIsNullWhenNoRoleMatches() = runTest {
+        val transport = FakeTransport()
+        transport.on("GET", "/api/auth/user/u1/authorities") { ok("""[{"authorityId":{"id":"a0"},"enabled":true}]""") }
+        assertNull(OptiCloudClient(address, fresh, transport, nowMillis = { now }).sessionRole())
     }
 
     @Test
