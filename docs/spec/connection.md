@@ -135,7 +135,8 @@ On Android (planned), the status is the notification of the foreground service w
 ## Keeping the connection alive
 
 - The app sends a PINGREQ when it has sent nothing for the keep-alive time of 60 seconds. The server ends a session that has shown no activity for five minutes, so the keep-alive must stay well below that.
-- The server does not close a silent connection on its own. The app must therefore detect a dead connection itself: if a PINGRESP does not arrive within 20 seconds, the app closes the connection and treats it as lost.
+- The server does not close a silent connection on its own. The app must therefore detect a dead connection itself: if a PINGRESP does not arrive within 20 seconds, the app closes the connection and treats it as lost. A dead connection is thus noticed at most 80 seconds after the last packet sent.
+- The Android app uses a keep-alive of 40 seconds. Its MQTT client, HiveMQ MQTT Client 1.4, waits for a PINGRESP as long as the keep-alive time, and this wait cannot be set. With 40 seconds it notices a dead connection at the same 80 seconds at most; in return it sends a PINGREQ after 40 seconds without a sent packet. Decided on 2026-12-17.
 
 ## Reconnecting
 
@@ -162,7 +163,7 @@ What counts, in detail:
 - **MQTT packets** are counted with their size in MQTT 3.1.1: one byte of packet type, one to four bytes of remaining length, and the remaining length. The app computes the size from what it sends and receives, because the MQTT libraries do not report it. The test vectors are in [`mqtt-packet-size.json`](vectors/mqtt-packet-size.json).
   - For each established connection: CONNECT sent, CONNACK received, SUBSCRIBE sent, SUBACK received. Attempts that fail before CONNACK are not counted.
   - For each message the app publishes with QoS 1: PUBLISH sent, PUBACK received. For each message it receives: PUBLISH received, and PUBACK sent if it came with QoS 1.
-  - The client sends a PINGREQ after the keep-alive time of 60 seconds without a sent packet. The app counts a PINGREQ sent and a PINGRESP received for every full 60 seconds without a sent packet.
+  - The client sends a PINGREQ after the keep-alive time of 60 seconds without a sent packet. The app counts a PINGREQ sent and a PINGRESP received for every full 60 seconds without a sent packet. The Android app, with its keep-alive of 40 seconds, counts them for every full 40 seconds.
 - **REST requests and answers** are counted as the app sees them: the start line as in HTTP/1.1 (`POST /api/auth/login HTTP/1.1`, `HTTP/1.1 200`), each header line, the empty line, and the body. Headers the system adds on its own are not seen and not counted.
 - The 80 bytes of overhead are added to each MQTT packet and to each REST request and each answer.
 - The totals per period and the values of `dataVolume` are the sums of the days; the test vectors are in [`data-volume.json`](vectors/data-volume.json).
@@ -171,4 +172,4 @@ The app shows sent and received data for today, this week (from Monday), and thi
 
 ## Open points
 
-1. The MQTT client of the Android app, HiveMQ MQTT Client 1.4, waits for a PINGRESP as long as the keep-alive time, and this wait cannot be set. With a keep-alive of 60 seconds, the Android app therefore detects a dead connection only up to 120 seconds after the last packet instead of 80 seconds. To be decided for Android: accept the longer time, or use a shorter keep-alive. Until then the Android app keeps the 60 seconds.
+None at the moment.

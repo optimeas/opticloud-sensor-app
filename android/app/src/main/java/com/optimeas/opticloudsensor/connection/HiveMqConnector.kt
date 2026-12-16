@@ -24,8 +24,9 @@ import kotlinx.coroutines.future.await
  * Opens MQTT connections with the HiveMQ MQTT Client: MQTT 3.1.1 over TLS, verified against the system trust
  * store, with the device token as user name and no password (see `docs/spec/connection.md`).
  *
- * The client closes a connection when no PINGRESP arrives within the keep-alive time; the specification asks for
- * 20 seconds, which the client does not allow to set (see the open points of `docs/spec/connection.md`).
+ * The client closes a connection when no PINGRESP arrives within the keep-alive time, which cannot be set apart.
+ * With a keep-alive of 40 seconds a dead connection is noticed at most 80 seconds after the last packet sent, as the
+ * specification asks (see `docs/spec/connection.md`, Keeping the connection alive).
  */
 class HiveMqConnector : MqttConnector {
     override suspend fun connect(endpoint: MqttEndpoint, onMessage: (String, String) -> Unit): MqttSession {
@@ -100,6 +101,6 @@ class HiveMqConnector : MqttConnector {
     }
 
     private companion object {
-        const val KEEP_ALIVE_SECONDS = 60
+        const val KEEP_ALIVE_SECONDS = 40
     }
 }
