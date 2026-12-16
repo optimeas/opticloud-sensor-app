@@ -1,6 +1,6 @@
 # Onboarding
 
-**Status: draft.** The iOS app implements the dashboard from the template when a device is created in the device selection, and "Try optiCLOUD" with the automatic setup in development builds only (see [Availability](#availability)). The interfaces were read from the optiCLOUD source on 2026-12-15. Creating a dashboard from the template and the registration were tested against optiCLOUD servers on 2026-12-15: a new address got status 200 and an inactive user, an existing one status 400 with the message "User with specified email already exists!" and `errorCode` 31. Signing in after the activation and the automatic setup are not yet tested.
+**Status: draft.** The iOS app implements the dashboard from the template when a device is created in the device selection, and "Try optiCLOUD" with the automatic setup in development builds only (see [Availability](#availability)). The interfaces were read from the optiCLOUD source on 2026-12-15. Creating a dashboard from the template and the registration were tested against optiCLOUD servers on 2026-12-15: a new address got status 200 and an inactive user, an existing one status 400 with the message "User with specified email already exists!" and `errorCode` 31. Signing in after the activation and the automatic setup are not yet tested. On 2026-12-16 a registration with a Gmail address got status 200 and the server logged the activation e-mail as sent, but it never reached the mailbox; see open point 7.
 
 A new user should see values of their own phone in optiCLOUD within a few minutes. There are two kinds of new users:
 
@@ -135,7 +135,7 @@ The dashboard from the template does not depend on this switch.
 
 ## Open points
 
-The points 1 to 4 and 6 were requested from the optiCLOUD developers on 2026-12-15; deleting the account comes first, because without it the store versions cannot offer "Try optiCLOUD".
+The points 1 to 4 and 6 were requested from the optiCLOUD developers on 2026-12-15, point 7 on 2026-12-16. Deleting the account and the delivery of the e-mails come first, because without them the store versions cannot offer "Try optiCLOUD".
 
 1. **Deleting the account.** An app that creates accounts must also delete them. Planned: a tenant administrator of a tenant created by "Try optiCLOUD" deletes the account and with it the tenant, its devices, and its data, in the app and in the web application. In other tenants a user deletes only their own account. optiCLOUD has no interface for this yet.
 2. **Free accounts.** Planned limits for tenants created by "Try optiCLOUD": up to 3 phones and 2 other devices, data kept for 2 months. Tenants that were not activated are deleted after 7 days; tenants without sign-in and without data from devices for 12 months are deleted after warnings by e-mail. This needs a separate tenant profile and jobs in optiCLOUD.
@@ -143,3 +143,4 @@ The points 1 to 4 and 6 were requested from the optiCLOUD developers on 2026-12-
 4. **Terms of use** for free accounts. optiMEAS proposes them to the optiCLOUD developers, who keep them in optiCLOUD and serve them at a fixed public address, in English and German; the form then links them, and optiCLOUD stores which version the user accepted. The proposal is [terms-free-accounts.md](terms-free-accounts.md), a draft that a lawyer still has to review.
 5. **Returning to the app** after the activation, for example with a link that opens the app; for now the user switches back by hand.
 6. **News of a sign-up.** optiMEAS learns about every new account created by "Try optiCLOUD" by e-mail to its info addresses in Switzerland and Germany.
+7. **Delivery of the e-mails (blocker).** Newcomers activate their account with the link in an e-mail, so the activation e-mail must reach the common free mail services. On 2026-12-16 it did not reach a Gmail address, not even its spam folder, though the server logged it as sent; e-mails of the same sender do reach the mailboxes of optiMEAS. The sender domain of optiCLOUD publishes neither SPF nor DMARC, and Gmail refuses senders without SPF or DKIM since 2024. Needed: SPF, DKIM, and DMARC for the server that sends the e-mails of optiCLOUD, then a test with Gmail, Outlook.com, and iCloud Mail. The same applies to the e-mails for resetting a password and for confirmation codes.
