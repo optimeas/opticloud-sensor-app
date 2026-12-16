@@ -10,6 +10,7 @@ struct FavoritesView: View {
     @State private var model = FavoritesModel()
     @State private var picker: Picker?
     @State private var page: OpenPage?
+    @State private var defaultProblem: String?
 
     private struct OpenPage: Identifiable {
         let favorite: Favorite
@@ -18,7 +19,7 @@ struct FavoritesView: View {
     }
 
     private enum Picker: String, Identifiable {
-        case dashboard, device
+        case dashboard, device, defaultDashboard
         var id: String { rawValue }
     }
 
@@ -28,16 +29,29 @@ struct FavoritesView: View {
                 Section {
                     FavoriteRow(favorite: first, action: open)
                         .contextMenu {
-                            if service.settings.dashboard != nil {
-                                Button("Remove Default Dashboard", systemImage: "star.slash") {
-                                    service.setDefaultDashboard(nil)
+                            if app.isSignedIn {
+                                Button("Choose Default Dashboard …", systemImage: "star") {
+                                    picker = .defaultDashboard
                                 }
-                                .disabled(isDashboardManaged)
+                                .disabled(!service.canChangeDefaultDashboard)
+                            }
+                            if service.settings.dashboard != nil, !isDashboardManaged {
+                                Button("Remove Default Dashboard", systemImage: "star.slash") {
+                                    setDefault(nil)
+                                }
                             }
                         }
+                    if app.isSignedIn {
+                        Button("Choose Default Dashboard …", systemImage: "star") {
+                            picker = .defaultDashboard
+                        }
+                        .disabled(!service.canChangeDefaultDashboard)
+                    }
                 } footer: {
-                    if isDashboardManaged {
-                        Text("optiCLOUD manages the default dashboard of this device.")
+                    if let defaultProblem {
+                        Text(defaultProblem).foregroundStyle(.red)
+                    } else if isDashboardManaged {
+                        Text("The default dashboard is kept with the device in optiCLOUD. A change counts for every phone of the device.")
                     }
                 }
 
@@ -104,7 +118,18 @@ struct FavoritesView: View {
             .sheet(item: $picker) { picker in
                 NavigationStack {
                     switch picker {
-                    case .dashboard: DashboardPickerView(client: app.client, model: model)
+                    case .dashboard:
+                        DashboardPickerView(client: app.client, title: String(localized: "Dashboards")) { dashboard in
+                            model.contains(.dashboard(id: dashboard.id, title: dashboard.title))
+                        } pick: { dashboard in
+                            model.add(.dashboard(id: dashboard.id, title: dashboard.title))
+                        }
+                    case .defaultDashboard:
+                        DashboardPickerView(client: app.client, title: String(localized: "Default Dashboard")) { dashboard in
+                            dashboard.id == service.settings.dashboard
+                        } pick: { dashboard in
+                            setDefault(dashboard.id)
+                        }
                     case .device: DevicePickerView(client: app.client, model: model)
                     }
                 }
@@ -134,9 +159,9 @@ struct FavoritesView: View {
     private func menu(for favorite: Favorite) -> some View {
         if let id = favorite.dashboardId, id != service.settings.dashboard {
             Button("Set as Default Dashboard", systemImage: "star") {
-                service.setDefaultDashboard(id)
+                setDefault(id)
             }
-            .disabled(isDashboardManaged)
+            .disabled(!service.canChangeDefaultDashboard)
         }
         if !model.contains(favorite), model.webFavorites.contains(favorite) {
             Button("Add to This Phone", systemImage: "plus") { model.add(favorite) }
@@ -152,6 +177,18 @@ struct FavoritesView: View {
     }
 
     private var isDashboardManaged: Bool { service.settings.managed.contains("dashboard") }
+
+    /// Sets the default dashboard; a change in optiCLOUD can fail, and the footer of the first section says why.
+    private func setDefault(_ id: String?) {
+        defaultProblem = nil
+        Task {
+            do {
+                try await service.setDefaultDashboard(id)
+            } catch {
+                defaultProblem = error.localizedDescription
+            }
+        }
+    }
 
     /// The lists are read again when the session or the default dashboard changes.
     private var refreshKey: String {
@@ -209,10 +246,13 @@ extension Favorite.Kind {
     }
 }
 
-/// The dashboards of the project of the session, to add one to the favorites on this phone.
+/// The dashboards of the project of the session, to add one to the favorites on this phone or to make one the
+/// default dashboard.
 private struct DashboardPickerView: View {
     let client: OptiCloudClient?
-    let model: FavoritesModel
+    let title: String
+    let isChecked: (DashboardInfo) -> Bool
+    let pick: (DashboardInfo) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var dashboards: [DashboardInfo] = []
     @State private var search = ""
@@ -227,9 +267,8 @@ private struct DashboardPickerView: View {
                 Text("There is no dashboard in this project.").foregroundStyle(.secondary)
             }
             ForEach(dashboards) { dashboard in
-                let favorite = Favorite.dashboard(id: dashboard.id, title: dashboard.title)
-                PickerRow(title: dashboard.title, symbol: Favorite.Kind.dashboard.symbol, isAdded: model.contains(favorite)) {
-                    model.add(favorite)
+                PickerRow(title: dashboard.title, symbol: Favorite.Kind.dashboard.symbol, isAdded: isChecked(dashboard)) {
+                    pick(dashboard)
                     dismiss()
                 }
             }
@@ -237,7 +276,7 @@ private struct DashboardPickerView: View {
         .overlay { if isLoading { ProgressView() } }
         .searchable(text: $search)
         .task(id: search) { await load() }
-        .navigationTitle("Dashboards")
+        .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {

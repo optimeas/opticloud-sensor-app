@@ -98,7 +98,7 @@ optiCLOUD controls settings of the app through these shared attributes:
 
 The shared attribute `sensorAppInstallation` is not a setting. It binds the device to one phone; see [sign-in.md](sign-in.md#binding-to-the-phone) and [connection.md](connection.md#checking-the-binding).
 
-- A setting whose shared attribute exists is managed by optiCLOUD. The app applies the value, shows the setting as managed, and does not let the user change it.
+- A setting whose shared attribute exists is managed by optiCLOUD. The app applies the value, shows the setting as managed, and does not let the user change it on the phone. The exception is the default dashboard: a signed-in user changes it in optiCLOUD from the app (see [favorites.md](favorites.md#default-dashboard)).
 - When the shared attribute is deleted, the setting keeps its last value and the user can change it again.
 - A value the app cannot use (wrong type, outside the allowed range, unknown group or item key) is ignored. The setting keeps its value, and the app shows the problem in the test area.
 - After every successful connect the app requests these three shared attributes and `sensorAppInstallation`, because it does not learn about changes made while it was offline.

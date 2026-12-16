@@ -47,9 +47,9 @@ Maintenez le doigt sur un favori d’optiCLOUD pour le reprendre avec **Ajouter 
 
 ## Dashboard par défaut
 
-Maintenez le doigt sur un Dashboard et choisissez **Définir comme Dashboard par défaut**. Il apparaît alors tout en haut. Avec **Retirer le Dashboard par défaut** sur la première entrée, l’app y affiche de nouveau l’Accueil optiCLOUD.
+Maintenez le doigt sur un Dashboard et choisissez **Définir comme Dashboard par défaut**. Il apparaît alors tout en haut. Pour choisir n’importe quel autre Dashboard du projet, touchez **Choisir le Dashboard par défaut …** sous la première entrée. Avec **Retirer le Dashboard par défaut** sur la première entrée, l’app y affiche de nouveau l’Accueil optiCLOUD.
 
-Le Dashboard par défaut peut aussi être défini au moyen du Shared Attribute `dashboard` de l’appareil (voir [L’appareil dans optiCLOUD](device-in-opticloud.md)). Il ne peut alors plus être modifié sur le téléphone.
+Le Dashboard par défaut peut aussi être enregistré avec l’appareil dans optiCLOUD, dans le Shared Attribute `dashboard` (voir [L’appareil dans optiCLOUD](device-in-opticloud.md)). C’est le cas lorsque l’app a créé le Dashboard en même temps que l’appareil. Si vous choisissez alors un autre Dashboard par défaut, l’app modifie l’attribut dans optiCLOUD. Vous devez être connecté pour cela, et la modification vaut pour chaque téléphone qui utilise cet appareil. Un tel Dashboard par défaut ne peut être retiré que dans optiCLOUD, en supprimant l’attribut.
 
 ## Ouvrir des pages
 

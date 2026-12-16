@@ -47,9 +47,9 @@ Hältst du einen Favoriten aus optiCLOUD gedrückt, kannst du ihn mit **Zu diese
 
 ## Standard-Dashboard
 
-Halte ein Dashboard gedrückt und wähle **Als Standard-Dashboard festlegen**. Es steht dann ganz oben. Mit **Standard-Dashboard entfernen** auf dem ersten Eintrag zeigt die App dort wieder die optiCLOUD-Startseite.
+Halte ein Dashboard gedrückt und wähle **Als Standard-Dashboard festlegen**. Es steht dann ganz oben. Jedes andere Dashboard des Projekts wählst du mit **Standard-Dashboard wählen …** unter dem ersten Eintrag. Mit **Standard-Dashboard entfernen** auf dem ersten Eintrag zeigt die App dort wieder die optiCLOUD-Startseite.
 
-Das Standard-Dashboard lässt sich auch über das Shared Attribute `dashboard` des Geräts festlegen (siehe [Das Gerät in optiCLOUD](device-in-opticloud.md)). Dann ist es auf dem Telefon nicht änderbar.
+Das Standard-Dashboard kann auch beim Gerät in optiCLOUD stehen, im Shared Attribute `dashboard` (siehe [Das Gerät in optiCLOUD](device-in-opticloud.md)). So ist es, wenn die App das Dashboard beim Anlegen des Geräts erstellt hat. Wählst du dann ein anderes Standard-Dashboard, ändert die App das Attribut in optiCLOUD. Dafür musst du angemeldet sein, und die Änderung gilt für jedes Telefon, das dieses Gerät verwendet. Entfernen lässt sich ein solches Standard-Dashboard nur in optiCLOUD, indem du das Attribut löschst.
 
 ## Seiten öffnen
 

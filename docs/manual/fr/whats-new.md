@@ -31,6 +31,7 @@ Cette page liste toutes les versions de l’app pour iOS, la plus récente en pr
 15 décembre 2026
 
 - **Nouveau :** quand vous créez un appareil, l’app crée aussi pour lui un Dashboard dans optiCLOUD et en fait le Dashboard par défaut. Un interrupteur dans le formulaire désactive cela.
+- **Nouveau :** dans l’onglet Favoris, vous pouvez choisir n’importe quel Dashboard du projet comme Dashboard par défaut, même quand optiCLOUD l’enregistre avec l’appareil.
 - **Amélioré :** Le Dashboard par défaut d’un appareil apparaît dans l’onglet Favoris dès que vous choisissez l’appareil, avant même que le téléphone n’envoie.
 - **Corrigé :** Reprendre un appareil lié à un autre téléphone échouait avec HTTP 400. Cela fonctionne maintenant.
 

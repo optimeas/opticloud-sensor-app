@@ -47,9 +47,9 @@ Touch and hold a favorite from optiCLOUD to take it over with **Add to This Phon
 
 ## Default dashboard
 
-Touch and hold a dashboard and choose **Set as Default Dashboard**. It then appears at the top. With **Remove Default Dashboard** on the first entry the app shows the optiCLOUD Home page there again.
+Touch and hold a dashboard and choose **Set as Default Dashboard**. It then appears at the top. To pick any other dashboard of the project, tap **Choose Default Dashboard …** below the first entry. With **Remove Default Dashboard** on the first entry the app shows the optiCLOUD Home page there again.
 
-The default dashboard can also be set through the shared attribute `dashboard` of the device (see [The device in optiCLOUD](device-in-opticloud.md)). It can then not be changed on the phone.
+The default dashboard can also be kept with the device in optiCLOUD, in the shared attribute `dashboard` (see [The device in optiCLOUD](device-in-opticloud.md)). This is the case when the app created the dashboard together with the device. If you then choose another default dashboard, the app changes the attribute in optiCLOUD. You need to be signed in for this, and the change counts for every phone that uses this device. Such a default dashboard can be removed only in optiCLOUD, by deleting the attribute.
 
 ## Opening pages
 
