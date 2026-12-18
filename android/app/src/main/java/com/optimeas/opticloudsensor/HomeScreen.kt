@@ -12,6 +12,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +39,7 @@ import com.optimeas.opticloudsensor.core.connection.ConnectionReason
 import com.optimeas.opticloudsensor.core.connection.ConnectionState
 import com.optimeas.opticloudsensor.core.connection.DeviceSettings
 import com.optimeas.opticloudsensor.core.connection.QueueStatus
+import com.optimeas.opticloudsensor.core.journal.JournalStatus
 import com.optimeas.opticloudsensor.storage.AppState
 import com.optimeas.opticloudsensor.storage.DataVolumeSummary
 import kotlinx.coroutines.delay
@@ -51,6 +54,7 @@ data class HomeState(
     /** Selected items whose permission is missing. */
     val missingPermissions: Set<String>,
     val dataVolume: DataVolumeSummary,
+    val journal: JournalStatus,
 )
 
 /** What the home screen can do. */
@@ -65,6 +69,10 @@ interface HomeActions {
 
     fun openDataVolume()
 
+    fun newNote()
+
+    fun openJournal()
+
     fun requestPermissions(items: Set<String>)
 
     fun chooseDevice()
@@ -77,13 +85,27 @@ interface HomeActions {
 @Composable
 fun HomeScreen(state: HomeState, actions: HomeActions) {
     var askDeviceChange by remember { mutableStateOf(false) }
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) }) { padding ->
+    Scaffold(
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = actions::newNote,
+                icon = { Icon(Pencil, contentDescription = null) },
+                text = { Text(stringResource(R.string.home_new_note)) },
+            )
+        },
+    ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             ConnectionRow(state.connection, actions)
             TransmissionRow(state, actions)
             SensorsRow(state, actions)
             QueueRow(state.queue)
             DataVolumeRow(state.dataVolume, actions)
+            ListItem(
+                modifier = Modifier.clickable(onClick = actions::openJournal),
+                overlineContent = { Text(stringResource(R.string.home_journal)) },
+                headlineContent = { Text(journalSummary(state.journal)) },
+            )
             HorizontalDivider()
             Row(R.string.home_server, state.app.address.text)
             state.app.device?.let { choice ->
@@ -92,7 +114,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions) {
                 Row(R.string.home_device, choice.device.name)
             }
             Row(R.string.home_session, stringResource(if (state.app.signedIn) R.string.home_signed_in else R.string.home_signed_out))
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = { if (state.queue.count > 0) askDeviceChange = true else actions.chooseDevice() },
                     modifier = Modifier.fillMaxWidth(),

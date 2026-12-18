@@ -43,8 +43,41 @@
     <string name="home_data_volume">Data volume today, estimated</string>
     <string name="home_data_volume_detail">Mobile %1$s · Wi-Fi %2$s</string>
 
-    <!-- Data volume, see docs/spec/connection.md, Data volume -->
-    <string name="data_volume_title">Data volume</string>
+    <string name="home_new_note">Note</string>
+    <string name="home_journal">Journal</string>
+
+    <!-- Journal, see docs/spec/journal.md and offline-queue.md, Journal entries -->
+    <string name="note_title">New note</string>
+    <string name="note_save">Save</string>
+    <string name="note_text">Text</string>
+    <string name="note_title_field">Title (optional)</string>
+    <string name="note_details">Details</string>
+    <string name="note_details_summary">%1$s · priority %2$s</string>
+    <string name="note_status">Status</string>
+    <string name="note_status_created">Created</string>
+    <string name="note_status_archived">Archived</string>
+    <string name="note_priority">Priority</string>
+    <string name="note_priority_low">Low</string>
+    <string name="note_priority_medium">Medium</string>
+    <string name="note_priority_high">High</string>
+    <string name="note_full">The note was not saved: 500 notes wait already. Delete notes in the journal, or let them be delivered first.</string>
+    <string name="note_not_signed_in">The note was not saved: a note needs a signed-in user and a device. Sign in first.</string>
+    <string name="journal_title">Journal</string>
+    <string name="journal_deliver">Send now</string>
+    <string name="journal_all_delivered">All notes delivered</string>
+    <string name="journal_waiting">%1$d waiting</string>
+    <string name="journal_waiting_set_aside">%1$d waiting · %2$d not delivered</string>
+    <string name="journal_sign_in">The notes wait until you sign in again.</string>
+    <string name="journal_other_user">%1$d notes were saved by another user. They wait until this user signs in.</string>
+    <string name="journal_set_aside">Not delivered: %1$s</string>
+    <string name="journal_send_again">Send again</string>
+    <string name="journal_delete">Delete</string>
+    <string name="journal_delete_title">Delete the note?</string>
+    <string name="journal_delete_text">\"%1$s\" is deleted from the phone and never reaches optiCLOUD.</string>
+    <string name="shortcut_new_note">New optiCLOUD Note</string>
+    <string name="shortcut_new_note_short">New note</string>
+
+    <!-- Data volume, see docs/spec/connection.md, Data volume -->    <string name="data_volume_title">Data volume</string>
     <string name="data_volume_today">Today</string>
     <string name="data_volume_week">This week</string>
     <string name="data_volume_month">This month</string>

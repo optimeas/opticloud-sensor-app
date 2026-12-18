@@ -172,6 +172,11 @@ class OptiCloudClient(
 
     // Requests
 
+    /** Creates a note (see `docs/spec/journal.md`, Note). The answer, the stored note, is not needed. */
+    suspend fun createNote(body: JsonObject) {
+        authorized<Unit>("POST", "/api/notes", null, body = body)
+    }
+
     private fun setTokens(pair: TokenPair?) {
         tokens = pair
         onTokensChanged(pair)

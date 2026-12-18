@@ -24,6 +24,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -63,6 +65,11 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
     val queue = TelemetryQueue(SqliteQueueStore(context))
 
     val sensors = PhoneSensors(context, network, dataVolume)
+
+    /** The journal entries and their queue (see `docs/spec/journal.md`). */
+    val journal = Journal(context, scope, { client }, { settings.deviceChoice?.device?.id }).also {
+        it.follow(foreground, state.map { s -> s.signedIn }.distinctUntilChanged())
+    }
 
     val connection = ConnectionService(
         scope = scope,
