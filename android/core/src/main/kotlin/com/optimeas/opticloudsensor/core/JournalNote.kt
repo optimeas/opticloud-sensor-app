@@ -1,5 +1,6 @@
 package com.optimeas.opticloudsensor.core
 
+import java.text.BreakIterator
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -42,7 +43,7 @@ object JournalNote {
         putEntityId("tenantId", "TENANT", claims.tenantId)
         putEntityId("projectId", "PROJECT", claims.projectId)
         putEntityId("authorityDataId", "AUTHORITY_DATA", claims.authorityDataId)
-        put("name", entry.title)
+        put("name", title(entry.title, entry.text))
         put("text", entry.text + "\n\n" + savedAtText(entry.savedAt, entry.utcOffsetMinutes))
         put("status", entry.status.name)
         put("priority", entry.priority.name)
@@ -53,6 +54,21 @@ object JournalNote {
             entry.longitude?.let { put("longitude", JsonCodec.number(it)) }
         }
     }
+
+    /**
+     * The title of the note (see `docs/spec/journal.md`, Title from the text): the typed title, trimmed; if that is empty,
+     * the first line of the text that is not blank, trimmed and cut to [TITLE_LENGTH] characters as the user sees them.
+     */
+    fun title(title: String, text: String): String {
+        title.trim().takeIf { it.isNotEmpty() }?.let { return it }
+        val line = text.lines().map { it.trim() }.firstOrNull { it.isNotEmpty() } ?: return ""
+        val boundaries = BreakIterator.getCharacterInstance().apply { setText(line) }
+        var end = 0
+        repeat(TITLE_LENGTH) { end = boundaries.next().takeIf { it != BreakIterator.DONE } ?: return line }
+        return if (boundaries.next() == BreakIterator.DONE) line else line.substring(0, boundaries.preceding(end)) + "…"
+    }
+
+    private const val TITLE_LENGTH = 60
 
     /** The moment of saving in local time with its offset from UTC, such as `2026-10-24 15:42 +02:00`. */
     fun savedAtText(savedAt: Long, utcOffsetMinutes: Int): String =

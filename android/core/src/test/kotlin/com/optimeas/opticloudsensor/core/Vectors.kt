@@ -31,6 +31,16 @@ object Vectors {
         "aggregation.json",
         "queue-batching.json",
         "journal-note.json",
+        "journal-title.json",
+        "test-signal.json",
+        "sound-level.json",
+        "favorite-url.json",
+        "start-screen.json",
+        "whats-new-versions.json",
+        "mqtt-packet-size.json",
+        "orientation.json",
+        "data-volume.json",
+        "dashboard-template.json",
     )
 
     fun cases(file: String): List<JsonObject> =
