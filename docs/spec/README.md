@@ -2,7 +2,7 @@
 
 This directory is the master for the behavior of optiCLOUD Sensor. The iOS app and the Android app both implement it. Neither app is the reference for the other.
 
-**Status: draft.** The specification is being worked out. Both apps pass the shared test vectors. The iOS app implements sign-in, device selection, the connection, the offline queue, commands, the sensor selection, the data volume, transmission of all sensor groups of stage 1, also in the background, the test area without alarms, the favorites, the dashboard of a new device from the template, the journal with the quick note, and the welcome and what-is-new screens. The Android app implements sign-in and device selection. Protocol facts were read from the optiCLOUD source; each document says which parts were tested against an optiCLOUD test server.
+**Status: draft.** The specification is being worked out. Both apps pass the shared test vectors. The iOS app implements sign-in, device selection, the connection, the offline queue, commands, the sensor selection, the data volume, transmission of all sensor groups of stage 1, also in the background, the test area without alarms, the favorites, the dashboard of a new device from the template, the journal with the quick note, and the welcome and what-is-new screens. The Android app implements sign-in, device selection, the connection, the offline queue, and transmission of the groups `device` and `test` while the app is open. Protocol facts were read from the optiCLOUD source; each document says which parts were tested against an optiCLOUD test server.
 
 ## Documents
 

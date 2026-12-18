@@ -99,7 +99,7 @@ The orientation is computed from the part of the acceleration that is due to gra
 
 - `pitch` = asin(g<sub>y</sub> / |**g**|), from −90 to 90. Positive when the top edge is raised; 90 when the phone stands upright in portrait.
 - `roll` = atan2(−g<sub>x</sub>, g<sub>z</sub>), from −180 to 180. Positive when the right edge is lowered.
-- `yaw`: with **e** = **m** × **g** (east) and **n** = **g** × **e** (north), `yaw` = atan2(e<sub>y</sub> / |**e**|, n<sub>y</sub> / |**n**|), brought into 0 to less than 360. It is the direction of the top edge, clockwise from magnetic north. Without a calibrated magnetic field `yaw` is left out. Near `pitch` ±90 it is not stable.
+- `yaw`: with **e** = **m** × **g** (east) and **n** = **g** × **e** (north), `yaw` = atan2(e<sub>y</sub> / |**e**|, n<sub>y</sub> / |**n**|), brought into 0 to less than 360; a value that rounds to 360 is sent as 0. It is the direction of the top edge, clockwise from magnetic north. Without a calibrated magnetic field `yaw` is left out. Near `pitch` ±90 it is not stable.
 
 All three are in degrees. The test vectors are in [`orientation.json`](vectors/orientation.json).
 
@@ -136,7 +136,7 @@ All three are in degrees. The test vectors are in [`orientation.json`](vectors/o
 | `batteryLevel` | `batteryLevel` | 0 to 1 | 0.01 | S | Charge of the battery |
 | `charging` | `charging` | boolean | – | S | The phone is being charged |
 | `network` | `network` | string | – | S | `wifi`, `cellular`, `other`, or `none` |
-| `thermalState` | `thermalState` | string | – | S | `nominal`, `fair`, `serious`, or `critical` |
+| `thermalState` | `thermalState` | string | – | S | `nominal`, `fair`, `serious`, or `critical`. Android has more levels; it maps none to `nominal`, light to `fair`, moderate to `serious`, and severe and above to `critical`. |
 | `powerSaving` | `powerSaving` | boolean | – | S | The power saving mode of the system is on |
 | `cellularSignal` | `cellularSignal` | dBm | 1 | S | Signal strength of the mobile network. Android only: iOS offers no public interface for it. |
 | `dataVolume` | `dataMobileToday`, `dataWifiToday`, `dataMobileMonth`, `dataWifiMonth` | byte | 1000 | S | Data volume of the app over the mobile network and over Wi-Fi, today and in the current month. See [connection.md](connection.md#data-volume). |

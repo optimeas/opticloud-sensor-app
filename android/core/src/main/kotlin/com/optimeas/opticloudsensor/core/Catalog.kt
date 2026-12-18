@@ -73,6 +73,13 @@ object Catalog {
                 item("soundLevel", 0, S),
             ),
         ),
+        Group(
+            "test",
+            listOf(
+                item("testCounter", 0, S),
+                item("testSine", -3, S),
+            ),
+        ),
         // Planned for stage 4; known to the selection, but not offered before.
         Group(
             "health",

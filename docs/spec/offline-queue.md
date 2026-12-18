@@ -1,6 +1,6 @@
 # Offline queue
 
-**Status: draft.** The queue of telemetry was tested on an iPhone against optiCLOUD. The queue of journal entries is not yet tested against an optiCLOUD server.
+**Status: draft.** The queue of telemetry was tested on an iPhone against optiCLOUD, and on 2026-12-18 on an Android phone across a minute in flight mode, without a lost sample. The queue of journal entries is not yet tested against an optiCLOUD server.
 
 Telemetry must not be lost when the phone has no connection. Every sample goes through a persistent queue, also while the app is connected. The queue keeps the original time stamps, so optiCLOUD receives the time series as it was measured (see [messages.md](messages.md#telemetry)).
 

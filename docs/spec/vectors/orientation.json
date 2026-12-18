@@ -26,6 +26,12 @@
       "values": { "roll": 0, "pitch": 0, "yaw": 270 }
     },
     {
+      "name": "yaw that rounds to 360 is sent as 0",
+      "gravity": [0, 0, 9.81],
+      "magneticField": [0.01047, 20, -40],
+      "values": { "roll": 0, "pitch": 0, "yaw": 0 }
+    },
+    {
       "name": "top edge raised by 45 degrees",
       "gravity": [0, 6.9367, 6.9367],
       "magneticField": null,
