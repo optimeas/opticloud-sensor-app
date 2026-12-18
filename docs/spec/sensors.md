@@ -1,6 +1,6 @@
 # Sensors
 
-**Status: draft.** Keys, units, and the list are agreed. The iOS app implements the groups `device`, `location`, `motion`, `environment`, `activity`, and `sound`; on 2026-10-25 it sent all of them to an optiCLOUD server. Sending in the background did not hold in a first test on 2026-10-26; after a fix it did in a second test the same day. The group `health` is planned for stage 4. The group `test` is for checking the delivery.
+**Status: draft.** Keys, units, and the list are agreed. The iOS app implements the groups `device`, `location`, `motion`, `environment`, `activity`, and `sound`; on 2026-10-25 it sent all of them to an optiCLOUD server. Sending in the background did not hold in a first test on 2026-10-26; after a fix it did in a second test the same day. The Android app implements the same groups without `activityType`; on 2026-12-18 it sent them to an optiCLOUD server while the app was open. The group `health` is planned for stage 4. The group `test` is for checking the delivery.
 
 The app offers every sensor the phone has. This document defines how sensors are found, selected, and sampled, and which keys and units their values have. How the values are sent is in [messages.md](messages.md).
 
@@ -127,7 +127,7 @@ All three are in degrees. The test vectors are in [`orientation.json`](vectors/o
 | `steps` | `steps` | count | 1 | S | Steps since midnight, local time |
 | `activityType` | `activityType` | string | – | E | `stationary`, `walking`, `running`, `cycling`, `automotive`, or `unknown` |
 
-`steps` counts again from 0 at midnight, local time. `activityType` is sent when the kind of activity changes, with the time at which the system detected the new activity. When the system reports more than one kind at once, the first of `automotive`, `cycling`, `running`, `walking`, `stationary` counts; a car that stands still is still `automotive`.
+`steps` counts again from 0 at midnight, local time. Android counts steps only since the phone started; the app knows the steps since midnight only when it has the reading of the counter at midnight, because it was measuring the steps at midnight without a gap and without a restart of the phone in between. It keeps that reading until the phone restarts. Without it, `steps` is left out: a count that misses the steps before the app started would be wrong. `activityType` is sent when the kind of activity changes, with the time at which the system detected the new activity. When the system reports more than one kind at once, the first of `automotive`, `cycling`, `running`, `walking`, `stationary` counts; a car that stands still is still `automotive`.
 
 ### `device`
 
@@ -200,3 +200,7 @@ The script [`tools/check-test-signal.py`](tools/check-test-signal.py) reads the 
    - iOS offers all items of `location`. `speed` and `course` are left out while the phone does not move, because the system then reports them as invalid.
    - iOS offers no `light`: the system has no public interface for the ambient light.
    - iOS offers all items of `motion`, `activity`, and `sound`, and `pressure`, on phones that have the sensors.
+   - Android offers no `activityType`: the platform has no interface for it. Only Google Play services detect the kind of activity, and their license does not allow them in this app.
+   - Android offers `altitude` only from Android 14 on: before, the system gives the height above the ellipsoid of WGS 84, not above sea level.
+   - Android offers `steps` only while the app has the reading of the step counter at midnight (see [activity](#activity)).
+   - Android leaves `course` out while the phone does not move, like iOS.
