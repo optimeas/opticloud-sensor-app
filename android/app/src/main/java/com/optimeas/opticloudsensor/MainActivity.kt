@@ -1,6 +1,8 @@
 package com.optimeas.opticloudsensor
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -34,9 +36,30 @@ class MainActivity : ComponentActivity() {
         app.sensors.permissionsChanged()
     }
 
+    /** The notification is the status of transmission; without the permission Android hides it. */
+    private val notificationRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    private fun setTransmitting(on: Boolean) {
+        if (on && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            notificationRequest.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        app.connection.setTransmitting(on)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handle(intent)
+    }
+
+    /** The tile in Quick Settings opens the app to switch transmission on. */
+    private fun handle(intent: Intent?) {
+        if (intent?.action == ACTION_START_TRANSMISSION && app.state.value.device != null) setTransmitting(true)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState == null) handle(intent)
         val app = app
         setContent {
             val context = LocalContext.current
@@ -83,7 +106,7 @@ class MainActivity : ComponentActivity() {
 
                             override fun disconnect() = app.connection.disconnect()
 
-                            override fun setTransmitting(on: Boolean) = app.connection.setTransmitting(on)
+                            override fun setTransmitting(on: Boolean) = this@MainActivity.setTransmitting(on)
 
                             override fun openSensors() {
                                 showSensors = true
@@ -122,5 +145,9 @@ class MainActivity : ComponentActivity() {
             asked.edit { permissions.forEach { putBoolean(it, true) } }
             permissionRequest.launch(permissions.toTypedArray())
         }
+    }
+
+    companion object {
+        const val ACTION_START_TRANSMISSION = "com.optimeas.opticloudsensor.START_TRANSMISSION"
     }
 }
