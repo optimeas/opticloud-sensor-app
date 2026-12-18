@@ -99,7 +99,7 @@ The orientation is computed from the part of the acceleration that is due to gra
 
 - `pitch` = asin(g<sub>y</sub> / |**g**|), from −90 to 90. Positive when the top edge is raised; 90 when the phone stands upright in portrait.
 - `roll` = atan2(−g<sub>x</sub>, g<sub>z</sub>), from −180 to 180. Positive when the right edge is lowered.
-- `yaw`: with **e** = **m** × **g** (east) and **n** = **g** × **e** (north), `yaw` = atan2(e<sub>y</sub> / |**e**|, n<sub>y</sub> / |**n**|), brought into 0 to less than 360. It is the direction of the top edge, clockwise from magnetic north. Without a calibrated magnetic field `yaw` is left out. Near `pitch` ±90 it is not stable.
+- `yaw`: with **e** = **m** × **g** (east) and **n** = **g** × **e** (north), `yaw` = atan2(e<sub>y</sub> / |**e**|, n<sub>y</sub> / |**n**|), brought into 0 to less than 360; a value that rounds to 360 is sent as 0. It is the direction of the top edge, clockwise from magnetic north. Without a calibrated magnetic field `yaw` is left out. Near `pitch` ±90 it is not stable.
 
 All three are in degrees. The test vectors are in [`orientation.json`](vectors/orientation.json).
 
