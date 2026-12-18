@@ -2,6 +2,7 @@ package com.optimeas.opticloudsensor.core.connection
 
 import com.optimeas.opticloudsensor.core.Catalog
 import com.optimeas.opticloudsensor.core.JsonCodec
+import com.optimeas.opticloudsensor.core.Readings
 import com.optimeas.opticloudsensor.core.Sample
 import com.optimeas.opticloudsensor.core.Selection
 import com.optimeas.opticloudsensor.core.SendFilter
@@ -51,9 +52,16 @@ interface SensorSource {
     /** The keys of the items this phone offers. */
     val offered: Set<String>
 
-    /** Measures the given items now. Values that are not available are missing. */
-    fun measure(items: List<String>): Map<String, TelemetryValue>
+    /** Measures the given items for a sample at [moment]. Values that are not available are missing. */
+    fun measure(items: List<String>, moment: Moment): Map<String, TelemetryValue>
 }
+
+/**
+ * The moment of a sample: its time stamp [now] in milliseconds, the maximum age of its values (see
+ * `docs/spec/sensors.md`, Age of values), and whether it is a [tick] of the send rate rather than a sample sent by
+ * the command `sendNow`.
+ */
+data class Moment(val now: Long, val maxAgeMillis: Long, val tick: Boolean)
 
 /** What happens to the binding check (see `docs/spec/connection.md`, Checking the binding). */
 fun interface Binder {
@@ -141,11 +149,13 @@ class ConnectionService(
 
     fun setSensors(sensors: String): Boolean = changeUnmanaged("sensors") { it.copy(sensors = sensors) }
 
-    /** Selects or deselects the group `test`. Returns false if optiCLOUD manages the selection. */
-    fun setTestSignal(on: Boolean): Boolean = changeUnmanaged("sensors") {
-        val selected = if (on) it.selection.selected + TestSignal.items else it.selection.selected - TestSignal.items
+    /**
+     * Selects exactly the items [selected], given as item keys of the catalog; other keys are ignored. Returns false if
+     * optiCLOUD manages the selection.
+     */
+    fun setSelection(selected: Set<String>): Boolean = changeUnmanaged("sensors") {
         val all = Catalog.items.map { item -> item.key }.toSet()
-        it.copy(sensors = Selection.parse(selected.joinToString(","))!!.report(all).joinToString(","))
+        it.copy(sensors = Selection.parse(selected.filter(all::contains).joinToString(","))!!.report(all).joinToString(","))
     }
 
     fun setDashboard(dashboard: String?): Boolean = changeUnmanaged("dashboard") { it.copy(dashboard = dashboard) }
@@ -164,7 +174,8 @@ class ConnectionService(
      * was switched on, or null for a sample that is not a tick; such a sample leaves `testCounter` out.
      */
     private fun measure(items: List<String>, ts: Long, tick: Long?): Map<String, TelemetryValue> = buildMap {
-        putAll(source.measure(items.filter { it !in TestSignal.items }))
+        val moment = Moment(ts, Readings.maxAgeMillis(settings.value.sendRate), tick = tick != null)
+        putAll(source.measure(items.filter { it !in TestSignal.items }, moment))
         if (TestSignal.COUNTER in items && tick != null) put(TestSignal.COUNTER, TelemetryValue.Number(tick.toDouble()))
         if (TestSignal.SINE in items) put(TestSignal.SINE, TelemetryValue.Number(TestSignal.sine(ts)))
     }

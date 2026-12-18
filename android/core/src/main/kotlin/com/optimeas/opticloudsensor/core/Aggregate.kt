@@ -18,6 +18,15 @@ class Aggregate {
         maximum = maxOf(maximum, value)
     }
 
+    /** Adds the measurements of [other]. */
+    fun merge(other: Aggregate) {
+        if (other.count == 0) return
+        count += other.count
+        sum += other.sum
+        minimum = minOf(minimum, other.minimum)
+        maximum = maxOf(maximum, other.maximum)
+    }
+
     /** The values to send for [key], rounded to [resolution] only after mean, minimum, and maximum are taken. */
     fun values(key: String, resolution: Resolution?): Map<String, TelemetryValue> {
         if (count == 0) return emptyMap()
