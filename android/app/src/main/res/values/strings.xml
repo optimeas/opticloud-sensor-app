@@ -14,7 +14,7 @@
     <string name="home_choose_device">Choose another device</string>
     <string name="home_sign_in">Sign in</string>
     <string name="home_sign_out">Sign out</string>
-    <string name="home_not_built">Values are sent only while the app is open so far.</string>
+    <string name="home_not_built">While transmission is on, a notification shows it; the app goes on sending with the screen off and in the background.</string>
     <string name="home_sensors">Sensors</string>
     <string name="home_sensors_none">None selected</string>
     <string name="home_sensors_permission_missing">A permission is missing. These sensors send no values.</string>
@@ -80,6 +80,23 @@
     <string name="item_sound_level">Sound level</string>
     <string name="item_test_counter">Counter</string>
     <string name="item_test_sine">Sine, one period per minute</string>
+
+    <!-- Status outside the app, see docs/spec/connection.md, Status outside the app -->
+    <string name="status_channel">Transmission</string>
+    <string name="status_all_delivered">Sending · all values delivered</string>
+    <plurals name="status_sending">
+        <item quantity="one">Sending · %1$d sample waiting</item>
+        <item quantity="other">Sending · %1$d samples waiting</item>
+    </plurals>
+    <plurals name="status_waiting">
+        <item quantity="one">Waiting for the connection · %1$d sample waiting</item>
+        <item quantity="other">Waiting for the connection · %1$d samples waiting</item>
+    </plurals>
+    <string name="status_refused">optiCLOUD refused the device</string>
+    <string name="status_stop">Stop</string>
+    <string name="tile_label">optiCLOUD Sensor</string>
+    <string name="tile_on">Transmitting</string>
+    <string name="tile_off">Off</string>
 
     <!-- Connection states, see docs/spec/connection.md, States -->
     <string name="state_disconnected">Disconnected</string>

@@ -3,6 +3,7 @@ package com.optimeas.opticloudsensor
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import com.optimeas.opticloudsensor.service.TransmissionService
 import com.optimeas.opticloudsensor.storage.AppModel
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -35,5 +36,6 @@ class SensorApplication : Application() {
 
             override fun onActivityDestroyed(activity: Activity) = Unit
         })
+        TransmissionService.follow(this, appModel, foreground)
     }
 }
