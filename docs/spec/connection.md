@@ -130,7 +130,7 @@ The status has three phases, taken from the connection state:
 
 On iOS, the status is a Live Activity on the Lock Screen and in the Dynamic Island, and the control is a control for Control Center, the Lock Screen, and the Action button. A Live Activity can only start while the app is in the foreground, and iOS ends it after eight hours; the app starts a new one when it comes to the foreground while transmission is on. Switching on from the control opens the app.
 
-On Android (planned), the status is the notification of the foreground service with a button to stop, and the control is a tile in Quick Settings.
+On Android, the status is the notification of the foreground service with a button to stop, and the control is a tile in Quick Settings. Implemented in the Android app since 2026-12-18. The service runs while transmission is on and holds a wake lock, so that the app samples and sends also with the screen off. Android starts a foreground service only while the app is visible: switching on from the tile opens the app, and when transmission is switched on in the background, for example by the command `startTransmission`, the service starts the next time the app comes to the foreground. Until then the app sends while its process runs.
 
 ## Keeping the connection alive
 
