@@ -14,21 +14,72 @@
     <string name="home_choose_device">Choose another device</string>
     <string name="home_sign_in">Sign in</string>
     <string name="home_sign_out">Sign out</string>
-    <string name="home_not_built">Only the values of the groups device and test are sent so far.</string>
-    <string name="home_test_signal">Test signal</string>
-    <string name="home_test_signal_detail">A counter and a sine, to check in optiCLOUD that every value arrives</string>
+    <string name="home_not_built">Values are sent only while the app is open so far.</string>
+    <string name="home_sensors">Sensors</string>
+    <string name="home_sensors_none">None selected</string>
+    <string name="home_sensors_permission_missing">A permission is missing. These sensors send no values.</string>
     <string name="home_connection">Connection</string>
     <string name="home_connect">Connect</string>
     <string name="home_disconnect">Disconnect</string>
     <string name="home_transmission">Transmission</string>
-    <string name="home_transmission_detail">Every %1$d s: %2$s</string>
+    <string name="home_transmission_detail">Every %1$d s</string>
     <string name="home_managed">managed by optiCLOUD</string>
     <string name="home_queue">Waiting to be sent</string>
-    <string name="home_queue_detail">%1$d samples, %2$s</string>
-    <string name="home_discarded">%1$d samples discarded</string>
+    <plurals name="home_queue_detail">
+        <item quantity="one">%1$d sample, %2$s</item>
+        <item quantity="other">%1$d samples, %2$s</item>
+    </plurals>
+    <plurals name="home_discarded">
+        <item quantity="one">%1$d sample discarded</item>
+        <item quantity="other">%1$d samples discarded</item>
+    </plurals>
     <string name="change_device_title">Choose another device?</string>
-    <string name="change_device_text">%1$d samples have not been sent yet. They belong to the current device and are discarded if you pick another one.</string>
+    <plurals name="change_device_text">
+        <item quantity="one">%1$d sample has not been sent yet. It belongs to the current device and is discarded if you pick another one.</item>
+        <item quantity="other">%1$d samples have not been sent yet. They belong to the current device and are discarded if you pick another one.</item>
+    </plurals>
     <string name="change_device_button">Continue</string>
+
+    <!-- Sensor selection, see docs/spec/sensors.md, Selection -->
+    <string name="sensors_title">Sensors</string>
+    <string name="sensors_managed">optiCLOUD manages the selection of this device.</string>
+    <string name="sensors_permission_missing">Permission missing</string>
+    <string name="sensors_allow">Allow</string>
+    <plurals name="sensors_selected_of">
+        <item quantity="one">%1$d of %2$d selected</item>
+        <item quantity="other">%1$d of %2$d selected</item>
+    </plurals>
+    <string name="sensors_note">Only the sensors this phone has are shown. The sound level is measured only while the app is open; no audio is recorded or sent.</string>
+    <string name="group_motion">Motion</string>
+    <string name="group_environment">Environment</string>
+    <string name="group_location">Location</string>
+    <string name="group_activity">Activity</string>
+    <string name="group_device">Device</string>
+    <string name="group_sound">Sound</string>
+    <string name="group_test">Test signal</string>
+    <string name="group_health">Health</string>
+    <string name="item_accel">Acceleration</string>
+    <string name="item_accel_magnitude">Magnitude of the acceleration</string>
+    <string name="item_gyro">Rotation rate</string>
+    <string name="item_mag">Magnetic field</string>
+    <string name="item_orientation">Orientation</string>
+    <string name="item_pressure">Air pressure</string>
+    <string name="item_light">Ambient light</string>
+    <string name="item_position">Position</string>
+    <string name="item_altitude">Height above sea level</string>
+    <string name="item_speed">Speed</string>
+    <string name="item_course">Direction of travel</string>
+    <string name="item_location_accuracy">Accuracy of the position</string>
+    <string name="item_steps">Steps today</string>
+    <string name="item_battery_level">Battery level</string>
+    <string name="item_charging">Charging</string>
+    <string name="item_network">Network</string>
+    <string name="item_thermal_state">Thermal state</string>
+    <string name="item_power_saving">Power saving</string>
+    <string name="item_cellular_signal">Mobile signal</string>
+    <string name="item_sound_level">Sound level</string>
+    <string name="item_test_counter">Counter</string>
+    <string name="item_test_sine">Sine, one period per minute</string>
 
     <!-- Connection states, see docs/spec/connection.md, States -->
     <string name="state_disconnected">Disconnected</string>

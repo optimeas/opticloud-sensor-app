@@ -1,27 +1,43 @@
 package com.optimeas.opticloudsensor
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.optimeas.opticloudsensor.sensors.Permissions
 import com.optimeas.opticloudsensor.signin.SignInFlow
 import com.optimeas.opticloudsensor.signin.SignInViewModel
+import com.optimeas.opticloudsensor.storage.AppModel
 
 class MainActivity : ComponentActivity() {
+    private val app: AppModel get() = (application as SensorApplication).appModel
+
+    private val permissionRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        app.sensors.permissionsChanged()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val app = (application as SensorApplication).appModel
+        val app = app
         setContent {
             val context = LocalContext.current
             val colorScheme =
@@ -33,11 +49,35 @@ class MainActivity : ComponentActivity() {
                 val connection by app.connection.state.collectAsStateWithLifecycle()
                 val settings by app.connection.settings.collectAsStateWithLifecycle()
                 val queue by app.queue.status.collectAsStateWithLifecycle()
-                if (signInState.active || appState.device == null) {
-                    SignInFlow(signInState, appState.address.text, signIn, canLeave = appState.device != null)
-                } else {
-                    HomeScreen(
-                        HomeState(appState, connection, settings, queue, app.connection.reportedSensors(settings)),
+                val permitted by app.sensors.permitted.collectAsStateWithLifecycle()
+                var showSensors by rememberSaveable { mutableStateOf(false) }
+                val offered = app.sensors.offered
+                when {
+                    signInState.active || appState.device == null ->
+                        SignInFlow(signInState, appState.address.text, signIn, canLeave = appState.device != null)
+                    showSensors -> SensorsScreen(
+                        SensorsState(settings, offered, permitted),
+                        object : SensorsActions {
+                            override fun setSelection(selected: Set<String>) {
+                                app.connection.setSelection(selected)
+                            }
+
+                            override fun requestPermissions(items: Set<String>) = askFor(items)
+
+                            override fun back() {
+                                showSensors = false
+                            }
+                        },
+                    )
+                    else -> HomeScreen(
+                        HomeState(
+                            appState,
+                            connection,
+                            settings,
+                            queue,
+                            app.connection.reportedSensors(settings),
+                            missingPermissions(settings, offered, permitted),
+                        ),
                         object : HomeActions {
                             override fun connect() = app.connection.connect()
 
@@ -45,9 +85,11 @@ class MainActivity : ComponentActivity() {
 
                             override fun setTransmitting(on: Boolean) = app.connection.setTransmitting(on)
 
-                            override fun setTestSignal(on: Boolean) {
-                                app.connection.setTestSignal(on)
+                            override fun openSensors() {
+                                showSensors = true
                             }
+
+                            override fun requestPermissions(items: Set<String>) = askFor(items)
 
                             override fun chooseDevice() = signIn.start()
 
@@ -56,6 +98,29 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // The user may have changed a permission in the system settings.
+        app.sensors.permissionsChanged()
+    }
+
+    /**
+     * Asks for the permissions of [items]. Android stops asking after the user declined twice; the app then opens its
+     * page in the system settings, where the user can allow it.
+     */
+    private fun askFor(items: Set<String>) {
+        val permissions = items.flatMap(Permissions::of).distinct()
+        if (permissions.isEmpty()) return
+        val asked = getSharedPreferences("permissions", MODE_PRIVATE)
+        val refused = permissions.all { asked.getBoolean(it, false) && !shouldShowRequestPermissionRationale(it) }
+        if (refused) {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+        } else {
+            asked.edit { permissions.forEach { putBoolean(it, true) } }
+            permissionRequest.launch(permissions.toTypedArray())
         }
     }
 }
