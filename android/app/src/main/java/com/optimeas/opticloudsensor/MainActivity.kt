@@ -45,6 +45,10 @@ class MainActivity : ComponentActivity() {
 
                             override fun setTransmitting(on: Boolean) = app.connection.setTransmitting(on)
 
+                            override fun setTestSignal(on: Boolean) {
+                                app.connection.setTestSignal(on)
+                            }
+
                             override fun chooseDevice() = signIn.start()
 
                             override fun signOut() = app.signOut()

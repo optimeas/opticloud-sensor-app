@@ -3,10 +3,12 @@ package com.optimeas.opticloudsensor.core.connection
 import com.optimeas.opticloudsensor.core.Catalog
 import com.optimeas.opticloudsensor.core.JsonCodec
 import com.optimeas.opticloudsensor.core.Sample
+import com.optimeas.opticloudsensor.core.Selection
 import com.optimeas.opticloudsensor.core.SendFilter
 import com.optimeas.opticloudsensor.core.SendMode
 import com.optimeas.opticloudsensor.core.Telemetry
 import com.optimeas.opticloudsensor.core.TelemetryValue
+import com.optimeas.opticloudsensor.core.TestSignal
 import com.optimeas.opticloudsensor.core.api.BINDING_ATTRIBUTE
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -139,13 +141,33 @@ class ConnectionService(
 
     fun setSensors(sensors: String): Boolean = changeUnmanaged("sensors") { it.copy(sensors = sensors) }
 
+    /** Selects or deselects the group `test`. Returns false if optiCLOUD manages the selection. */
+    fun setTestSignal(on: Boolean): Boolean = changeUnmanaged("sensors") {
+        val selected = if (on) it.selection.selected + TestSignal.items else it.selection.selected - TestSignal.items
+        val all = Catalog.items.map { item -> item.key }.toSet()
+        it.copy(sensors = Selection.parse(selected.joinToString(","))!!.report(all).joinToString(","))
+    }
+
     fun setDashboard(dashboard: String?): Boolean = changeUnmanaged("dashboard") { it.copy(dashboard = dashboard) }
 
     fun setSendMode(mode: SendMode) = changeSettings { it.copy(sendMode = mode) }
 
     /** The selection as the app reports it, for example `device,location`. */
     fun reportedSensors(settings: DeviceSettings = this.settings.value): String =
-        settings.selection.report(source.offered).joinToString(",")
+        settings.selection.report(offered).joinToString(",")
+
+    /** The items the phone offers: those of its sensors, and the group `test`, which needs none. */
+    private val offered: Set<String> get() = source.offered + TestSignal.items
+
+    /**
+     * Measures [items] for a sample with the time stamp [ts]. [tick] is the number of the tick since transmission
+     * was switched on, or null for a sample that is not a tick; such a sample leaves `testCounter` out.
+     */
+    private fun measure(items: List<String>, ts: Long, tick: Long?): Map<String, TelemetryValue> = buildMap {
+        putAll(source.measure(items.filter { it !in TestSignal.items }))
+        if (TestSignal.COUNTER in items && tick != null) put(TestSignal.COUNTER, TelemetryValue.Number(tick.toDouble()))
+        if (TestSignal.SINE in items) put(TestSignal.SINE, TelemetryValue.Number(TestSignal.sine(ts)))
+    }
 
     private fun changeUnmanaged(key: String, change: (DeviceSettings) -> DeviceSettings): Boolean {
         require(key in DeviceSettings.MANAGED_KEYS)
@@ -389,7 +411,7 @@ class ConnectionService(
     }
 
     private fun clientAttributes(settings: DeviceSettings): Map<String, TelemetryValue> = staticAttributes + mapOf(
-        "sensorsAvailable" to TelemetryValue.Text(Catalog.items.map { it.key }.filter { it in source.offered }.joinToString(",")),
+        "sensorsAvailable" to TelemetryValue.Text(Catalog.items.map { it.key }.filter { it in offered }.joinToString(",")),
         "sensors" to TelemetryValue.Text(reportedSensors(settings)),
         "sendRate" to TelemetryValue.Number(settings.sendRate.toDouble()),
         "transmitting" to TelemetryValue.Bool(settings.transmitting),
@@ -419,12 +441,16 @@ class ConnectionService(
         }
         var filter = SendFilter()
         var lastSensors: String? = null
+        var tick = 0L
         settings.map { Triple(it.transmitting, it.sendRate, it.sendMode) }.distinctUntilChanged().collectLatest { (on, rate, mode) ->
             if (!on) {
                 lastSensors = null
                 return@collectLatest
             }
-            if (lastSensors == null) filter = SendFilter(mode)
+            if (lastSensors == null) {
+                filter = SendFilter(mode)
+                tick = 0
+            }
             filter.mode = mode
             var next = clock()
             while (true) {
@@ -432,7 +458,7 @@ class ConnectionService(
                 if (lastSensors != null && current.sensors != lastSensors) filter.selectionChanged()
                 lastSensors = current.sensors
                 val ts = clock()
-                val measured = source.measure(current.selection.items(source.offered))
+                val measured = measure(current.selection.items(offered), ts, ++tick)
                 filter.sample(ts, measured)?.let(queue::append)
                 next += rate * 1000L
                 delay((next - clock()).coerceAtLeast(0))
@@ -443,9 +469,10 @@ class ConnectionService(
     /** One sample of all selected values at once, also while transmission is off. */
     private fun sampleAll() {
         val current = settings.value
-        val measured = source.measure(current.selection.items(source.offered))
+        val ts = clock()
+        val measured = measure(current.selection.items(offered), ts, tick = null)
         val values = measured.filterValues { it.isSendable }.mapValues { (key, value) -> SendFilter.round(value, key) }
-        if (values.isNotEmpty()) queue.append(Sample(clock(), values))
+        if (values.isNotEmpty()) queue.append(Sample(ts, values))
     }
 
     private companion object {

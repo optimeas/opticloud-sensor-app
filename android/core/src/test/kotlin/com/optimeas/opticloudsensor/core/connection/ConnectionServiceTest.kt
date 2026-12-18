@@ -114,7 +114,7 @@ class ConnectionServiceTest {
         )
         assertEquals(
             "v2/json/devices/me/attributes" to
-                """{"os":"Android","sensorsAvailable":"batteryLevel,charging","sensors":"device","sendRate":2,"transmitting":false}""",
+                """{"os":"Android","sensorsAvailable":"batteryLevel,charging,testCounter,testSine","sensors":"device","sendRate":2,"transmitting":false}""",
             broker.published[1],
         )
         assertTrue(service.settings.value.connected)
@@ -247,6 +247,43 @@ class ConnectionServiceTest {
         advanceTimeBy(2_000)
         assertEquals("""[{"ts":4000,"values":{"batteryLevel":0.6}}]""", broker.published.last().second)
         Battery.level = 0.5
+    }
+
+    @Test
+    fun theTestSignalCountsTicksFromOneAndSendsEveryTick() = runTest {
+        val broker = FakeBroker()
+        val store = Store(DeviceSettings(transmitting = true, sensors = "test"))
+        val service = service(broker, store)
+        service.connect()
+        runCurrent()
+        advanceTimeBy(4_001)
+        val telemetry = broker.published.filter { it.first == "v2/json/devices/me/telemetry" }.map { it.second }
+        assertEquals(
+            listOf(
+                """[{"ts":0,"values":{"testCounter":1,"testSine":0}}]""",
+                """[{"ts":2000,"values":{"testCounter":2,"testSine":0.208}}]""",
+                """[{"ts":4000,"values":{"testCounter":3,"testSine":0.407}}]""",
+            ),
+            telemetry,
+        )
+        // Switching transmission on again starts the count at 1; a change of the send rate does not.
+        service.setSendRate(1)
+        advanceTimeBy(1_000)
+        assertTrue(broker.published.last().second.contains("\"testCounter\":4"), broker.published.last().second)
+        service.setTransmitting(false)
+        runCurrent()
+        service.setTransmitting(true)
+        runCurrent()
+        assertTrue(broker.published.last().second.contains("\"testCounter\":1"), broker.published.last().second)
+    }
+
+    @Test
+    fun theTestSignalIsAlwaysOffered() = runTest {
+        val service = service(FakeBroker())
+        assertTrue(service.setTestSignal(true))
+        assertEquals("device,test", service.reportedSensors())
+        assertTrue(service.setTestSignal(false))
+        assertEquals("device", service.reportedSensors())
     }
 
     @Test

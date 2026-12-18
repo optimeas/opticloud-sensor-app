@@ -14,7 +14,9 @@
     <string name="home_choose_device">Choose another device</string>
     <string name="home_sign_in">Sign in</string>
     <string name="home_sign_out">Sign out</string>
-    <string name="home_not_built">Only the values of the group device are sent so far.</string>
+    <string name="home_not_built">Only the values of the groups device and test are sent so far.</string>
+    <string name="home_test_signal">Test signal</string>
+    <string name="home_test_signal_detail">A counter and a sine, to check in optiCLOUD that every value arrives</string>
     <string name="home_connection">Connection</string>
     <string name="home_connect">Connect</string>
     <string name="home_disconnect">Disconnect</string>

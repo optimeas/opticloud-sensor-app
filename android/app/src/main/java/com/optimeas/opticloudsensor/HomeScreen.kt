@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.optimeas.opticloudsensor.core.TestSignal
 import com.optimeas.opticloudsensor.core.connection.ConnectionReason
 import com.optimeas.opticloudsensor.core.connection.ConnectionState
 import com.optimeas.opticloudsensor.core.connection.DeviceSettings
@@ -55,6 +56,8 @@ interface HomeActions {
 
     fun setTransmitting(on: Boolean)
 
+    fun setTestSignal(on: Boolean)
+
     fun chooseDevice()
 
     fun signOut()
@@ -69,6 +72,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions) {
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             ConnectionRow(state.connection, actions)
             TransmissionRow(state, actions)
+            TestSignalRow(state.settings, actions)
             QueueRow(state.queue)
             HorizontalDivider()
             Row(R.string.home_server, state.app.address.text)
@@ -180,6 +184,22 @@ private fun TransmissionRow(state: HomeState, actions: HomeActions) {
         overlineContent = { Text(stringResource(R.string.home_transmission)) },
         headlineContent = { Text(detail + managed) },
         trailingContent = { Switch(checked = settings.transmitting, onCheckedChange = actions::setTransmitting) },
+    )
+}
+
+/** Selects the group `test` until the app has a selection of all sensors (see `docs/spec/sensors.md`, test). */
+@Composable
+private fun TestSignalRow(settings: DeviceSettings, actions: HomeActions) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.home_test_signal)) },
+        supportingContent = { Text(stringResource(R.string.home_test_signal_detail)) },
+        trailingContent = {
+            Switch(
+                checked = settings.selection.selected.containsAll(TestSignal.items),
+                onCheckedChange = actions::setTestSignal,
+                enabled = "sensors" !in settings.managed,
+            )
+        },
     )
 }
 
