@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app shortcut of the quick note, see docs/spec/journal.md, Quick note. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="newNote"
+        android:enabled="true"
+        android:icon="@drawable/ic_note"
+        android:shortcutShortLabel="@string/shortcut_new_note_short"
+        android:shortcutLongLabel="@string/shortcut_new_note">
+        <intent
+            android:action="com.optimeas.opticloudsensor.NEW_NOTE"
+            android:targetPackage="com.optimeas.opticloudsensor"
+            android:targetClass="com.optimeas.opticloudsensor.MainActivity" />
+    </shortcut>
+</shortcuts>

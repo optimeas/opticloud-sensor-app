@@ -14,7 +14,9 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -28,9 +30,10 @@ import com.optimeas.opticloudsensor.sensors.Permissions
 import com.optimeas.opticloudsensor.signin.SignInFlow
 import com.optimeas.opticloudsensor.signin.SignInViewModel
 import com.optimeas.opticloudsensor.storage.AppModel
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** The screens after sign-in. */
-private enum class Screen { HOME, SENSORS, DATA_VOLUME }
+private enum class Screen { HOME, SENSORS, DATA_VOLUME, NOTE, JOURNAL }
 
 class MainActivity : ComponentActivity() {
     private val app: AppModel get() = (application as SensorApplication).appModel
@@ -54,9 +57,18 @@ class MainActivity : ComponentActivity() {
         handle(intent)
     }
 
-    /** The tile in Quick Settings opens the app to switch transmission on. */
+    /** A screen asked for from outside the app, such as the form of a note from the app shortcut. */
+    private val requested = MutableStateFlow<Screen?>(null)
+
+    /**
+     * The tile in Quick Settings opens the app to switch transmission on; the app shortcut opens it with the form of
+     * a new note.
+     */
     private fun handle(intent: Intent?) {
-        if (intent?.action == ACTION_START_TRANSMISSION && app.state.value.device != null) setTransmitting(true)
+        when (intent?.action) {
+            ACTION_START_TRANSMISSION -> if (app.state.value.device != null) setTransmitting(true)
+            ACTION_NEW_NOTE -> requested.value = Screen.NOTE
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,12 +89,39 @@ class MainActivity : ComponentActivity() {
                 val queue by app.queue.status.collectAsStateWithLifecycle()
                 val permitted by app.sensors.permitted.collectAsStateWithLifecycle()
                 val dataVolume by app.dataVolume.summary.collectAsStateWithLifecycle()
+                val journal by app.journal.queue.status.collectAsStateWithLifecycle()
                 var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
+                val request by requested.collectAsStateWithLifecycle()
+                LaunchedEffect(request) {
+                    request?.let {
+                        screen = it
+                        requested.value = null
+                    }
+                }
                 val offered = app.sensors.offered
                 when {
                     signInState.active || appState.device == null ->
                         SignInFlow(signInState, appState.address.text, signIn, canLeave = appState.device != null)
                     screen == Screen.DATA_VOLUME -> DataVolumeScreen(dataVolume) { screen = Screen.HOME }
+                    screen == Screen.NOTE -> NoteScreen(app.journal::save) { screen = Screen.HOME }
+                    screen == Screen.JOURNAL -> JournalScreen(
+                        journal,
+                        remember(journal) { app.journal.queue.entries() },
+                        object : JournalActions {
+                            override fun sendAgain(id: Long) {
+                                app.journal.queue.sendAgain(id)
+                                app.journal.deliver()
+                            }
+
+                            override fun delete(id: Long) = app.journal.queue.delete(id)
+
+                            override fun deliver() = app.journal.deliver()
+
+                            override fun back() {
+                                screen = Screen.HOME
+                            }
+                        },
+                    )
                     screen == Screen.SENSORS -> SensorsScreen(
                         SensorsState(settings, offered, permitted),
                         object : SensorsActions {
@@ -106,6 +145,7 @@ class MainActivity : ComponentActivity() {
                             app.connection.reportedSensors(settings),
                             missingPermissions(settings, offered, permitted),
                             dataVolume,
+                            journal,
                         ),
                         object : HomeActions {
                             override fun connect() = app.connection.connect()
@@ -121,6 +161,14 @@ class MainActivity : ComponentActivity() {
                             override fun openDataVolume() {
                                 app.dataVolume.refresh()
                                 screen = Screen.DATA_VOLUME
+                            }
+
+                            override fun newNote() {
+                                screen = Screen.NOTE
+                            }
+
+                            override fun openJournal() {
+                                screen = Screen.JOURNAL
                             }
 
                             override fun requestPermissions(items: Set<String>) = askFor(items)
@@ -160,5 +208,6 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val ACTION_START_TRANSMISSION = "com.optimeas.opticloudsensor.START_TRANSMISSION"
+        const val ACTION_NEW_NOTE = "com.optimeas.opticloudsensor.NEW_NOTE"
     }
 }

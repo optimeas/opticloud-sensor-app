@@ -1,8 +1,10 @@
 # Journal
 
-**Status: draft.** Writing notes was tested against an optiCLOUD test server on 2026-10-24. The quick note, the title taken from the text, and the queue of entries are not yet tested against an optiCLOUD server.
+**Status: draft.** Writing notes was tested against an optiCLOUD test server on 2026-10-24. On 2026-12-18 the Android app delivered three notes to the production server: one with the title taken from the text, one with status and priority set, and one saved in flight mode and delivered from the queue afterwards. The quick note of the iOS app is not yet tested against an optiCLOUD server.
 
 A journal entry is a text the user writes in the app. optiCLOUD stores it as a note on the device the phone sends to. A note always belongs to the signed-in user (see [sign-in.md](sign-in.md)).
+
+optiCLOUD also knows notes that are not attached to a device. The app does not write them: it records what happens with the phone it sends from, so each note belongs to the device of that phone (decided 2026-12-19).
 
 ## Entry
 
@@ -36,6 +38,7 @@ A quick note is a journal entry the user writes in a few seconds, without leavin
   2. *New optiCLOUD Note in the App* opens the app with the form.
 - The phrases contain the name of the app, for example "New note in optiCLOUD Sensor". On iOS, "optiCLOUD" is also given as an alternative name of the app; in the first test on 2026-10-27 Siri did not take it (see Open points).
 - The names and phrases of the shortcuts are translated into the languages of the app.
+- **Android.** The app offers *New optiCLOUD Note* as a static app shortcut: a long press on the app icon shows it, and it can be placed on the home screen. It opens the app with the form. Saving a note without opening the app, by voice, would need Google Assistant and Google Play services; their license is not allowed, so Android does not offer it.
 
 ## Note
 
