@@ -10,6 +10,7 @@ import com.optimeas.opticloudsensor.core.TelemetryValue
 import com.optimeas.opticloudsensor.core.connection.DeviceSettings
 import com.optimeas.opticloudsensor.core.connection.Moment
 import com.optimeas.opticloudsensor.core.connection.SensorSource
+import com.optimeas.opticloudsensor.storage.DataVolumeCounter
 import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,9 +23,9 @@ import kotlinx.coroutines.launch
  * All sensors of the phone (see `docs/spec/sensors.md`). The sources listen only to the items that are selected
  * and permitted, and only while transmission is on; the microphone only while the app is in the foreground.
  */
-class PhoneSensors(private val context: Context, network: NetworkMonitor) : SensorSource {
+class PhoneSensors(private val context: Context, network: NetworkMonitor, dataVolume: DataVolumeCounter) : SensorSource {
     private val readings = Readings()
-    private val device = DeviceSampler(context, network)
+    private val device = DeviceSampler(context, network, dataVolume)
     private val hardware = HardwareSensors(context, readings, StepsToday(StepsStore(context)))
     private val location = LocationSensor(context, readings)
     private val sound = SoundMeter(context)

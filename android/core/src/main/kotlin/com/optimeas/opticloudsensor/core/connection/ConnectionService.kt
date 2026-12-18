@@ -1,7 +1,9 @@
 package com.optimeas.opticloudsensor.core.connection
 
 import com.optimeas.opticloudsensor.core.Catalog
+import com.optimeas.opticloudsensor.core.DataVolume.Direction
 import com.optimeas.opticloudsensor.core.JsonCodec
+import com.optimeas.opticloudsensor.core.MqttPacketSize
 import com.optimeas.opticloudsensor.core.Readings
 import com.optimeas.opticloudsensor.core.Sample
 import com.optimeas.opticloudsensor.core.Selection
@@ -10,6 +12,7 @@ import com.optimeas.opticloudsensor.core.SendMode
 import com.optimeas.opticloudsensor.core.Telemetry
 import com.optimeas.opticloudsensor.core.TelemetryValue
 import com.optimeas.opticloudsensor.core.TestSignal
+import com.optimeas.opticloudsensor.core.TrafficCounter
 import com.optimeas.opticloudsensor.core.api.BINDING_ATTRIBUTE
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -95,6 +98,8 @@ class ConnectionService(
     private val staticAttributes: Map<String, TelemetryValue>,
     private val clock: () -> Long = System::currentTimeMillis,
     private val random: () -> Double = Math::random,
+    /** Counts the MQTT packets for the data volume (see `docs/spec/connection.md`, Data volume). */
+    private val traffic: TrafficCounter = TrafficCounter.NONE,
 ) {
     private val _state = MutableStateFlow<ConnectionState>(ConnectionState.Disconnected)
     val state: StateFlow<ConnectionState> = _state.asStateFlow()
@@ -279,9 +284,15 @@ class ConnectionService(
         } catch (e: MqttFailure) {
             return ending(e)
         }
+        // CONNECT and CONNACK count only for an established connection.
+        sent(MqttPacketSize.connect(endpoint.clientId, endpoint.token))
+        traffic.count(Direction.RECEIVED, MqttPacketSize.CONNACK)
         return try {
             coroutineScope {
                 session.subscribe(DeviceMessages.SUBSCRIPTIONS)
+                sent(MqttPacketSize.subscribe(DeviceMessages.SUBSCRIPTIONS))
+                traffic.count(Direction.RECEIVED, MqttPacketSize.suback(DeviceMessages.SUBSCRIPTIONS.size))
+                launch { countPings() }
                 requestCounter = 0
                 val shared = requestSharedAttributes(session) ?: throw EndSession(Ending.Lost(ConnectionReason.CONNECTION_LOST))
                 applyShared(shared, complete = true)
@@ -340,7 +351,9 @@ class ConnectionService(
     private val pendingRequests = java.util.concurrent.ConcurrentHashMap<Long, CompletableDeferred<Map<String, JsonElement>>>()
     private var requestCounter = 0L
 
-    private fun onMessage(topic: String, payload: String) {
+    private fun onMessage(topic: String, payload: String, qos: Int) {
+        traffic.count(Direction.RECEIVED, MqttPacketSize.publish(topic, payload.encodeToByteArray().size, qos))
+        if (qos > 0) sent(MqttPacketSize.PUBACK)
         val id = DeviceMessages.requestId(topic, DeviceMessages.ATTRIBUTE_RESPONSE_PREFIX)
         if (id != null) {
             val shared = DeviceMessages.sharedAttributes(payload)
@@ -359,7 +372,7 @@ class ConnectionService(
         val id = ++requestCounter
         val answer = CompletableDeferred<Map<String, JsonElement>>()
         pendingRequests[id] = answer
-        session.publish(DeviceMessages.ATTRIBUTE_REQUEST_PREFIX + id, DeviceMessages.attributeRequest(DeviceMessages.REQUESTED_SHARED_KEYS))
+        publish(session, DeviceMessages.ATTRIBUTE_REQUEST_PREFIX + id, DeviceMessages.attributeRequest(DeviceMessages.REQUESTED_SHARED_KEYS))
         return withTimeoutOrNull(DeviceMessages.REQUEST_TIMEOUT_MILLIS) { answer.await() }.also { pendingRequests.remove(id) }
     }
 
@@ -384,7 +397,7 @@ class ConnectionService(
             } else {
                 carryOut(command)
             }
-            launch { session.publish(DeviceMessages.RPC_RESPONSE_PREFIX + id, JsonCodec.compact(answer)) }
+            launch { publish(session, DeviceMessages.RPC_RESPONSE_PREFIX + id, JsonCodec.compact(answer)) }
         }
     }
 
@@ -412,12 +425,48 @@ class ConnectionService(
         return done.answer
     }
 
+    // Data volume
+
+    @Volatile
+    private var lastSent = 0L
+
+    private fun sent(bytes: Int) {
+        lastSent = clock()
+        traffic.count(Direction.SENT, bytes)
+    }
+
+    /** Publishes with QoS 1 and counts the PUBLISH sent and the PUBACK received. */
+    private suspend fun publish(session: MqttSession, topic: String, payload: String) {
+        sent(MqttPacketSize.publish(topic, payload.encodeToByteArray().size, qos = 1))
+        session.publish(topic, payload)
+        traffic.count(Direction.RECEIVED, MqttPacketSize.PUBACK)
+    }
+
+    /**
+     * The client sends a PINGREQ after the keep-alive time without a sent packet. The libraries do not report it, so
+     * the app counts a PINGREQ and a PINGRESP for every full keep-alive time without a sent packet.
+     */
+    private suspend fun countPings() {
+        val keepAlive = MqttConnector.KEEP_ALIVE_SECONDS * 1000L
+        while (true) {
+            val due = lastSent + keepAlive
+            val wait = due - clock()
+            if (wait > 0) {
+                delay(wait)
+            } else {
+                lastSent = due
+                traffic.count(Direction.SENT, MqttPacketSize.PINGREQ)
+                traffic.count(Direction.RECEIVED, MqttPacketSize.PINGRESP)
+            }
+        }
+    }
+
     // Outgoing messages
 
     /** Publishes the client attributes after the connect and again whenever one of them changes. */
     private suspend fun publishClientAttributes(session: MqttSession) {
         settings.map(::clientAttributes).distinctUntilChanged().collect { attributes ->
-            session.publish(DeviceMessages.ATTRIBUTES, DeviceMessages.clientAttributes(attributes))
+            publish(session, DeviceMessages.ATTRIBUTES, DeviceMessages.clientAttributes(attributes))
         }
     }
 
@@ -437,7 +486,7 @@ class ConnectionService(
                 continue
             }
             inFlight = message
-            session.publish(Telemetry.TOPIC, message.payload)
+            publish(session, Telemetry.TOPIC, message.payload)
             inFlight = null
             queue.acknowledged(message)
         }

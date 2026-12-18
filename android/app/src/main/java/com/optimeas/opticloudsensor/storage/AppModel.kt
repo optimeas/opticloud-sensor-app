@@ -7,6 +7,8 @@ import com.optimeas.opticloudsensor.connection.HiveMqConnector
 import com.optimeas.opticloudsensor.connection.NetworkMonitor
 import com.optimeas.opticloudsensor.core.TelemetryValue
 import com.optimeas.opticloudsensor.core.api.BINDING_ATTRIBUTE
+import com.optimeas.opticloudsensor.core.api.CountingTransport
+import com.optimeas.opticloudsensor.core.api.UrlConnectionTransport
 import com.optimeas.opticloudsensor.core.api.OptiCloudClient
 import com.optimeas.opticloudsensor.core.api.ServerAddress
 import com.optimeas.opticloudsensor.core.api.TokenPair
@@ -42,6 +44,11 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
     val installationId: String = secrets.get(Key.INSTALLATION_ID)
         ?: UUID.randomUUID().toString().also { secrets.set(Key.INSTALLATION_ID, it) }
 
+    private val network = NetworkMonitor(context)
+
+    /** The app's own data volume, counted for MQTT and REST (see `docs/spec/connection.md`, Data volume). */
+    val dataVolume = DataVolumeCounter(context, network)
+
     var client: OptiCloudClient = createClient(settings.address, storedTokens())
         private set
 
@@ -52,11 +59,10 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
     val deviceToken: String? get() = secrets.get(Key.DEVICE_TOKEN)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private val network = NetworkMonitor(context)
 
     val queue = TelemetryQueue(SqliteQueueStore(context))
 
-    val sensors = PhoneSensors(context, network)
+    val sensors = PhoneSensors(context, network, dataVolume)
 
     val connection = ConnectionService(
         scope = scope,
@@ -75,6 +81,7 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
             // Android has no public interface for the name a phone is sold under; this is the model identifier.
             "model" to TelemetryValue.Text(Build.MODEL),
         ),
+        traffic = dataVolume,
     ).also {
         it.start()
         sensors.follow(scope, it.settings, foreground)
@@ -141,7 +148,7 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
     }
 
     private fun createClient(address: ServerAddress, tokens: TokenPair?) =
-        OptiCloudClient(address, tokens, onTokensChanged = ::storeTokens)
+        OptiCloudClient(address, tokens, CountingTransport(UrlConnectionTransport(), dataVolume), onTokensChanged = ::storeTokens)
 
     private fun storeTokens(tokens: TokenPair?) {
         secrets.set(Key.ACCESS_TOKEN, tokens?.token)

@@ -29,6 +29,9 @@ import com.optimeas.opticloudsensor.signin.SignInFlow
 import com.optimeas.opticloudsensor.signin.SignInViewModel
 import com.optimeas.opticloudsensor.storage.AppModel
 
+/** The screens after sign-in. */
+private enum class Screen { HOME, SENSORS, DATA_VOLUME }
+
 class MainActivity : ComponentActivity() {
     private val app: AppModel get() = (application as SensorApplication).appModel
 
@@ -73,12 +76,14 @@ class MainActivity : ComponentActivity() {
                 val settings by app.connection.settings.collectAsStateWithLifecycle()
                 val queue by app.queue.status.collectAsStateWithLifecycle()
                 val permitted by app.sensors.permitted.collectAsStateWithLifecycle()
-                var showSensors by rememberSaveable { mutableStateOf(false) }
+                val dataVolume by app.dataVolume.summary.collectAsStateWithLifecycle()
+                var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
                 val offered = app.sensors.offered
                 when {
                     signInState.active || appState.device == null ->
                         SignInFlow(signInState, appState.address.text, signIn, canLeave = appState.device != null)
-                    showSensors -> SensorsScreen(
+                    screen == Screen.DATA_VOLUME -> DataVolumeScreen(dataVolume) { screen = Screen.HOME }
+                    screen == Screen.SENSORS -> SensorsScreen(
                         SensorsState(settings, offered, permitted),
                         object : SensorsActions {
                             override fun setSelection(selected: Set<String>) {
@@ -88,7 +93,7 @@ class MainActivity : ComponentActivity() {
                             override fun requestPermissions(items: Set<String>) = askFor(items)
 
                             override fun back() {
-                                showSensors = false
+                                screen = Screen.HOME
                             }
                         },
                     )
@@ -100,6 +105,7 @@ class MainActivity : ComponentActivity() {
                             queue,
                             app.connection.reportedSensors(settings),
                             missingPermissions(settings, offered, permitted),
+                            dataVolume,
                         ),
                         object : HomeActions {
                             override fun connect() = app.connection.connect()
@@ -109,7 +115,12 @@ class MainActivity : ComponentActivity() {
                             override fun setTransmitting(on: Boolean) = this@MainActivity.setTransmitting(on)
 
                             override fun openSensors() {
-                                showSensors = true
+                                screen = Screen.SENSORS
+                            }
+
+                            override fun openDataVolume() {
+                                app.dataVolume.refresh()
+                                screen = Screen.DATA_VOLUME
                             }
 
                             override fun requestPermissions(items: Set<String>) = askFor(items)

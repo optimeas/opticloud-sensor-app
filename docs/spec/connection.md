@@ -151,7 +151,7 @@ The service layer does this without the user interface, also in the background.
 
 ## Data volume
 
-The app counts its own data volume, so that the user and optiCLOUD can see what it costs. Neither platform offers a count per app on both systems, so both apps count the same way:
+The app counts its own data volume, so that the user and optiCLOUD can see what it costs. Implemented in the Android app since 2026-12-18; it counted Wi-Fi and the mobile network apart while switching between them. Neither platform offers a count per app on both systems, so both apps count the same way:
 
 - The app counts the bytes of every MQTT packet it sends and receives, and of every REST request and answer, with headers.
 - For the overhead of TLS, TCP, and IP it adds 80 bytes per MQTT packet and per REST request and answer. The result is an estimate, and the app shows it as such.
@@ -164,7 +164,7 @@ What counts, in detail:
   - For each established connection: CONNECT sent, CONNACK received, SUBSCRIBE sent, SUBACK received. Attempts that fail before CONNACK are not counted.
   - For each message the app publishes with QoS 1: PUBLISH sent, PUBACK received. For each message it receives: PUBLISH received, and PUBACK sent if it came with QoS 1.
   - The client sends a PINGREQ after the keep-alive time of 60 seconds without a sent packet. The app counts a PINGREQ sent and a PINGRESP received for every full 60 seconds without a sent packet. The Android app, with its keep-alive of 40 seconds, counts them for every full 40 seconds.
-- **REST requests and answers** are counted as the app sees them: the start line as in HTTP/1.1 (`POST /api/auth/login HTTP/1.1`, `HTTP/1.1 200`), each header line, the empty line, and the body. Headers the system adds on its own are not seen and not counted.
+- **REST requests and answers** are counted as the app sees them: the start line as in HTTP/1.1 (`POST /api/auth/login HTTP/1.1`, `HTTP/1.1 200`), with the path and the query of the request, each header line as `Name: value`, the empty line, and the body. Each line ends with CR LF and counts these two bytes. A header with several values counts one line per value. Headers the system adds on its own are not seen and not counted. A request that gets no answer counts nothing.
 - The 80 bytes of overhead are added to each MQTT packet and to each REST request and each answer.
 - The totals per period and the values of `dataVolume` are the sums of the days; the test vectors are in [`data-volume.json`](vectors/data-volume.json).
 

@@ -184,6 +184,7 @@ private fun itemName(item: String): String = when (item) {
     "thermalState" -> stringResource(R.string.item_thermal_state)
     "powerSaving" -> stringResource(R.string.item_power_saving)
     "cellularSignal" -> stringResource(R.string.item_cellular_signal)
+    "dataVolume" -> stringResource(R.string.item_data_volume)
     "soundLevel" -> stringResource(R.string.item_sound_level)
     "testCounter" -> stringResource(R.string.item_test_counter)
     "testSine" -> stringResource(R.string.item_test_sine)

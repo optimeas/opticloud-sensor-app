@@ -1,7 +1,10 @@
 package com.optimeas.opticloudsensor.core.connection
 
+import com.optimeas.opticloudsensor.core.DataVolume.Direction
+import com.optimeas.opticloudsensor.core.MqttPacketSize
 import com.optimeas.opticloudsensor.core.TelemetryValue
 import com.optimeas.opticloudsensor.core.TestSignal
+import com.optimeas.opticloudsensor.core.TrafficCounter
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -25,7 +28,10 @@ private class FakeBroker(var shared: String = """{"shared":{"sensorAppInstallati
     var acknowledge = true
     var session: Session? = null
 
-    inner class Session(val onMessage: (String, String) -> Unit) : MqttSession {
+    inner class Session(val onMessage: (String, String, Int) -> Unit) : MqttSession {
+        /** A message from the server with QoS 1. */
+        fun receive(topic: String, payload: String) = onMessage(topic, payload, 1)
+
         val closed = CompletableDeferred<MqttFailure>()
         var disconnected = false
 
@@ -37,7 +43,7 @@ private class FakeBroker(var shared: String = """{"shared":{"sensorAppInstallati
             if (closed.isCompleted) throw closed.await()
             published += topic to payload
             if (topic.startsWith(DeviceMessages.ATTRIBUTE_REQUEST_PREFIX)) {
-                onMessage(DeviceMessages.ATTRIBUTE_RESPONSE_PREFIX + topic.substringAfterLast('/'), shared)
+                receive(DeviceMessages.ATTRIBUTE_RESPONSE_PREFIX + topic.substringAfterLast('/'), shared)
             }
             if (!acknowledge && topic == "v2/json/devices/me/telemetry") throw closed.await()
         }
@@ -51,7 +57,7 @@ private class FakeBroker(var shared: String = """{"shared":{"sensorAppInstallati
         fun lose() = closed.complete(MqttFailure(MqttFailure.Kind.LOST))
     }
 
-    override suspend fun connect(endpoint: MqttEndpoint, onMessage: (String, String) -> Unit): MqttSession {
+    override suspend fun connect(endpoint: MqttEndpoint, onMessage: (String, String, Int) -> Unit): MqttSession {
         attempts++
         failWith?.let { throw MqttFailure(it) }
         return Session(onMessage).also { session = it }
@@ -86,7 +92,7 @@ class ConnectionServiceTest {
     private var bindCalls = 0
     private var canBind = true
 
-    private fun TestScope.service(broker: FakeBroker, store: Store = Store()) = ConnectionService(
+    private fun TestScope.service(broker: FakeBroker, store: Store = Store(), traffic: TrafficCounter = TrafficCounter.NONE) = ConnectionService(
         scope = backgroundScope,
         connector = broker,
         queue = queue,
@@ -99,6 +105,7 @@ class ConnectionServiceTest {
         staticAttributes = mapOf("os" to TelemetryValue.Text("Android")),
         clock = { testScheduler.currentTime },
         random = { 0.5 },
+        traffic = traffic,
     ).also { it.start() }
 
     @Test
@@ -159,7 +166,7 @@ class ConnectionServiceTest {
         val service = service(broker)
         service.connect()
         runCurrent()
-        broker.session!!.onMessage("v2/json/devices/me/attributes", """{"shared":{"sensorAppInstallation":"other"}}""")
+        broker.session!!.receive("v2/json/devices/me/attributes", """{"shared":{"sensorAppInstallation":"other"}}""")
         runCurrent()
         assertEquals(ConnectionReason.BOUND_TO_ANOTHER_PHONE, (service.state.value as ConnectionState.Refused).reason)
     }
@@ -309,17 +316,57 @@ class ConnectionServiceTest {
         runCurrent()
         assertEquals(10, service.settings.value.sendRate)
         assertFalse(service.setSendRate(5))
-        broker.session!!.onMessage("v2/json/devices/me/rpc/request/7", """{"method":"setSendRate","params":{"seconds":5}}""")
-        broker.session!!.onMessage("v2/json/devices/me/rpc/request/8", """{"method":"startTransmission"}""")
+        broker.session!!.receive("v2/json/devices/me/rpc/request/7", """{"method":"setSendRate","params":{"seconds":5}}""")
+        broker.session!!.receive("v2/json/devices/me/rpc/request/8", """{"method":"startTransmission"}""")
         runCurrent()
         assertTrue("v2/json/devices/me/rpc/response/7" to """{"error":"managed setting"}""" in broker.published)
         assertTrue("v2/json/devices/me/rpc/response/8" to """{"transmitting":true}""" in broker.published)
         assertTrue(service.settings.value.transmitting)
         // The changed client attributes are published again.
         assertTrue(broker.published.last { it.first == "v2/json/devices/me/attributes" }.second.contains(""""transmitting":true"""))
-        broker.session!!.onMessage("v2/json/devices/me/attributes", """{"shared":{"sendRate":null}}""")
+        broker.session!!.receive("v2/json/devices/me/attributes", """{"shared":{"sendRate":null}}""")
         runCurrent()
         assertTrue(service.setSendRate(5))
         assertEquals(5, service.settings.value.sendRate)
+    }
+
+    @Test
+    fun countsTheMqttPacketsOfAConnectionForTheDataVolume() = runTest {
+        val sent = mutableListOf<Int>()
+        val received = mutableListOf<Int>()
+        val broker = FakeBroker()
+        val service = service(broker, traffic = { direction, bytes -> if (direction == Direction.SENT) sent += bytes else received += bytes })
+        service.connect()
+        runCurrent()
+        val (request, attributes) = broker.published
+        val response = broker.shared
+        val responseTopic = DeviceMessages.ATTRIBUTE_RESPONSE_PREFIX + "1"
+        assertEquals(
+            listOf(
+                MqttPacketSize.connect("client", "token"),
+                MqttPacketSize.subscribe(DeviceMessages.SUBSCRIPTIONS),
+                MqttPacketSize.publish(request.first, request.second.length, 1),
+                MqttPacketSize.PUBACK,
+                MqttPacketSize.publish(attributes.first, attributes.second.length, 1),
+            ).sorted(),
+            sent.sorted(),
+        )
+        assertEquals(
+            listOf(
+                MqttPacketSize.CONNACK,
+                MqttPacketSize.suback(DeviceMessages.SUBSCRIPTIONS.size),
+                MqttPacketSize.publish(responseTopic, response.length, 1),
+                MqttPacketSize.PUBACK,
+                MqttPacketSize.PUBACK,
+            ).sorted(),
+            received.sorted(),
+        )
+        // Nothing else is sent: a PINGREQ and a PINGRESP for every full 40 seconds.
+        sent.clear()
+        received.clear()
+        advanceTimeBy(120_001)
+        assertEquals(List(3) { MqttPacketSize.PINGREQ }, sent)
+        assertEquals(List(3) { MqttPacketSize.PINGRESP }, received)
+        service.disconnect()
     }
 }

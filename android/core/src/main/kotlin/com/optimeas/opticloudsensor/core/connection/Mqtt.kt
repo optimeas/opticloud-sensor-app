@@ -53,7 +53,12 @@ interface MqttSession {
 fun interface MqttConnector {
     /**
      * Connects and signs on, and returns once the server has accepted. [onMessage] receives every message the
-     * server sends on this connection, as topic and UTF-8 text. Throws [MqttFailure] if the attempt fails.
+     * server sends on this connection, as topic, UTF-8 text, and QoS. Throws [MqttFailure] if the attempt fails.
      */
-    suspend fun connect(endpoint: MqttEndpoint, onMessage: (topic: String, payload: String) -> Unit): MqttSession
+    suspend fun connect(endpoint: MqttEndpoint, onMessage: (topic: String, payload: String, qos: Int) -> Unit): MqttSession
+
+    companion object {
+        /** The keep-alive of the Android app (see `docs/spec/connection.md`, Keeping the connection alive). */
+        const val KEEP_ALIVE_SECONDS = 40
+    }
 }
