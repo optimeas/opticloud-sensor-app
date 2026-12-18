@@ -1,6 +1,7 @@
 package com.optimeas.opticloudsensor.core.connection
 
 import com.optimeas.opticloudsensor.core.TelemetryValue
+import com.optimeas.opticloudsensor.core.TestSignal
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -72,7 +73,7 @@ private object Battery : SensorSource {
 
     var level = 0.5
 
-    override fun measure(items: List<String>) = buildMap<String, TelemetryValue> {
+    override fun measure(items: List<String>, moment: Moment) = buildMap<String, TelemetryValue> {
         if ("batteryLevel" in items) put("batteryLevel", TelemetryValue.Number(level))
         if ("charging" in items) put("charging", TelemetryValue.Bool(false))
     }
@@ -280,9 +281,9 @@ class ConnectionServiceTest {
     @Test
     fun theTestSignalIsAlwaysOffered() = runTest {
         val service = service(FakeBroker())
-        assertTrue(service.setTestSignal(true))
+        assertTrue(service.setSelection(service.settings.value.selection.selected + TestSignal.items))
         assertEquals("device,test", service.reportedSensors())
-        assertTrue(service.setTestSignal(false))
+        assertTrue(service.setSelection(service.settings.value.selection.selected - TestSignal.items))
         assertEquals("device", service.reportedSensors())
     }
 

@@ -13,7 +13,7 @@ import com.optimeas.opticloudsensor.core.api.TokenPair
 import com.optimeas.opticloudsensor.core.connection.ConnectionService
 import com.optimeas.opticloudsensor.core.connection.MqttEndpoint
 import com.optimeas.opticloudsensor.core.connection.TelemetryQueue
-import com.optimeas.opticloudsensor.sensors.DeviceSampler
+import com.optimeas.opticloudsensor.sensors.PhoneSensors
 import com.optimeas.opticloudsensor.storage.SecretStore.Key
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
@@ -34,7 +34,7 @@ data class AppState(val address: ServerAddress, val signedIn: Boolean, val devic
  * installation identifier (see `docs/spec/configuration.md`, Stored data), and the service layer of the
  * connection. One instance per process.
  */
-class AppModel(context: Context) {
+class AppModel(context: Context, foreground: StateFlow<Boolean>) {
     private val settings = Settings(context)
     private val secrets = SecretStore(context)
 
@@ -56,12 +56,14 @@ class AppModel(context: Context) {
 
     val queue = TelemetryQueue(SqliteQueueStore(context))
 
+    val sensors = PhoneSensors(context, network)
+
     val connection = ConnectionService(
         scope = scope,
         connector = HiveMqConnector(),
         queue = queue,
         settingsStore = settings,
-        source = DeviceSampler(context, network),
+        source = sensors,
         binder = ::bind,
         installationId = installationId,
         endpoint = ::endpoint,
@@ -73,7 +75,10 @@ class AppModel(context: Context) {
             // Android has no public interface for the name a phone is sold under; this is the model identifier.
             "model" to TelemetryValue.Text(Build.MODEL),
         ),
-    ).also { it.start() }
+    ).also {
+        it.start()
+        sensors.follow(scope, it.settings, foreground)
+    }
 
     /**
      * Changes the address of the web application. This switches transmission off, disconnects, signs the user out,

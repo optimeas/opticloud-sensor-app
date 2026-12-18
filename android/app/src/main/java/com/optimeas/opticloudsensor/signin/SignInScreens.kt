@@ -287,7 +287,7 @@ private fun DeviceStep(step: Step.Devices, busy: Boolean, model: SignInViewModel
 }
 
 /** An arrow pointing left, for the back button. */
-private val BackArrow: ImageVector = ImageVector.Builder("BackArrow", 24.dp, 24.dp, 24f, 24f).path(
+internal val BackArrow: ImageVector = ImageVector.Builder("BackArrow", 24.dp, 24.dp, 24f, 24f).path(
     fill = SolidColor(Color.Black),
 ) {
     moveTo(20f, 11f)

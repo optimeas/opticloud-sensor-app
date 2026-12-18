@@ -1,6 +1,7 @@
 package com.optimeas.opticloudsensor
 
 import android.text.format.Formatter
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,9 +30,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.optimeas.opticloudsensor.core.TestSignal
 import com.optimeas.opticloudsensor.core.connection.ConnectionReason
 import com.optimeas.opticloudsensor.core.connection.ConnectionState
 import com.optimeas.opticloudsensor.core.connection.DeviceSettings
@@ -46,6 +47,8 @@ data class HomeState(
     val settings: DeviceSettings,
     val queue: QueueStatus,
     val reportedSensors: String,
+    /** Selected items whose permission is missing. */
+    val missingPermissions: Set<String>,
 )
 
 /** What the home screen can do. */
@@ -56,7 +59,9 @@ interface HomeActions {
 
     fun setTransmitting(on: Boolean)
 
-    fun setTestSignal(on: Boolean)
+    fun openSensors()
+
+    fun requestPermissions(items: Set<String>)
 
     fun chooseDevice()
 
@@ -72,7 +77,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions) {
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             ConnectionRow(state.connection, actions)
             TransmissionRow(state, actions)
-            TestSignalRow(state.settings, actions)
+            SensorsRow(state, actions)
             QueueRow(state.queue)
             HorizontalDivider()
             Row(R.string.home_server, state.app.address.text)
@@ -106,7 +111,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions) {
         AlertDialog(
             onDismissRequest = { askDeviceChange = false },
             title = { Text(stringResource(R.string.change_device_title)) },
-            text = { Text(stringResource(R.string.change_device_text, state.queue.count.toInt())) },
+            text = { Text(pluralStringResource(R.plurals.change_device_text, state.queue.count.toInt(), state.queue.count.toInt())) },
             confirmButton = {
                 TextButton(onClick = {
                     askDeviceChange = false
@@ -174,7 +179,7 @@ private fun reasonText(reason: ConnectionReason): String = stringResource(
 @Composable
 private fun TransmissionRow(state: HomeState, actions: HomeActions) {
     val settings = state.settings
-    val detail = stringResource(R.string.home_transmission_detail, settings.sendRate, state.reportedSensors.ifEmpty { "–" })
+    val detail = stringResource(R.string.home_transmission_detail, settings.sendRate)
     val managed = if ("sendRate" in settings.managed || "sensors" in settings.managed) {
         " · " + stringResource(R.string.home_managed)
     } else {
@@ -187,18 +192,22 @@ private fun TransmissionRow(state: HomeState, actions: HomeActions) {
     )
 }
 
-/** Selects the group `test` until the app has a selection of all sensors (see `docs/spec/sensors.md`, test). */
+/** The selected sensors; opens the selection. Says when a selected sensor lacks its permission. */
 @Composable
-private fun TestSignalRow(settings: DeviceSettings, actions: HomeActions) {
+private fun SensorsRow(state: HomeState, actions: HomeActions) {
     ListItem(
-        headlineContent = { Text(stringResource(R.string.home_test_signal)) },
-        supportingContent = { Text(stringResource(R.string.home_test_signal_detail)) },
-        trailingContent = {
-            Switch(
-                checked = settings.selection.selected.containsAll(TestSignal.items),
-                onCheckedChange = actions::setTestSignal,
-                enabled = "sensors" !in settings.managed,
-            )
+        modifier = Modifier.clickable(onClick = actions::openSensors),
+        overlineContent = { Text(stringResource(R.string.home_sensors)) },
+        headlineContent = { Text(state.reportedSensors.ifEmpty { stringResource(R.string.home_sensors_none) }) },
+        supportingContent = if (state.missingPermissions.isNotEmpty()) {
+            { Text(stringResource(R.string.home_sensors_permission_missing), color = MaterialTheme.colorScheme.error) }
+        } else {
+            null
+        },
+        trailingContent = if (state.missingPermissions.isNotEmpty()) {
+            { TextButton(onClick = { actions.requestPermissions(state.missingPermissions) }) { Text(stringResource(R.string.sensors_allow)) } }
+        } else {
+            null
         },
     )
 }
@@ -209,10 +218,10 @@ private fun QueueRow(queue: QueueStatus) {
     ListItem(
         overlineContent = { Text(stringResource(R.string.home_queue)) },
         headlineContent = {
-            Text(stringResource(R.string.home_queue_detail, queue.count.toInt(), Formatter.formatShortFileSize(context, queue.bytes)))
+            Text(pluralStringResource(R.plurals.home_queue_detail, queue.count.toInt(), queue.count.toInt(), Formatter.formatShortFileSize(context, queue.bytes)))
         },
         supportingContent = if (queue.discarded.count > 0) {
-            { Text(stringResource(R.string.home_discarded, queue.discarded.count.toInt())) }
+            { Text(pluralStringResource(R.plurals.home_discarded, queue.discarded.count.toInt(), queue.discarded.count.toInt())) }
         } else {
             null
         },

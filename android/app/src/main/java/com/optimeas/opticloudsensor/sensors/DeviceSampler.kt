@@ -7,6 +7,7 @@ import android.os.PowerManager
 import android.telephony.TelephonyManager
 import com.optimeas.opticloudsensor.connection.NetworkMonitor
 import com.optimeas.opticloudsensor.core.TelemetryValue
+import com.optimeas.opticloudsensor.core.connection.Moment
 import com.optimeas.opticloudsensor.core.connection.SensorSource
 
 /**
@@ -24,7 +25,8 @@ class DeviceSampler(context: Context, private val network: NetworkMonitor) : Sen
         if (telephony != null) add("cellularSignal")
     }
 
-    override fun measure(items: List<String>): Map<String, TelemetryValue> = buildMap {
+    /** These values are read at the tick itself and are always current. */
+    override fun measure(items: List<String>, moment: Moment): Map<String, TelemetryValue> = buildMap {
         for (item in items) {
             val value = when (item) {
                 "batteryLevel" -> battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
