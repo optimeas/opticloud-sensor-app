@@ -9,12 +9,17 @@ import com.optimeas.opticloudsensor.connection.NetworkMonitor
 import com.optimeas.opticloudsensor.core.TelemetryValue
 import com.optimeas.opticloudsensor.core.connection.Moment
 import com.optimeas.opticloudsensor.core.connection.SensorSource
+import com.optimeas.opticloudsensor.storage.DataVolumeCounter
 
 /**
- * The sampled values of the group `device` (see `docs/spec/sensors.md`, device). `dataVolume` is not offered
- * yet: the app does not count its data volume so far.
+ * The sampled values of the group `device` (see `docs/spec/sensors.md`, device), with the data volume the app
+ * counts itself.
  */
-class DeviceSampler(context: Context, private val network: NetworkMonitor) : SensorSource {
+class DeviceSampler(
+    context: Context,
+    private val network: NetworkMonitor,
+    private val dataVolume: DataVolumeCounter,
+) : SensorSource {
     private val battery = context.getSystemService(BatteryManager::class.java)
     private val power = context.getSystemService(PowerManager::class.java)
     private val telephony = context.getSystemService(TelephonyManager::class.java)
@@ -23,10 +28,14 @@ class DeviceSampler(context: Context, private val network: NetworkMonitor) : Sen
     override val offered: Set<String> = buildSet {
         addAll(listOf("batteryLevel", "charging", "network", "thermalState", "powerSaving"))
         if (telephony != null) add("cellularSignal")
+        add("dataVolume")
     }
 
     /** These values are read at the tick itself and are always current. */
     override fun measure(items: List<String>, moment: Moment): Map<String, TelemetryValue> = buildMap {
+        if ("dataVolume" in items) {
+            for ((key, bytes) in dataVolume.telemetry()) put(key, TelemetryValue.Number(bytes.toDouble()))
+        }
         for (item in items) {
             val value = when (item) {
                 "batteryLevel" -> battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)

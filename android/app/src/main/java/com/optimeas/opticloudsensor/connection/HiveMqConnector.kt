@@ -29,7 +29,7 @@ import kotlinx.coroutines.future.await
  * specification asks (see `docs/spec/connection.md`, Keeping the connection alive).
  */
 class HiveMqConnector : MqttConnector {
-    override suspend fun connect(endpoint: MqttEndpoint, onMessage: (String, String) -> Unit): MqttSession {
+    override suspend fun connect(endpoint: MqttEndpoint, onMessage: (String, String, Int) -> Unit): MqttSession {
         val closed = CompletableDeferred<MqttFailure>()
         val client = Mqtt3Client.builder()
             .identifier(endpoint.clientId)
@@ -39,12 +39,12 @@ class HiveMqConnector : MqttConnector {
             .addDisconnectedListener { context -> closed.complete(MqttFailure(MqttFailure.Kind.LOST, context.cause)) }
             .buildAsync()
         client.publishes(MqttGlobalPublishFilter.ALL) { publish ->
-            onMessage(publish.topic.toString(), String(publish.payloadAsBytes, Charsets.UTF_8))
+            onMessage(publish.topic.toString(), String(publish.payloadAsBytes, Charsets.UTF_8), publish.qos.code)
         }
         try {
             client.connectWith()
                 .cleanSession(true)
-                .keepAlive(KEEP_ALIVE_SECONDS)
+                .keepAlive(MqttConnector.KEEP_ALIVE_SECONDS)
                 .simpleAuth().username(endpoint.token).applySimpleAuth()
                 .send()
                 .await()
@@ -100,7 +100,4 @@ class HiveMqConnector : MqttConnector {
         return MqttFailure(if (certificate) MqttFailure.Kind.CERTIFICATE else MqttFailure.Kind.UNREACHABLE, e)
     }
 
-    private companion object {
-        const val KEEP_ALIVE_SECONDS = 40
-    }
 }

@@ -8,7 +8,8 @@ import kotlinx.coroutines.withContext
 
 data class HttpRequest(val method: String, val url: String, val headers: Map<String, String>, val body: ByteArray? = null)
 
-data class HttpResponse(val status: Int, val body: ByteArray)
+/** [headers] are the header lines of the answer, each name with its values; the data volume counts them. */
+data class HttpResponse(val status: Int, val body: ByteArray, val headers: Map<String, List<String>> = emptyMap())
 
 /** Sends HTTP requests. [UrlConnectionTransport] is the transport of the app; tests replace it. */
 fun interface HttpTransport {
@@ -32,7 +33,9 @@ class UrlConnectionTransport(private val timeoutMillis: Int = 30_000) : HttpTran
             }
             val status = connection.responseCode
             val stream = if (status >= 400) connection.errorStream else connection.inputStream
-            HttpResponse(status, stream?.use { it.readBytes() } ?: ByteArray(0))
+            // The status line has no name, and Android adds entries of its own that never crossed the network.
+            val headers = connection.headerFields.filterKeys { it != null && !it.startsWith("X-Android-") }
+            HttpResponse(status, stream?.use { it.readBytes() } ?: ByteArray(0), headers)
         } finally {
             connection.disconnect()
         }

@@ -40,6 +40,19 @@
     </plurals>
     <string name="change_device_button">Continue</string>
 
+    <string name="home_data_volume">Data volume today, estimated</string>
+    <string name="home_data_volume_detail">Mobile %1$s · Wi-Fi %2$s</string>
+
+    <!-- Data volume, see docs/spec/connection.md, Data volume -->
+    <string name="data_volume_title">Data volume</string>
+    <string name="data_volume_today">Today</string>
+    <string name="data_volume_week">This week</string>
+    <string name="data_volume_month">This month</string>
+    <string name="data_volume_mobile">Mobile network</string>
+    <string name="data_volume_wifi">Wi-Fi</string>
+    <string name="data_volume_sent_received">Sent %1$s · received %2$s</string>
+    <string name="data_volume_note">An estimate: the app counts its own MQTT packets and REST requests and adds 80 bytes per packet for TLS, TCP, and IP. Data of other apps is not included.</string>
+
     <!-- Sensor selection, see docs/spec/sensors.md, Selection -->
     <string name="sensors_title">Sensors</string>
     <string name="sensors_managed">optiCLOUD manages the selection of this device.</string>
@@ -77,6 +90,7 @@
     <string name="item_thermal_state">Thermal state</string>
     <string name="item_power_saving">Power saving</string>
     <string name="item_cellular_signal">Mobile signal</string>
+    <string name="item_data_volume">Data volume of the app</string>
     <string name="item_sound_level">Sound level</string>
     <string name="item_test_counter">Counter</string>
     <string name="item_test_sine">Sine, one period per minute</string>

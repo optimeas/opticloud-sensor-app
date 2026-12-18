@@ -38,6 +38,7 @@ import com.optimeas.opticloudsensor.core.connection.ConnectionState
 import com.optimeas.opticloudsensor.core.connection.DeviceSettings
 import com.optimeas.opticloudsensor.core.connection.QueueStatus
 import com.optimeas.opticloudsensor.storage.AppState
+import com.optimeas.opticloudsensor.storage.DataVolumeSummary
 import kotlinx.coroutines.delay
 
 /** Everything the home screen shows. */
@@ -49,6 +50,7 @@ data class HomeState(
     val reportedSensors: String,
     /** Selected items whose permission is missing. */
     val missingPermissions: Set<String>,
+    val dataVolume: DataVolumeSummary,
 )
 
 /** What the home screen can do. */
@@ -60,6 +62,8 @@ interface HomeActions {
     fun setTransmitting(on: Boolean)
 
     fun openSensors()
+
+    fun openDataVolume()
 
     fun requestPermissions(items: Set<String>)
 
@@ -79,6 +83,7 @@ fun HomeScreen(state: HomeState, actions: HomeActions) {
             TransmissionRow(state, actions)
             SensorsRow(state, actions)
             QueueRow(state.queue)
+            DataVolumeRow(state.dataVolume, actions)
             HorizontalDivider()
             Row(R.string.home_server, state.app.address.text)
             state.app.device?.let { choice ->
@@ -208,6 +213,18 @@ private fun SensorsRow(state: HomeState, actions: HomeActions) {
             { TextButton(onClick = { actions.requestPermissions(state.missingPermissions) }) { Text(stringResource(R.string.sensors_allow)) } }
         } else {
             null
+        },
+    )
+}
+
+/** Today's data volume of the app; opens the totals of the week and the month. */
+@Composable
+private fun DataVolumeRow(summary: DataVolumeSummary, actions: HomeActions) {
+    ListItem(
+        modifier = Modifier.clickable(onClick = actions::openDataVolume),
+        overlineContent = { Text(stringResource(R.string.home_data_volume)) },
+        headlineContent = {
+            Text(stringResource(R.string.home_data_volume_detail, bytes(summary.today.mobile), bytes(summary.today.wifi)))
         },
     )
 }
