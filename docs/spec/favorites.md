@@ -1,6 +1,6 @@
 # Favorites
 
-**Status: draft.** The interfaces were read from the optiCLOUD source on 2026-10-27 and are not yet tested against an optiCLOUD server.
+**Status: draft.** The interfaces were read from the optiCLOUD source on 2026-10-27. The Android app was tested against an optiCLOUD server on 2026-12-19: pages open signed in, favorites on the phone are added from the lists, and the default dashboard is set and removed on the phone. Not yet tested: favorites from optiCLOUD other than an empty list, and a default dashboard that optiCLOUD manages.
 
 The tab Favorites lists pages of the optiCLOUD web application. A tap opens the page in a browser view of the app, already signed in with the user's account, so that it shows exactly this page (see [Opening a page](#opening-a-page)).
 
@@ -63,10 +63,11 @@ A `path` that starts with `/` is a page of the web application. Its address is t
 
 - A page of the web application opens in a browser view of the app. A complete address of another site opens in the browser of the system.
 - Before it opens the page, the app gets a second session of the same user and role: it renews its session with `POST /api/auth/token` and its refresh token, and hands the new token pair to the browser view. The app keeps its own token pair; on the server a refresh token stays valid when it is used.
-- The web application keeps its session in the local storage of the browser, under `jwt_token` and `refresh_token`, and the moments at which they expire, in milliseconds since 1970 by the clock of the phone, under `jwt_token_expiration` and `refresh_token_expiration`. The app writes these four entries before the scripts of the page run, only for the address of the web application, and only at the first load of the view.
+- The web application keeps its session in the local storage of the browser, under `jwt_token` and `refresh_token`, and the moments at which they expire, in milliseconds since 1970 by the clock of the phone, under `jwt_token_expiration` and `refresh_token_expiration`. The app writes these four entries before the scripts of the page run, only for the address of the web application, and only at the first load of the view. The moment a token expires is the current time of the phone plus the lifetime of the token, `exp` minus `iat`, so that a wrong clock of the phone does not matter; without `iat` it is `exp`.
 - The browser view keeps no website data on the phone. The second session ends when the view is closed.
 - Without a session of the app, the page opens with the sign-in of the web application.
 - The browser view has a button that opens the current page in the browser of the system.
+- The web application takes its height from the browser view when the page loads. A page loaded before the view has its size keeps a height of 0 and stays empty, although it is signed in (found on Android on 2026-12-19). The app loads the page only when the view has its size.
 
 Neither the tokens nor the session appear in an address, so they do not reach the history of a browser or the logs of a web server. The sign-in of the web application also accepts `/login?accessToken=…&refreshToken=…`, the return of single sign-on, but it then opens its start page, not the page asked for, and the tokens would be part of the address; the app does not use it.
 
@@ -74,5 +75,5 @@ The web application works in the tenant and the project of the session. A device
 
 ## Open points
 
-1. Test `GET /api/auth/user`, the dashboard list, `GET /api/dashboard/info/<id>`, and the second session against an optiCLOUD server, with a tenant administrator and with a tenant user.
+1. Test against an optiCLOUD server, with a tenant administrator and with a tenant user: a filled list of favorites from optiCLOUD, and changing the default dashboard that optiCLOUD manages.
 2. optiMEAS is asked for a supported way to open a page of the web application signed in, for example a one-time code that the app gets through the REST interface and that the web application exchanges for a session before it opens a return address. The apps then switch to it.
