@@ -11,7 +11,7 @@ keywords:
   - smartphone
   - capteur
 last_update:
-  date: 2026-10-27
+  date: 2026-12-19
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -35,7 +35,7 @@ Vous pouvez ainsi essayer optiCLOUD sans raccorder votre propre matériel, et ut
 - Ouvrir d’un geste dans l’app, déjà connecté, des Dashboards, des appareils et vos favoris optiCLOUD.
 - Afficher et exporter un journal de diagnostic.
 
-Ce manuel décrit l’app pour iOS. L’app pour Android suivra.
+Ce manuel décrit l’app pour iOS. Ce qui change sur Android se trouve à la page [Android](android.md).
 
 L’app est open source sous licence MIT. Pourquoi nous faisons ce choix est expliqué sous [Pourquoi l’open source](open-source.md).
 
@@ -54,12 +54,13 @@ L’app est open source sous licence MIT. Pourquoi nous faisons ce choix est exp
 | [Notes](notes.md) | Écrire des notes dans l’app et avec Siri, même sans réseau |
 | [Diagnostic](diagnosis.md) | Journal, file d’attente, notes, valeurs de test et export |
 | [Confidentialité](privacy.md) | Quelles données l’app collecte et où elles vont |
+| [Android](android.md) | Ce qui change sur Android par rapport à iOS |
 | [Nouveautés](whats-new.md) | Ce qui est nouveau, amélioré et corrigé dans chaque version |
 
 ## Prérequis
 
 - Un compte dans optiCLOUD avec accès à un Tenant et le droit de créer ou d’utiliser des appareils.
-- Un iPhone avec iOS 26 ou une version ultérieure.
+- Un iPhone avec iOS 26 ou une version ultérieure, ou un téléphone avec Android 12 ou une version ultérieure. L’app pour Android n’est pas encore sur le Play Store.
 
 ---
 

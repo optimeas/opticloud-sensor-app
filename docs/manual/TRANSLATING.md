@@ -53,7 +53,7 @@ Translated: body text, headings, table headers and cell prose, list items, image
 
 Write numbers with the decimal separator of the language (German, French, Italian, and Spanish: comma; English: point), except inside `code`.
 
-The names of buttons, tabs, and settings are written exactly as the app shows them in that language. They are in the string catalog of the iOS app, `ios/OptiCloudSensor/Localizable.xcstrings`, and the system texts for permissions in `InfoPlist.xcstrings`. Names of iOS itself, such as the permission "Motion & Fitness" or the Settings app, are written as iOS shows them in that language.
+The names of buttons, tabs, and settings are written exactly as the app shows them in that language. They are in the string catalog of the iOS app, `ios/OptiCloudSensor/Localizable.xcstrings`, and the system texts for permissions in `InfoPlist.xcstrings`. The page `android.md` uses the names of the Android app, from `android/app/src/main/res/values-<language>/strings.xml`. Names of iOS itself, such as the permission "Motion & Fitness" or the Settings app, are written as iOS shows them in that language.
 
 These optiCLOUD terms stay in English in every language, as in the optiMEAS documentation: Tenant, Shared Attribute(s), Access Token, Dashboard, RPC. "Telemetry" and "client attribute" are translated.
 

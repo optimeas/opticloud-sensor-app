@@ -1,13 +1,14 @@
 {
   "pages": {
     "es": {
+      "android.md": "ef1b7c5bc411e70554849742d9fc0be9932e8175b85a1642578d71c12c6f21a7",
       "background.md": "1684c23081144861fc69601ab9d5a425f5c668a60ab19aeab87b506b68693580",
       "data-volume.md": "11305d0185ce51788d333b8e5587f6825bed93e2ae949a972ca970b10daedece",
       "device-in-opticloud.md": "8735538d46578b838bee7c01fd2bb0b749b6ecfc71b71710cadd803b17dd21d7",
       "diagnosis.md": "68c29b7c04694b157cfebd4721c646a70bc12ed4223045644954efce853b5201",
       "favorites.md": "2771bae0a8443f9f546e65c68ba0195aeb24c86167fe4fdaa9badd044155c621",
       "getting-started.md": "67e181e04aa18f273f4c44117b776f08345a57750402452466e6fb4d5a8f33c5",
-      "index.md": "9553934bdf29f3c70ce37592d3178cfb641be5cd2273a7aac5289a558d803e86",
+      "index.md": "fe4041a2dc0b89c7a6d5a1fbd2ee18ddf15c495d77bee70a95083a34daabaaa7",
       "notes.md": "b2d1a7dc46b544207a708705efd30440185d0811b83adafb9134464b2df61d4e",
       "open-source.md": "da208027bebc0097dc4e9815f63e22e6c68fe8cb1c0a9828152d84a410b22b3e",
       "privacy.md": "df1cafc871212a9bdc3b94568ea6c36f6b1ec3d06fea1f84970ea857859695ef",
@@ -16,13 +17,14 @@
       "whats-new.md": "67fe419351bc356596f2ffc25212b5f61574cc1c2ffdab6648fce34e616b4320"
     },
     "fr": {
+      "android.md": "ef1b7c5bc411e70554849742d9fc0be9932e8175b85a1642578d71c12c6f21a7",
       "background.md": "1684c23081144861fc69601ab9d5a425f5c668a60ab19aeab87b506b68693580",
       "data-volume.md": "11305d0185ce51788d333b8e5587f6825bed93e2ae949a972ca970b10daedece",
       "device-in-opticloud.md": "8735538d46578b838bee7c01fd2bb0b749b6ecfc71b71710cadd803b17dd21d7",
       "diagnosis.md": "68c29b7c04694b157cfebd4721c646a70bc12ed4223045644954efce853b5201",
       "favorites.md": "2771bae0a8443f9f546e65c68ba0195aeb24c86167fe4fdaa9badd044155c621",
       "getting-started.md": "67e181e04aa18f273f4c44117b776f08345a57750402452466e6fb4d5a8f33c5",
-      "index.md": "9553934bdf29f3c70ce37592d3178cfb641be5cd2273a7aac5289a558d803e86",
+      "index.md": "fe4041a2dc0b89c7a6d5a1fbd2ee18ddf15c495d77bee70a95083a34daabaaa7",
       "notes.md": "b2d1a7dc46b544207a708705efd30440185d0811b83adafb9134464b2df61d4e",
       "open-source.md": "da208027bebc0097dc4e9815f63e22e6c68fe8cb1c0a9828152d84a410b22b3e",
       "privacy.md": "df1cafc871212a9bdc3b94568ea6c36f6b1ec3d06fea1f84970ea857859695ef",
@@ -31,13 +33,14 @@
       "whats-new.md": "67fe419351bc356596f2ffc25212b5f61574cc1c2ffdab6648fce34e616b4320"
     },
     "it": {
+      "android.md": "ef1b7c5bc411e70554849742d9fc0be9932e8175b85a1642578d71c12c6f21a7",
       "background.md": "1684c23081144861fc69601ab9d5a425f5c668a60ab19aeab87b506b68693580",
       "data-volume.md": "11305d0185ce51788d333b8e5587f6825bed93e2ae949a972ca970b10daedece",
       "device-in-opticloud.md": "8735538d46578b838bee7c01fd2bb0b749b6ecfc71b71710cadd803b17dd21d7",
       "diagnosis.md": "68c29b7c04694b157cfebd4721c646a70bc12ed4223045644954efce853b5201",
       "favorites.md": "2771bae0a8443f9f546e65c68ba0195aeb24c86167fe4fdaa9badd044155c621",
       "getting-started.md": "67e181e04aa18f273f4c44117b776f08345a57750402452466e6fb4d5a8f33c5",
-      "index.md": "9553934bdf29f3c70ce37592d3178cfb641be5cd2273a7aac5289a558d803e86",
+      "index.md": "fe4041a2dc0b89c7a6d5a1fbd2ee18ddf15c495d77bee70a95083a34daabaaa7",
       "notes.md": "b2d1a7dc46b544207a708705efd30440185d0811b83adafb9134464b2df61d4e",
       "open-source.md": "da208027bebc0097dc4e9815f63e22e6c68fe8cb1c0a9828152d84a410b22b3e",
       "privacy.md": "df1cafc871212a9bdc3b94568ea6c36f6b1ec3d06fea1f84970ea857859695ef",
