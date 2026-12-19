@@ -1,6 +1,6 @@
 # Favorites
 
-**Status: draft.** The interfaces were read from the optiCLOUD source on 2026-10-27. The Android app was tested against an optiCLOUD server on 2026-12-19: pages open signed in, favorites on the phone are added from the lists, and the default dashboard is set and removed on the phone. Not yet tested: favorites from optiCLOUD other than an empty list, and a default dashboard that optiCLOUD manages.
+**Status: draft.** The interfaces were read from the optiCLOUD source on 2026-10-27. The Android app was tested against an optiCLOUD server on 2026-12-19: pages open signed in, the favorites from optiCLOUD are listed and open, favorites on the phone are added from the lists, and the default dashboard is set and removed on the phone. Not yet tested: a default dashboard that optiCLOUD manages.
 
 The tab Favorites lists pages of the optiCLOUD web application. A tap opens the page in a browser view of the app, already signed in with the user's account, so that it shows exactly this page (see [Opening a page](#opening-a-page)).
 
@@ -16,7 +16,7 @@ The sections 2 and 3 need a signed-in user. Without one, the app shows only the 
 
 ## Favorites from optiCLOUD
 
-The app reads the signed-in user with `GET /api/auth/user`. The favorites are the list `additionalInfo.favoritePages`; it can be missing or empty. Each favorite has:
+The app reads the data of the signed-in user with `GET /api/user-data?projectId=<projectId>`, with the project of the session. The favorites are the list `additionalInfo.favoritePages`; it can be missing or empty. `GET /api/auth/user` is not the right source: it answers with the user without the role, and its `additionalInfo` does not have the favorites (found on Android on 2026-12-19). Each favorite has:
 
 | Member | Meaning |
 | --- | --- |
@@ -26,7 +26,7 @@ The app reads the signed-in user with `GET /api/auth/user`. The favorites are th
 | `isLandingPage` | The web application opens this favorite after sign-in. The apps ignore it. |
 
 - A favorite without `title` or with a `path` the app cannot open is left out.
-- Favorites belong to the user, not to a tenant. A favorite can lead to a page of another tenant than that of the app's session.
+- Favorites belong to the role of the user in a tenant; with another role the user has other favorites.
 - The app reads the favorites when the tab appears and when the user pulls to refresh. It keeps the last list, so that the tab also shows it without a network.
 
 ## Favorites on this phone
@@ -75,5 +75,5 @@ The web application works in the tenant and the project of the session. A device
 
 ## Open points
 
-1. Test against an optiCLOUD server, with a tenant administrator and with a tenant user: a filled list of favorites from optiCLOUD, and changing the default dashboard that optiCLOUD manages.
+1. Test against an optiCLOUD server, with a tenant administrator and with a tenant user: the favorites from optiCLOUD with both roles, and changing the default dashboard that optiCLOUD manages.
 2. optiMEAS is asked for a supported way to open a page of the web application signed in, for example a one-time code that the app gets through the REST interface and that the web application exchanges for a session before it opens a return address. The apps then switch to it.

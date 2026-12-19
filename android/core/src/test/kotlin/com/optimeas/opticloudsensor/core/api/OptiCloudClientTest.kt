@@ -353,7 +353,7 @@ class FavoritesApiTest {
     @Test
     fun favoritePagesLeaveOutEntriesWithoutTitleOrPath() = runTest {
         val transport = FakeTransport()
-        transport.on("GET", "/api/auth/user") {
+        transport.on("GET", "/api/user-data") {
             ok(
                 """{"id":{"id":"u1"},"additionalInfo":{"favoritePages":[
                 {"title":"Overview","path":"/dashboards/d1","icon":"dashboard","isLandingPage":true},
@@ -366,7 +366,8 @@ class FavoritesApiTest {
             listOf(FavoritePage("Overview", "/dashboards/d1"), FavoritePage("Site", "https://www.optimeas.de/")),
             client.favoritePages(),
         )
-        transport.on("GET", "/api/auth/user") { ok("""{"id":{"id":"u1"},"additionalInfo":null}""") }
+        assertTrue(transport.requests.single().url.endsWith("/api/user-data?projectId=${client.claims!!.projectId}"))
+        transport.on("GET", "/api/user-data") { ok("""{"id":{"id":"u1"},"additionalInfo":null}""") }
         assertEquals(emptyList(), client.favoritePages())
     }
 
