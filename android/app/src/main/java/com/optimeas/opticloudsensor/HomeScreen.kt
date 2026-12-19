@@ -83,9 +83,10 @@ interface HomeActions {
 /** What the phone is set up for, the connection, and transmission (see `docs/spec/connection.md`, States). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(state: HomeState, actions: HomeActions) {
+fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modifier) {
     var askDeviceChange by remember { mutableStateOf(false) }
     Scaffold(
+        modifier = modifier,
         topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
         floatingActionButton = {
             ExtendedFloatingActionButton(

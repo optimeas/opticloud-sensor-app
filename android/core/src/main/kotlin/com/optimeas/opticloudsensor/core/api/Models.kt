@@ -155,3 +155,13 @@ enum class Binding {
  */
 @Serializable
 data class ApiErrorBody(val message: String? = null, val errorCode: Int? = null)
+
+/** A dashboard of a project (see `docs/spec/favorites.md`, Favorites on this phone). */
+@Serializable
+data class Dashboard(@Serializable(EntityIdSerializer::class) val id: String, val title: String = "")
+
+@Serializable
+internal data class DashboardInfo(val title: String? = null)
+
+/** A favorite the user keeps in the web application (see `docs/spec/favorites.md`, Favorites from optiCLOUD). */
+data class FavoritePage(val title: String, val path: String)

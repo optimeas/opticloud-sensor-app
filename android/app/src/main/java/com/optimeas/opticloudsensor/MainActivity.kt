@@ -21,6 +21,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.lifecycleScope
+import com.optimeas.opticloudsensor.core.Favorites
+import kotlinx.coroutines.launch
 import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -33,7 +37,10 @@ import com.optimeas.opticloudsensor.storage.AppModel
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /** The screens after sign-in. */
-private enum class Screen { HOME, SENSORS, DATA_VOLUME, NOTE, JOURNAL }
+private enum class Screen { HOME, SENSORS, DATA_VOLUME, NOTE, JOURNAL, FAVORITES, ADD_FAVORITE, PICK_DASHBOARD, BROWSER }
+
+/** A page to show in the browser view, with the second session for it. */
+private data class BrowserTarget(val title: String, val url: String, val session: Map<String, String>?)
 
 class MainActivity : ComponentActivity() {
     private val app: AppModel get() = (application as SensorApplication).appModel
@@ -90,7 +97,9 @@ class MainActivity : ComponentActivity() {
                 val permitted by app.sensors.permitted.collectAsStateWithLifecycle()
                 val dataVolume by app.dataVolume.summary.collectAsStateWithLifecycle()
                 val journal by app.journal.queue.status.collectAsStateWithLifecycle()
+                val favorites by app.favorites.state.collectAsStateWithLifecycle()
                 var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
+                var browser by remember { mutableStateOf<BrowserTarget?>(null) }
                 val request by requested.collectAsStateWithLifecycle()
                 LaunchedEffect(request) {
                     request?.let {
@@ -136,7 +145,73 @@ class MainActivity : ComponentActivity() {
                             }
                         },
                     )
-                    else -> HomeScreen(
+                    screen == Screen.BROWSER && browser != null -> browser!!.let { target ->
+                        BrowserScreen(target.title, target.url, appState.address.text, target.session) {
+                            browser = null
+                            screen = Screen.FAVORITES
+                        }
+                    }
+                    screen == Screen.ADD_FAVORITE -> AddFavoriteScreen(
+                        present = { path -> favorites.local.contains(path) },
+                        ownDevice = appState.device?.device?.let { Choice(it.id, it.name) },
+                        dashboards = { search -> app.favorites.dashboards(search).map { Choice(it.id, it.title) } },
+                        devices = { search -> app.favorites.devices(search).map { Choice(it.id, it.name) } },
+                        add = app.favorites::add,
+                        back = { screen = Screen.FAVORITES },
+                    )
+                    screen == Screen.PICK_DASHBOARD -> PickScreen(
+                        stringResource(R.string.favorites_choose_default),
+                        { search -> app.favorites.dashboards(search).map { Choice(it.id, it.title) } },
+                        { screen = Screen.FAVORITES },
+                    ) { app.favorites.setDefaultDashboard(it.id, it.title) }
+                    // The page of the browser view is not kept when Android ends the app; its tab is shown again.
+                    else -> Tabs(favoritesTab = screen == Screen.FAVORITES || screen == Screen.BROWSER, select = { screen = if (it) Screen.FAVORITES else Screen.HOME }) { modifier ->
+                        if (screen == Screen.FAVORITES || screen == Screen.BROWSER) {
+                            LaunchedEffect(Unit) { app.favorites.refresh() }
+                            androidx.activity.compose.BackHandler { screen = Screen.HOME }
+                            FavoritesScreen(
+                                favorites,
+                                appState.address.text,
+                                object : FavoritesActions {
+                                    override fun refresh() = app.favorites.refresh()
+
+                                    override fun open(title: String, path: String) {
+                                        val url = Favorites.url(appState.address.text, path) ?: return
+                                        if (!Favorites.isWebApplicationPage(path)) {
+                                            openInSystemBrowser(this@MainActivity, url)
+                                            return
+                                        }
+                                        lifecycleScope.launch {
+                                            val target = BrowserTarget(title, url, app.favorites.webSession())
+                                            // The user may have gone elsewhere while the session was requested.
+                                            if (screen == Screen.FAVORITES || screen == Screen.BROWSER) {
+                                                browser = target
+                                                screen = Screen.BROWSER
+                                            }
+                                        }
+                                    }
+
+                                    override fun add() {
+                                        screen = Screen.ADD_FAVORITE
+                                    }
+
+                                    override fun remove(path: String) = app.favorites.remove(path)
+
+                                    override fun move(from: Int, to: Int) = app.favorites.move(from, to)
+
+                                    override fun chooseDefaultDashboard() {
+                                        screen = Screen.PICK_DASHBOARD
+                                    }
+
+                                    override fun setDefaultDashboard(id: String, title: String) =
+                                        app.favorites.setDefaultDashboard(id, title)
+
+                                    override fun removeDefaultDashboard() = app.favorites.removeDefaultDashboard()
+                                },
+                                modifier,
+                            )
+                        } else {
+                            HomeScreen(
                         HomeState(
                             appState,
                             connection,
@@ -177,7 +252,10 @@ class MainActivity : ComponentActivity() {
 
                             override fun signOut() = app.signOut()
                         },
+                        modifier,
                     )
+                        }
+                    }
                 }
             }
         }

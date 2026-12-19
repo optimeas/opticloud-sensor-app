@@ -5,6 +5,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -168,6 +169,55 @@ class OptiCloudClient(
         val path = "/api/plugins/telemetry/DEVICE/$deviceId/attributes/SHARED_SCOPE"
         if (changed.isNotEmpty()) authorized<Unit>("PUT", path, null, body = JsonObject(changed.associate { it.toPair() }))
         if (created.isNotEmpty()) authorized<Unit>("POST", path, null, body = JsonObject(created.associate { it.toPair() }))
+    }
+
+    // Favorites
+
+    /**
+     * The favorites of the signed-in user, from `additionalInfo.favoritePages` of `GET /api/auth/user`, in their order.
+     * Entries without a title or a path are left out; whether the app can open a path is decided by
+     * [com.optimeas.opticloudsensor.core.Favorites.url].
+     */
+    suspend fun favoritePages(): List<FavoritePage> {
+        val user = authorized("GET", "/api/auth/user", JsonObject.serializer())
+        val pages = (user["additionalInfo"] as? JsonObject)?.get("favoritePages") as? JsonArray ?: return emptyList()
+        return pages.mapNotNull { page ->
+            val member = page as? JsonObject ?: return@mapNotNull null
+            val title = (member["title"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.isNotBlank() }
+            val path = (member["path"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+            if (title == null || path == null) null else FavoritePage(title, path)
+        }
+    }
+
+    /** The dashboards of a project, all pages. */
+    suspend fun dashboards(projectId: String, textSearch: String? = null): List<Dashboard> {
+        val dashboards = mutableListOf<Dashboard>()
+        var page = 0
+        while (true) {
+            val query = buildList {
+                add("projectId" to projectId)
+                add("limit" to PAGE_SIZE.toString())
+                add("page" to page.toString())
+                if (!textSearch.isNullOrEmpty()) add("textSearch" to textSearch)
+            }
+            val result = authorized("GET", "/api/dashboards", Page.serializer(Dashboard.serializer()), query)
+            dashboards += result.data
+            if (!result.hasNext) return dashboards
+            page++
+        }
+    }
+
+    /** The title of a dashboard, or null if it has none. */
+    suspend fun dashboardTitle(dashboardId: String): String? =
+        authorized("GET", "/api/dashboard/info/$dashboardId", DashboardInfo.serializer()).title?.takeIf { it.isNotBlank() }
+
+    /**
+     * A second session of the same user and role, for the browser view (see `docs/spec/favorites.md`, Opening a page).
+     * The client keeps its own token pair.
+     */
+    suspend fun secondSession(): TokenPair {
+        val current = tokens ?: throw OptiCloudException.NotSignedIn()
+        return send("POST", "/api/auth/token", LoginResponse.serializer(), body = obj("refreshToken" to current.refreshToken)).tokens()
     }
 
     // Requests

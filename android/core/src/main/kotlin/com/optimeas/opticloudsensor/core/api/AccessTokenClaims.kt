@@ -4,7 +4,7 @@ import java.util.Base64
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/** The claims the app reads from the user's access token, a JWT (see `docs/spec/sign-in.md`, The session). */
+/** The claims the app reads from a token of the user, a JWT (see `docs/spec/sign-in.md`, The session). */
 @Serializable
 data class AccessTokenClaims(
     val tenantId: String? = null,
@@ -13,6 +13,8 @@ data class AccessTokenClaims(
     val authorityDataId: String? = null,
     /** The moment the token expires, in seconds since 1970. */
     val exp: Long? = null,
+    /** The moment the token was issued, in seconds since 1970. */
+    val iat: Long? = null,
 ) {
     companion object {
         private val json = Json { ignoreUnknownKeys = true }

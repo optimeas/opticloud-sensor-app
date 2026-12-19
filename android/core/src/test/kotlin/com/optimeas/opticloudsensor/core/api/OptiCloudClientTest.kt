@@ -344,3 +344,56 @@ class AccessTokenClaimsTest {
         assertFailsWith<OptiCloudException.UnexpectedAnswer> { AccessTokenClaims.parse("not a token") }
     }
 }
+
+class FavoritesApiTest {
+    private val address = ServerAddress.parse("https://example.com")!!
+    private val now = 1_760_000_000_000L
+    private val fresh = TokenPair(jwt(exp = now / 1000 + 3600), "refresh-1")
+
+    @Test
+    fun favoritePagesLeaveOutEntriesWithoutTitleOrPath() = runTest {
+        val transport = FakeTransport()
+        transport.on("GET", "/api/auth/user") {
+            ok(
+                """{"id":{"id":"u1"},"additionalInfo":{"favoritePages":[
+                {"title":"Overview","path":"/dashboards/d1","icon":"dashboard","isLandingPage":true},
+                {"path":"/devices"},{"title":"No path"},{"title":" ","path":"/home"},
+                {"title":"Site","path":"https://www.optimeas.de/"}]}}""",
+            )
+        }
+        val client = OptiCloudClient(address, fresh, transport, nowMillis = { now })
+        assertEquals(
+            listOf(FavoritePage("Overview", "/dashboards/d1"), FavoritePage("Site", "https://www.optimeas.de/")),
+            client.favoritePages(),
+        )
+        transport.on("GET", "/api/auth/user") { ok("""{"id":{"id":"u1"},"additionalInfo":null}""") }
+        assertEquals(emptyList(), client.favoritePages())
+    }
+
+    @Test
+    fun dashboardsAreReadPageByPage() = runTest {
+        val transport = FakeTransport()
+        transport.on("GET", "/api/dashboards") { request ->
+            if ("page=0" in request.url) ok("""{"data":[{"id":{"entityType":"DASHBOARD","id":"d1"},"title":"One"}],"hasNext":true}""")
+            else ok("""{"data":[{"id":{"entityType":"DASHBOARD","id":"d2"},"title":"Two"}],"hasNext":false}""")
+        }
+        transport.on("GET", "/api/dashboard/info/d1") { ok("""{"id":{"id":"d1"},"title":"One"}""") }
+        val client = OptiCloudClient(address, fresh, transport, nowMillis = { now })
+        assertEquals(listOf(Dashboard("d1", "One"), Dashboard("d2", "Two")), client.dashboards("p1", "O"))
+        assertTrue(transport.requests[0].url.contains("projectId=p1") && transport.requests[0].url.contains("textSearch=O"))
+        assertEquals("One", client.dashboardTitle("d1"))
+    }
+
+    @Test
+    fun aSecondSessionLeavesTheTokensOfTheAppAsTheyAre() = runTest {
+        val transport = FakeTransport()
+        val second = TokenPair(jwt(exp = now / 1000 + 7200), "refresh-2")
+        transport.on("POST", "/api/auth/token") { ok("""{"token":"${second.token}","refreshToken":"refresh-2"}""") }
+        val changes = mutableListOf<TokenPair?>()
+        val client = OptiCloudClient(address, fresh, transport, nowMillis = { now }, onTokensChanged = { changes += it })
+        assertEquals(second, client.secondSession())
+        assertEquals(fresh, client.tokens)
+        assertTrue(changes.isEmpty())
+        assertEquals("refresh-1", transport.requests.single().json().getValue("refreshToken").jsonPrimitive.content)
+    }
+}
