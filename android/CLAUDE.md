@@ -21,7 +21,6 @@ This directory holds the Android app. The rules in the repository root `CLAUDE.m
 - The app is in English (`res/values/`), German, Spanish, French, and Italian. A new text gets all five; where the iOS app has the same text, take over its translation from `ios/OptiCloudSensor/Localizable.xcstrings`, so that both apps use the same terms. German says *du*, French *vous*, Italian and Spanish *tu* and *tú*.
 - After a change of the dependencies, run `python tools/generate-licenses.py`: it checks every shipped library and writes `app/src/main/assets/licenses.json`, which the app shows under *About*. With `--check` it only compares.
 - A change the user notices gets a line in the version history, `ReleaseNotes.kt` in `:app`, under the version in `versionName`, with highlights for the screen "What's new" when it matters. A new version raises `versionName`; a release sets its date.
-
 - "Try optiCLOUD" is offered in debug builds only; the switch for release builds is in `signin/Trial.kt` and stays off until optiCLOUD can delete accounts (see [`onboarding.md`](../docs/spec/onboarding.md#availability)).
 
 ## Architecture
