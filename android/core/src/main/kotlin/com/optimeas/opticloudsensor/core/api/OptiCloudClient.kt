@@ -174,12 +174,14 @@ class OptiCloudClient(
     // Favorites
 
     /**
-     * The favorites of the signed-in user, from `additionalInfo.favoritePages` of `GET /api/auth/user`, in their order.
+     * The favorites of the signed-in user in the role of the session, from `additionalInfo.favoritePages` of
+     * `GET /api/user-data`, in their order. `GET /api/auth/user` answers with the user without the role and its favorites.
      * Entries without a title or a path are left out; whether the app can open a path is decided by
      * [com.optimeas.opticloudsensor.core.Favorites.url].
      */
     suspend fun favoritePages(): List<FavoritePage> {
-        val user = authorized("GET", "/api/auth/user", JsonObject.serializer())
+        val query = listOfNotNull(claims?.projectId?.let { "projectId" to it })
+        val user = authorized("GET", "/api/user-data", JsonObject.serializer(), query)
         val pages = (user["additionalInfo"] as? JsonObject)?.get("favoritePages") as? JsonArray ?: return emptyList()
         return pages.mapNotNull { page ->
             val member = page as? JsonObject ?: return@mapNotNull null
