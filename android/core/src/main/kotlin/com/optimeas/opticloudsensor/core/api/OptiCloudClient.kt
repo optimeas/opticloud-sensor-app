@@ -1,5 +1,6 @@
 package com.optimeas.opticloudsensor.core.api
 
+import com.optimeas.opticloudsensor.core.DashboardTemplate
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.DeserializationStrategy
@@ -212,6 +213,28 @@ class OptiCloudClient(
     /** The title of a dashboard, or null if it has none. */
     suspend fun dashboardTitle(dashboardId: String): String? =
         authorized("GET", "/api/dashboard/info/$dashboardId", DashboardInfo.serializer()).title?.takeIf { it.isNotBlank() }
+
+    // Dashboard from the template
+
+    /** The `defaultConfig` of a widget type (see `docs/spec/onboarding.md`, Defaults of the widgets). */
+    private suspend fun widgetDefaults(type: DashboardTemplate.WidgetType): JsonElement {
+        val query = listOf("isSystem" to "true", "bundleAlias" to type.bundleAlias, "alias" to type.typeAlias)
+        val answer = authorized("GET", "/api/widgetDescriptor", JsonObject.serializer(), query)
+        return (answer["descriptor"] as? JsonObject)?.get("defaultConfig")
+            ?: throw OptiCloudException.UnexpectedAnswer("/api/widgetDescriptor: no defaults for $type")
+    }
+
+    /**
+     * Creates the dashboard of a device from [template] and makes it the default dashboard of the device (see
+     * `docs/spec/onboarding.md`, Dashboard from the template). Returns the identifier of the dashboard.
+     */
+    suspend fun createDashboard(template: JsonObject, deviceId: String, deviceName: String): String {
+        val defaults = DashboardTemplate.widgetTypes(template).associateWith { widgetDefaults(it) }
+        val body = DashboardTemplate.build(template, deviceId, deviceName, defaults)
+        val dashboard = authorized("POST", "/api/dashboard", Dashboard.serializer(), body = body)
+        setSharedAttributes(deviceId, JsonObject(mapOf("dashboard" to JsonPrimitive(dashboard.id))))
+        return dashboard.id
+    }
 
     /**
      * A second session of the same user and role, for the browser view (see `docs/spec/favorites.md`, Opening a page).

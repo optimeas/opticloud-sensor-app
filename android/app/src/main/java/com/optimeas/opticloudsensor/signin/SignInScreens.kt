@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
@@ -28,6 +29,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -44,6 +46,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -90,6 +93,14 @@ fun SignInFlow(state: SignInState, address: String, model: SignInViewModel, canL
                 is Step.Devices -> DeviceStep(step, state.busy, model)
             }
         }
+    }
+    if (state.deviceWithoutDashboard != null) {
+        AlertDialog(
+            onDismissRequest = model::continueWithoutDashboard,
+            title = { Text(stringResource(R.string.dashboard_missing_title)) },
+            text = { Text(stringResource(R.string.dashboard_missing_text)) },
+            confirmButton = { TextButton(onClick = model::continueWithoutDashboard) { Text(stringResource(R.string.ok)) } },
+        )
     }
     state.takeOverCandidate?.let { row ->
         AlertDialog(
@@ -217,6 +228,7 @@ private fun ProjectStep(step: Step.Projects, busy: Boolean, model: SignInViewMod
 private fun DeviceStep(step: Step.Devices, busy: Boolean, model: SignInViewModel) {
     val context = LocalContext.current
     var search by rememberSaveable { mutableStateOf(step.search) }
+    var withDashboard by rememberSaveable { mutableStateOf(true) }
     var name by rememberSaveable {
         // The name of the phone as the user set it in the system settings, else the model.
         mutableStateOf(Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME) ?: Build.MODEL)
@@ -276,10 +288,16 @@ private fun DeviceStep(step: Step.Devices, busy: Boolean, model: SignInViewModel
                             modifier = Modifier.weight(1f),
                         )
                         Spacer(Modifier.width(8.dp))
-                        Button(onClick = { model.createDevice(name) }, enabled = !busy && name.isNotBlank()) {
+                        Button(onClick = { model.createDevice(name, withDashboard) }, enabled = !busy && name.isNotBlank()) {
                             Text(stringResource(R.string.devices_create))
                         }
                     }
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.devices_create_dashboard)) },
+                        supportingContent = { Text(stringResource(R.string.devices_create_dashboard_detail)) },
+                        trailingContent = { Switch(checked = withDashboard, onCheckedChange = null) },
+                        modifier = Modifier.toggleable(value = withDashboard, role = Role.Switch, onValueChange = { withDashboard = it }),
+                    )
                 }
             }
         }

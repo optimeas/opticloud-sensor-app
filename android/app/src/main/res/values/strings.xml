@@ -224,6 +224,11 @@
     <string name="devices_create">Create</string>
     <string name="binding_this_phone">This phone</string>
     <string name="binding_other_phone">Bound to another phone</string>
+    <string name="ok">OK</string>
+    <string name="devices_create_dashboard">Create dashboard</string>
+    <string name="devices_create_dashboard_detail">A dashboard in optiCLOUD that shows the values of this device. It becomes the default dashboard in the tab Favorites.</string>
+    <string name="dashboard_missing_title">Dashboard not created</string>
+    <string name="dashboard_missing_text">The device was created, but its dashboard could not be created. You can create one in optiCLOUD.</string>
     <string name="binding_none">Not bound to a phone</string>
     <string name="take_over_title">Take over device?</string>
     <string name="take_over_text">%1$s is bound to another phone. If you take it over, the other phone stops sending to it.</string>
@@ -274,6 +279,7 @@
     <string name="change_0_1_0_background">Sending in the background, and a queue that delivers the values later when there is no network.</string>
     <string name="change_0_1_0_notes">Notes with a queue, also from the shortcut of the app icon.</string>
     <string name="change_0_1_0_favorites">Your dashboards and favorites from optiCLOUD in one tab, opened without signing in again.</string>
+    <string name="change_0_1_0_dashboard">A new device gets a dashboard in optiCLOUD that shows its values.</string>
     <string name="change_0_1_0_data_volume">The data volume of the app, by day, week, and month.</string>
 
     <!-- About -->

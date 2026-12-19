@@ -16,6 +16,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.JsonPrimitive
 
 private const val INSTALLATION = "11111111-2222-3333-4444-555555555555"
 
@@ -328,6 +329,14 @@ class ConnectionServiceTest {
         runCurrent()
         assertTrue(service.setSendRate(5))
         assertEquals(5, service.settings.value.sendRate)
+    }
+
+    @Test
+    fun theAttributesOfAChosenDeviceApplyBeforeTheFirstConnection() = runTest {
+        val service = service(FakeBroker(), Store(DeviceSettings(managed = setOf("sensors"))))
+        service.deviceAttributesRead(mapOf("dashboard" to JsonPrimitive("d9"), "other" to JsonPrimitive(1)))
+        assertEquals("d9", service.settings.value.dashboard)
+        assertEquals(setOf("dashboard"), service.settings.value.managed)
     }
 
     @Test

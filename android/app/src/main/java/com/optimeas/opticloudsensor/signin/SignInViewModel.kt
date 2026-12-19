@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -58,6 +59,8 @@ data class SignInState(
     val message: UserMessage? = null,
     /** A device bound to another phone that the user wants to take over; asks for confirmation. */
     val takeOverCandidate: DeviceRow? = null,
+    /** A new device whose dashboard could not be created; the flow ends with it once the user has read the note. */
+    val deviceWithoutDashboard: Device? = null,
 )
 
 /**
@@ -135,10 +138,31 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
 
     fun cancelTakeOver() = _state.update { it.copy(takeOverCandidate = null) }
 
-    fun createDevice(name: String) = step {
+    fun createDevice(name: String, withDashboard: Boolean) = step {
         val device = client.createDevice(name.trim())
         bind(device.id)
-        finish(device)
+        if (withDashboard && !createDashboard(device)) {
+            _state.update { it.copy(deviceWithoutDashboard = device) }
+        } else {
+            finish(device)
+        }
+    }
+
+    /** Ends the flow with the new device after the note that its dashboard is missing. */
+    fun continueWithoutDashboard() {
+        val device = _state.value.deviceWithoutDashboard ?: return
+        _state.update { it.copy(deviceWithoutDashboard = null) }
+        step { finish(device) }
+    }
+
+    /** Creates the dashboard of a new device from the template. A failure does not stop the flow. */
+    private suspend fun createDashboard(device: Device): Boolean = try {
+        client.createDashboard(app.dashboardTemplate(), device.id, device.name)
+        true
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        false
     }
 
     fun dismissMessage() = _state.update { it.copy(message = null) }
@@ -212,10 +236,19 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
                 val claims = client.claims
                 val tenant = tenant ?: sessionTenant() ?: app.state.value.device?.tenant ?: Named(claims?.tenantId ?: "", "")
                 val project = project ?: Named(claims?.projectId ?: "", "")
-                app.setDevice(DeviceChoice(tenant, project, Named(device.id, device.name)), token)
+                app.setDevice(DeviceChoice(tenant, project, Named(device.id, device.name)), token, settingsOf(device))
                 _state.value = SignInState(active = false)
             }
         }
+    }
+
+    /** The shared attributes of the device; without them its settings come with the connection. */
+    private suspend fun settingsOf(device: Device): Map<String, JsonElement>? = try {
+        client.sharedAttributes(device.id).associate { it.key to it.value }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        null
     }
 
     /**
