@@ -11,7 +11,7 @@ keywords:
   - smartphone
   - sensore
 last_update:
-  date: 2026-10-27
+  date: 2026-12-19
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -35,7 +35,7 @@ Così puoi provare optiCLOUD senza collegare un tuo hardware e usare uno smartph
 - Aprire con un tocco nell’app, con l’accesso già eseguito, Dashboard, dispositivi e i tuoi preferiti di optiCLOUD.
 - Mostrare ed esportare un registro di diagnostica.
 
-Questa guida descrive l’app per iOS. L’app per Android seguirà.
+Questa guida descrive l’app per iOS. Che cosa cambia su Android è spiegato nella pagina [Android](android.md).
 
 L’app è open source con licenza MIT. Perché lo facciamo è spiegato in [Perché open source](open-source.md).
 
@@ -54,12 +54,13 @@ L’app è open source con licenza MIT. Perché lo facciamo è spiegato in [Perc
 | [Note](notes.md) | Scrivere note nell’app e con Siri, anche senza rete |
 | [Diagnostica](diagnosis.md) | Registro, coda, note, valori di prova ed esportazione |
 | [Privacy](privacy.md) | Quali dati raccoglie l’app e dove vanno |
+| [Android](android.md) | Che cosa cambia su Android rispetto a iOS |
 | [Novità](whats-new.md) | Cosa c’è di nuovo, di migliorato e di corretto in ogni versione |
 
 ## Requisiti
 
 - Un account in optiCLOUD con accesso a un tenant e l’autorizzazione a creare o usare dispositivi.
-- Un iPhone con iOS 26 o successivo.
+- Un iPhone con iOS 26 o successivo, oppure un telefono con Android 12 o successivo. L’app per Android non è ancora nel Play Store.
 
 ---
 
