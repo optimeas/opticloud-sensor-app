@@ -13,12 +13,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -31,22 +35,27 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.optimeas.opticloudsensor.core.WhatsNew
 import com.optimeas.opticloudsensor.signin.BackArrow
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private const val SOURCE_CODE = "https://github.com/optimeas/opticloud-sensor-app"
 
@@ -61,22 +70,34 @@ fun StartScreens(start: StartScreen, close: () -> Unit) {
     }
 }
 
-private enum class AboutPage { ABOUT, WELCOME, HISTORY }
+private enum class AboutPage { ABOUT, WELCOME, HISTORY, LICENSE }
 
-/** The information about the app, with the welcome screen and the version history. */
+/** The information about the app, with the welcome screen, the version history, and the licenses. */
 @Composable
 fun AboutScreens(back: () -> Unit) {
     var page by rememberSaveable { mutableStateOf(AboutPage.ABOUT) }
     var historyFromWelcome by rememberSaveable { mutableStateOf(false) }
+    // The library whose license is open; null is the license of the app itself.
+    var library by rememberSaveable { mutableStateOf<String?>(null) }
+    val listState = rememberLazyListState()
+    val context = LocalContext.current
+    val licenses by produceState<Licenses?>(null) { value = withContext(Dispatchers.IO) { Licenses.read(context) } }
     when (page) {
         AboutPage.ABOUT -> AboutScreen(
+            licenses,
+            listState,
             openWelcome = { page = AboutPage.WELCOME },
             openHistory = {
                 historyFromWelcome = false
                 page = AboutPage.HISTORY
             },
+            openLicense = {
+                library = it
+                page = AboutPage.LICENSE
+            },
             back = back,
         )
+        AboutPage.LICENSE -> LicenseScreen(licenses, library) { page = AboutPage.ABOUT }
         AboutPage.WELCOME -> HighlightsScreen(
             StartScreen(WhatsNew.Screen.WELCOME, emptyList()),
             openHistory = {
@@ -91,27 +112,85 @@ fun AboutScreens(back: () -> Unit) {
 }
 
 @Composable
-private fun AboutScreen(openWelcome: () -> Unit, openHistory: () -> Unit, back: () -> Unit) {
+private fun AboutScreen(
+    licenses: Licenses?,
+    listState: LazyListState,
+    openWelcome: () -> Unit,
+    openHistory: () -> Unit,
+    openLicense: (library: String?) -> Unit,
+    back: () -> Unit,
+) {
     val context = LocalContext.current
+    // The language of the texts on the screen, which is the language of the app and not always the one of the phone.
+    val language = LocalConfiguration.current.locales[0].language
     Page(stringResource(R.string.about_title), back) { modifier ->
-        Column(modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            ListItem(
-                modifier = Modifier.clickable(onClick = openWelcome),
-                headlineContent = { Text(stringResource(R.string.about_welcome)) },
-            )
-            ListItem(
-                modifier = Modifier.clickable(onClick = openHistory),
-                headlineContent = { Text(stringResource(R.string.version_history)) },
-            )
-            ListItem(
-                overlineContent = { Text(stringResource(R.string.about_version)) },
-                headlineContent = { Text("${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})") },
-            )
-            ListItem(
-                modifier = Modifier.clickable { openInSystemBrowser(context, SOURCE_CODE) },
-                headlineContent = { Text(stringResource(R.string.about_source)) },
-                supportingContent = { Text(stringResource(R.string.about_open_source)) },
-            )
+        LazyColumn(modifier.fillMaxSize(), listState) {
+            item { LinkRow(R.string.about_welcome, onClick = openWelcome) }
+            item { LinkRow(R.string.version_history, onClick = openHistory) }
+            item { LinkRow(R.string.about_manual) { openInSystemBrowser(context, manualUrl(language)) } }
+            item { HorizontalDivider() }
+            item {
+                ListItem(
+                    overlineContent = { Text(stringResource(R.string.about_version)) },
+                    headlineContent = { Text("${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})") },
+                )
+            }
+            item {
+                LinkRow(R.string.about_source, stringResource(R.string.about_open_source)) { openInSystemBrowser(context, SOURCE_CODE) }
+            }
+            item { LinkRow(R.string.about_license) { openLicense(null) } }
+            item { HorizontalDivider() }
+            item { SectionTitle(stringResource(R.string.about_licenses)) }
+            items(licenses?.libraries.orEmpty(), key = { it.name }) { library ->
+                ListItem(
+                    modifier = Modifier.clickable { openLicense(library.name) },
+                    headlineContent = { Text(library.name) },
+                    supportingContent = { Text("${library.version} · ${library.license}") },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LinkRow(title: Int, detail: String? = null, onClick: () -> Unit) {
+    ListItem(
+        modifier = Modifier.clickable(onClick = onClick),
+        headlineContent = { Text(stringResource(title)) },
+        supportingContent = detail?.let { { Text(it) } },
+    )
+}
+
+/** The user manual in the language the app is shown in, as far as the manual has it. */
+private fun manualUrl(language: String): String =
+    "$SOURCE_CODE/blob/main/docs/manual/${if (language in listOf("de", "en", "es", "fr", "it")) language else "en"}/index.md"
+
+/** The license of the library [name], or of the app without a name. */
+@Composable
+private fun LicenseScreen(licenses: Licenses?, name: String?, back: () -> Unit) {
+    val context = LocalContext.current
+    val library = licenses?.libraries?.find { it.name == name }
+    val url = library?.url ?: SOURCE_CODE
+    val texts = when {
+        licenses == null -> emptyList()
+        library == null -> listOf(licenses.app)
+        else -> listOfNotNull(library.notice) + library.texts.map(licenses.texts::get)
+    }
+    Page(name ?: stringResource(R.string.app_name), back) { modifier ->
+        SelectionContainer {
+            LazyColumn(modifier.fillMaxSize()) {
+                item {
+                    TextButton(onClick = { openInSystemBrowser(context, url) }, modifier = Modifier.padding(horizontal = 4.dp)) { Text(url) }
+                }
+                items(texts) { text ->
+                    Text(
+                        text,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontFamily = FontFamily.Monospace,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
+            }
         }
     }
 }

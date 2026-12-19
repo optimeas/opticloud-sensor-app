@@ -48,6 +48,8 @@ object ReleaseNotes {
                 Change(Change.Kind.NEW, R.string.change_0_1_0_live),
                 Change(Change.Kind.NEW, R.string.change_0_1_0_diagnosis),
                 Change(Change.Kind.NEW, R.string.change_0_1_0_data_volume),
+                Change(Change.Kind.NEW, R.string.change_0_1_0_languages),
+                Change(Change.Kind.NEW, R.string.change_0_1_0_about),
             ),
         ),
     )

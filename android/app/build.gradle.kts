@@ -37,6 +37,12 @@ android {
     // The template of the dashboard for a new device, shared by both apps.
     sourceSets["main"].assets.directories.add("../../docs/spec/templates")
 
+    // The languages of the app; the phone lets the user choose one of them for the app alone.
+    androidResources {
+        generateLocaleConfig = true
+        localeFilters += listOf("en", "de", "es", "fr", "it")
+    }
+
     buildFeatures {
         buildConfig = true
         compose = true
