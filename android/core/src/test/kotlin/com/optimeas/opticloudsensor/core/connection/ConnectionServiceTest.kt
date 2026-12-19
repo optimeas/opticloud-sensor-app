@@ -340,6 +340,54 @@ class ConnectionServiceTest {
     }
 
     @Test
+    fun showsTheValuesOfTheLastTickWhileTransmitting() = runTest {
+        val service = service(FakeBroker(), Store(DeviceSettings(sensors = "batteryLevel")))
+        runCurrent()
+        assertEquals(LiveState(), service.live.value)
+        Battery.level = 0.8312
+        val start = testScheduler.currentTime
+        service.setTransmitting(true)
+        runCurrent()
+        val values = mapOf("batteryLevel" to TelemetryValue.Number(0.83))
+        assertEquals(LiveState(start, 1, values), service.live.value)
+        // The unchanged value is shown, but no sample goes into the queue.
+        advanceTimeBy(2_001)
+        assertEquals(LiveState(start, 1, values), service.live.value)
+        service.setTransmitting(false)
+        runCurrent()
+        assertEquals(LiveState(), service.live.value)
+        Battery.level = 0.5
+    }
+
+    @Test
+    fun sendsSingleTestValues() = runTest {
+        val broker = FakeBroker()
+        val service = service(broker)
+        assertFalse(service.sendTestAttribute("testValue", TelemetryValue.Bool(true)))
+        service.sendTestTelemetry("testValue", TelemetryValue.Number(1.23456789))
+        assertEquals(1, queue.status.value.count)
+        service.connect()
+        runCurrent()
+        assertTrue(service.sendTestAttribute("testValue", TelemetryValue.Bool(true)))
+        assertTrue(DeviceMessages.ATTRIBUTES to """{"testValue":true}""" in broker.published)
+        assertTrue(broker.published.any { it.first == "v2/json/devices/me/telemetry" && "1.23456789" in it.second })
+        service.disconnect()
+        runCurrent()
+        assertFalse(service.sendTestAttribute("testValue", TelemetryValue.Bool(true)))
+    }
+
+    @Test
+    fun theLogHidesTheIdentifierOfTheInstallation() = runTest {
+        val service = service(FakeBroker())
+        service.connect()
+        runCurrent()
+        val entries = service.log.entries.value
+        assertEquals(LogEntry.State.CONNECTED.name, entries.first().subject)
+        assertTrue(entries.any { it.detail == """{"sensorAppInstallation":"this phone"}""" })
+        assertFalse(entries.any { INSTALLATION in it.toString() })
+    }
+
+    @Test
     fun countsTheMqttPacketsOfAConnectionForTheDataVolume() = runTest {
         val sent = mutableListOf<Int>()
         val received = mutableListOf<Int>()

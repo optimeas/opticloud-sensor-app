@@ -3,36 +3,63 @@
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
 
-    <!-- Home -->
-    <string name="home_server">Server</string>
-    <string name="home_tenant">Tenant</string>
-    <string name="home_project">Project</string>
-    <string name="home_device">Device</string>
-    <string name="home_session">Session</string>
-    <string name="home_signed_in">Signed in</string>
-    <string name="home_signed_out">Signed out</string>
-    <string name="home_choose_device">Choose another device</string>
-    <string name="home_sign_in">Sign in</string>
-    <string name="home_sign_out">Sign out</string>
-    <string name="home_not_built">While transmission is on, a notification shows it; the app goes on sending with the screen off and in the background.</string>
-    <string name="home_sensors">Sensors</string>
-    <string name="home_sensors_none">None selected</string>
-    <string name="home_sensors_permission_missing">A permission is missing. These sensors send no values.</string>
-    <string name="home_connection">Connection</string>
-    <string name="home_connect">Connect</string>
-    <string name="home_disconnect">Disconnect</string>
-    <string name="home_transmission">Transmission</string>
-    <string name="home_transmission_detail">Every %1$d s</string>
-    <string name="home_managed">managed by optiCLOUD</string>
-    <string name="home_queue">Waiting to be sent</string>
-    <plurals name="home_queue_detail">
-        <item quantity="one">%1$d sample, %2$s</item>
-        <item quantity="other">%1$d samples, %2$s</item>
-    </plurals>
-    <plurals name="home_discarded">
-        <item quantity="one">%1$d sample discarded</item>
-        <item quantity="other">%1$d samples discarded</item>
-    </plurals>
+    <string name="ok">OK</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="every_seconds">Every %1$d s</string>
+    <string name="permission_missing">A permission is missing. These sensors send no values.</string>
+
+    <!-- Without a device -->
+    <string name="no_device_title">No device</string>
+    <string name="no_device_text">Sign in to optiCLOUD and choose the device this phone sends to.</string>
+
+    <!-- Live -->
+    <string name="live_new_note">Note</string>
+    <string name="live_start">Start sending</string>
+    <string name="live_stop">Stop sending</string>
+    <string name="live_since">Sending since</string>
+    <string name="live_samples">Samples</string>
+    <string name="live_waiting">Waiting</string>
+    <string name="live_not_sending">The values appear here while the phone is sending.</string>
+    <string name="live_sound_note">Measured only while the app is open.</string>
+    <string name="live_volume_today">Today: mobile %1$s · Wi-Fi %2$s</string>
+    <string name="live_volume_month">This month: mobile %1$s · Wi-Fi %2$s</string>
+    <string name="value_network_other">Other</string>
+    <string name="value_network_none">None</string>
+    <string name="value_thermal_nominal">Normal</string>
+    <string name="value_thermal_fair">Slightly raised</string>
+    <string name="value_thermal_serious">High</string>
+    <string name="value_thermal_critical">Critical</string>
+
+    <!-- Settings, see docs/spec/configuration.md -->
+    <string name="settings_device">Device</string>
+    <string name="settings_name">Name</string>
+    <string name="settings_project">Project</string>
+    <string name="settings_tenant">Tenant</string>
+    <string name="settings_server">Server</string>
+    <string name="settings_choose_device">Choose another device</string>
+    <string name="settings_connection">Connection</string>
+    <string name="settings_connect">Connect to optiCLOUD</string>
+    <string name="settings_connect_detail">While connected, optiCLOUD can send commands to the phone, also when it is not sending.</string>
+    <string name="settings_status">Status</string>
+    <string name="settings_connect_again">Connect again</string>
+    <string name="settings_transmission">Transmission</string>
+    <string name="settings_send_rate">Send rate</string>
+    <string name="settings_send_rate_seconds">Seconds</string>
+    <string name="settings_send_rate_range">1 to 3600 seconds</string>
+    <string name="settings_managed">managed by optiCLOUD</string>
+    <string name="settings_send_mode">Send mode</string>
+    <string name="send_mode_on_change">On change</string>
+    <string name="send_mode_on_change_detail">Only values that have changed, and all values once a minute.</string>
+    <string name="send_mode_every_tick">Every tick</string>
+    <string name="send_mode_every_tick_detail">All selected values at every tick.</string>
+    <string name="settings_data_volume">Data volume today, estimated</string>
+    <string name="settings_data_volume_detail">Mobile %1$s · Wi-Fi %2$s</string>
+    <string name="settings_transmission_note">While the phone is sending, a notification shows it; the app goes on sending with the screen off and in the background. The sound level is measured only while the app is open.</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_signed_in_note">Signing out does not stop sending to the device.</string>
+    <string name="settings_signed_out_note">Not signed in. Notes and favorites need a signed-in user.</string>
     <string name="change_device_title">Choose another device?</string>
     <plurals name="change_device_text">
         <item quantity="one">%1$d sample has not been sent yet. It belongs to the current device and is discarded if you pick another one.</item>
@@ -40,11 +67,43 @@
     </plurals>
     <string name="change_device_button">Continue</string>
 
-    <string name="home_data_volume">Data volume today, estimated</string>
-    <string name="home_data_volume_detail">Mobile %1$s · Wi-Fi %2$s</string>
-
-    <string name="home_new_note">Note</string>
-    <string name="home_journal">Journal</string>
+    <!-- Diagnosis -->
+    <string name="diagnosis_export">Export log</string>
+    <string name="diagnosis_send_value">Send a value</string>
+    <string name="diagnosis_key">Key</string>
+    <string name="diagnosis_number">Number</string>
+    <string name="diagnosis_text">Text</string>
+    <string name="diagnosis_boolean">Yes/No</string>
+    <string name="diagnosis_value">Value</string>
+    <string name="diagnosis_send_telemetry">Send as telemetry</string>
+    <string name="diagnosis_send_attribute">Send as client attribute</string>
+    <string name="diagnosis_send_note">Keys are written in lower camel case, for example “testValue”. Telemetry goes through the offline queue; a client attribute needs a connection.</string>
+    <string name="diagnosis_queue">Offline queue</string>
+    <string name="diagnosis_samples">Samples</string>
+    <string name="diagnosis_size">Size</string>
+    <string name="diagnosis_oldest">Oldest</string>
+    <string name="diagnosis_discarded">Discarded</string>
+    <string name="diagnosis_discarded_range">Discarded range</string>
+    <string name="diagnosis_reset_discarded">Reset discarded count</string>
+    <string name="diagnosis_log">Log</string>
+    <string name="diagnosis_clear">Clear</string>
+    <string name="diagnosis_log_empty">Nothing has happened yet. Commands from optiCLOUD and changes of shared attributes appear here.</string>
+    <string name="log_app_started">App started</string>
+    <string name="log_foreground">In the foreground</string>
+    <string name="log_background">In the background</string>
+    <string name="log_paused">Paused</string>
+    <string name="log_paused_detail">No tick for %1$s s.</string>
+    <string name="log_bound">Device bound to this phone</string>
+    <string name="log_shared_read">Shared attributes of the chosen device</string>
+    <string name="log_shared_after_connect">Shared attributes after connecting</string>
+    <string name="log_shared_changed">Shared attributes changed</string>
+    <string name="log_shared_unreadable">Unreadable shared attributes</string>
+    <string name="log_value_ignored">%1$s ignored: the value cannot be used</string>
+    <string name="log_command">Command %1$s</string>
+    <string name="log_command_unreadable">Unreadable command</string>
+    <string name="log_telemetry_sent">Telemetry %1$s</string>
+    <string name="log_attribute_sent">Client attribute %1$s</string>
+    <string name="log_attribute_not_sent">Client attribute %1$s not sent</string>
 
     <!-- Journal, see docs/spec/journal.md and offline-queue.md, Journal entries -->
     <string name="note_title">New note</string>
@@ -78,7 +137,9 @@
     <string name="shortcut_new_note_short">New note</string>
 
     <!-- Tabs -->
-    <string name="tab_sensor">Sensor</string>
+    <string name="tab_live">Live</string>
+    <string name="tab_diagnosis">Diagnosis</string>
+    <string name="tab_settings">Settings</string>
     <string name="tab_favorites">Favorites</string>
 
     <!-- Favorites, see docs/spec/favorites.md -->
@@ -191,16 +252,16 @@
     <string name="state_disconnected">Disconnected</string>
     <string name="state_connecting">Connecting</string>
     <string name="state_connected">Connected</string>
-    <string name="state_waiting">Waiting: %1$s</string>
-    <string name="state_waiting_retry">Waiting: %1$s. Next attempt in %2$d s</string>
-    <string name="state_refused">Refused: %1$s</string>
-    <string name="reason_no_network">No network</string>
-    <string name="reason_server_not_reachable">Server not reachable</string>
-    <string name="reason_certificate_not_trusted">Certificate not trusted</string>
-    <string name="reason_connection_lost">Connection lost</string>
-    <string name="reason_token_refused">Token refused</string>
-    <string name="reason_bound_to_another_phone">Bound to another phone</string>
-    <string name="reason_not_bound">Not bound. Sign in to bind the device to this phone.</string>
+    <string name="state_waiting">Waiting</string>
+    <string name="state_refused">Refused</string>
+    <string name="state_retry">Next attempt in %1$d s.</string>
+    <string name="reason_no_network">No network. The app connects again when the network is back.</string>
+    <string name="reason_server_not_reachable">The server cannot be reached.</string>
+    <string name="reason_certificate_not_trusted">The certificate of the server is not trusted.</string>
+    <string name="reason_connection_lost">The connection was lost.</string>
+    <string name="reason_token_refused">The server refused the access token of the device. Choose the device again.</string>
+    <string name="reason_bound_to_another_phone">Another phone has taken over this device. Choose the device again to take it back.</string>
+    <string name="reason_not_bound">The device is not bound to this phone. Sign in and choose the device again.</string>
 
     <!-- Sign-in -->
     <string name="sign_in_title">Sign in</string>
@@ -224,7 +285,6 @@
     <string name="devices_create">Create</string>
     <string name="binding_this_phone">This phone</string>
     <string name="binding_other_phone">Bound to another phone</string>
-    <string name="ok">OK</string>
     <string name="devices_create_dashboard">Create dashboard</string>
     <string name="devices_create_dashboard_detail">A dashboard in optiCLOUD that shows the values of this device. It becomes the default dashboard in the tab Favorites.</string>
     <string name="dashboard_missing_title">Dashboard not created</string>
@@ -280,6 +340,8 @@
     <string name="change_0_1_0_notes">Notes with a queue, also from the shortcut of the app icon.</string>
     <string name="change_0_1_0_favorites">Your dashboards and favorites from optiCLOUD in one tab, opened without signing in again.</string>
     <string name="change_0_1_0_dashboard">A new device gets a dashboard in optiCLOUD that shows its values.</string>
+    <string name="change_0_1_0_live">The values of the last tick on the tab Live.</string>
+    <string name="change_0_1_0_diagnosis">A diagnosis with a log that can be passed on, and single values sent by hand.</string>
     <string name="change_0_1_0_data_volume">The data volume of the app, by day, week, and month.</string>
 
     <!-- About -->

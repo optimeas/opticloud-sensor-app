@@ -1,11 +1,7 @@
 package com.optimeas.opticloudsensor
 
 import androidx.annotation.StringRes
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.addPathNodes
-import androidx.compose.ui.unit.dp
 import com.optimeas.opticloudsensor.core.WhatsNew
 import java.time.LocalDate
 
@@ -49,6 +45,8 @@ object ReleaseNotes {
                 Change(Change.Kind.NEW, R.string.change_0_1_0_notes),
                 Change(Change.Kind.NEW, R.string.change_0_1_0_favorites),
                 Change(Change.Kind.NEW, R.string.change_0_1_0_dashboard),
+                Change(Change.Kind.NEW, R.string.change_0_1_0_live),
+                Change(Change.Kind.NEW, R.string.change_0_1_0_diagnosis),
                 Change(Change.Kind.NEW, R.string.change_0_1_0_data_volume),
             ),
         ),
@@ -61,9 +59,6 @@ object ReleaseNotes {
         return WhatsNew.startScreen(lastSeen, version, hasDevice, releases.isNotEmpty())?.let { StartScreen(it, releases) }
     }
 }
-
-private fun icon(name: String, path: String): ImageVector =
-    ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).addPath(addPathNodes(path), fill = SolidColor(Color.Black)).build()
 
 private val Gauge = icon(
     "Gauge",

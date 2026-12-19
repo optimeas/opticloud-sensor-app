@@ -72,10 +72,11 @@ fun interface Binder {
     suspend fun bind(): Boolean
 }
 
-/** An entry of the log the test area shows. */
-data class LogEntry(val ts: Long, val kind: Kind, val text: String, val detail: String? = null) {
-    enum class Kind { STATE, SHARED_ATTRIBUTES, COMMAND, PROBLEM }
-}
+/**
+ * What the app sends right now: since when transmission is on (null while it is off), the number of samples that went
+ * into the queue since then, and the values of the last tick, rounded as they are sent.
+ */
+data class LiveState(val since: Long? = null, val samples: Long = 0, val values: Map<String, TelemetryValue> = emptyMap())
 
 /**
  * The service layer of the connection (see `docs/spec/connection.md`): it connects as the device, keeps the
@@ -100,6 +101,8 @@ class ConnectionService(
     private val random: () -> Double = Math::random,
     /** Counts the MQTT packets for the data volume (see `docs/spec/connection.md`, Data volume). */
     private val traffic: TrafficCounter = TrafficCounter.NONE,
+    /** The log the diagnosis shows. */
+    val log: EventLog = EventLog(clock = clock),
 ) {
     private val _state = MutableStateFlow<ConnectionState>(ConnectionState.Disconnected)
     val state: StateFlow<ConnectionState> = _state.asStateFlow()
@@ -107,8 +110,8 @@ class ConnectionService(
     private val _settings = MutableStateFlow(settingsStore.load())
     val settings: StateFlow<DeviceSettings> = _settings.asStateFlow()
 
-    private val _log = MutableStateFlow<List<LogEntry>>(emptyList())
-    val log: StateFlow<List<LogEntry>> = _log.asStateFlow()
+    private val _live = MutableStateFlow(LiveState())
+    val live: StateFlow<LiveState> = _live.asStateFlow()
 
     private val settingsLock = Any()
     private val control = Mutex()
@@ -176,16 +179,36 @@ class ConnectionService(
      * came over the connection (see `docs/spec/onboarding.md`, Dashboard from the template). Call it after [deviceChanged].
      */
     fun deviceAttributesRead(shared: Map<String, JsonElement>) =
-        applyShared(shared.filterKeys { it in DeviceSettings.MANAGED_KEYS }, complete = true)
+        applyShared(shared.filterKeys { it in DeviceSettings.MANAGED_KEYS }, LogEntry.Event.SHARED_READ, complete = true)
 
     fun setSendMode(mode: SendMode) = changeSettings { it.copy(sendMode = mode) }
+
+    // Test area
+
+    /** Puts a single value into the offline queue. It is sent as it is, without rounding. */
+    fun sendTestTelemetry(key: String, value: TelemetryValue) {
+        queue.append(Sample(clock(), mapOf(key to value)))
+        log.add(LogEntry.Event.TELEMETRY_SENT, key, JsonCodec.compact(JsonCodec.encode(value)))
+    }
+
+    /** Publishes a single client attribute. Returns false without a connection. */
+    suspend fun sendTestAttribute(key: String, value: TelemetryValue): Boolean {
+        val text = JsonCodec.compact(JsonCodec.encode(value))
+        val sent = try {
+            currentSession?.let { publish(it, DeviceMessages.ATTRIBUTES, DeviceMessages.clientAttributes(mapOf(key to value))) } != null
+        } catch (_: MqttFailure) {
+            false
+        }
+        log.add(if (sent) LogEntry.Event.ATTRIBUTE_SENT else LogEntry.Event.ATTRIBUTE_NOT_SENT, key, text)
+        return sent
+    }
 
     /** The selection as the app reports it, for example `device,location`. */
     fun reportedSensors(settings: DeviceSettings = this.settings.value): String =
         settings.selection.report(offered).joinToString(",")
 
     /** The items the phone offers: those of its sensors, and the group `test`, which needs none. */
-    private val offered: Set<String> get() = source.offered + TestSignal.items
+    val offered: Set<String> get() = source.offered + TestSignal.items
 
     /**
      * Measures [items] for a sample with the time stamp [ts]. [tick] is the number of the tick since transmission
@@ -223,18 +246,16 @@ class ConnectionService(
         }
     }
 
-    private fun addLog(kind: LogEntry.Kind, text: String, detail: String? = null) {
-        _log.update { (it + LogEntry(clock(), kind, text, detail)).takeLast(LOG_SIZE) }
-    }
-
     private fun setState(state: ConnectionState) {
         _state.value = state
-        val text = when (state) {
-            is ConnectionState.Waiting -> "Waiting: ${state.reason}"
-            is ConnectionState.Refused -> "Refused: ${state.reason}"
-            else -> state.toString()
+        val (name, reason) = when (state) {
+            ConnectionState.Disconnected -> LogEntry.State.DISCONNECTED to null
+            ConnectionState.Connecting -> LogEntry.State.CONNECTING to null
+            ConnectionState.Connected -> LogEntry.State.CONNECTED to null
+            is ConnectionState.Waiting -> LogEntry.State.WAITING to state.reason
+            is ConnectionState.Refused -> LogEntry.State.REFUSED to state.reason
         }
-        addLog(LogEntry.Kind.STATE, text)
+        log.add(LogEntry.Event.STATE, name.name, reason?.name)
     }
 
     // Connection
@@ -289,6 +310,10 @@ class ConnectionService(
 
     private var inFlight: QueueMessage? = null
 
+    /** The session while the connection state is Connected. */
+    @Volatile
+    private var currentSession: MqttSession? = null
+
     private suspend fun runSession(endpoint: MqttEndpoint, onConnected: () -> Unit): Ending {
         // Messages of an earlier connection must not be answered on this one.
         while (incoming.tryReceive().isSuccess) Unit
@@ -308,9 +333,10 @@ class ConnectionService(
                 launch { countPings() }
                 requestCounter = 0
                 val shared = requestSharedAttributes(session) ?: throw EndSession(Ending.Lost(ConnectionReason.CONNECTION_LOST))
-                applyShared(shared, complete = true)
+                applyShared(shared, LogEntry.Event.SHARED_AFTER_CONNECT, complete = true)
                 checkBinding(shared[BINDING_ATTRIBUTE])
                 onConnected()
+                currentSession = session
                 setState(ConnectionState.Connected)
                 launch { handleIncoming(session) }
                 launch { publishClientAttributes(session) }
@@ -322,6 +348,7 @@ class ConnectionService(
         } catch (e: MqttFailure) {
             ending(e)
         } finally {
+            currentSession = null
             inFlight?.let { message ->
                 inFlight = null
                 // Only a connection the server closed counts against the message, not one the user ended.
@@ -348,7 +375,7 @@ class ConnectionService(
         when {
             value == installationId -> Unit
             value != null -> refuseBinding()
-            binder.bind() -> addLog(LogEntry.Kind.STATE, "Bound the device to this phone")
+            binder.bind() -> log.add(LogEntry.Event.BOUND)
             else -> throw EndSession(Ending.Refused(ConnectionReason.NOT_BOUND))
         }
     }
@@ -371,7 +398,7 @@ class ConnectionService(
         if (id != null) {
             val shared = DeviceMessages.sharedAttributes(payload)
             if (shared == null) {
-                addLog(LogEntry.Kind.PROBLEM, "Unreadable attribute response", payload.take(200))
+                log.add(LogEntry.Event.SHARED_UNREADABLE, detail = payload.take(200))
             } else {
                 pendingRequests.remove(id)?.complete(shared)
             }
@@ -394,10 +421,10 @@ class ConnectionService(
             if (topic == DeviceMessages.ATTRIBUTES) {
                 val shared = DeviceMessages.sharedAttributes(payload)
                 if (shared == null) {
-                    addLog(LogEntry.Kind.PROBLEM, "Unreadable change of shared attributes", payload.take(200))
+                    log.add(LogEntry.Event.SHARED_UNREADABLE, detail = payload.take(200))
                     continue
                 }
-                applyShared(shared, complete = false)
+                applyShared(shared, LogEntry.Event.SHARED_CHANGED, complete = false)
                 val binding = shared[BINDING_ATTRIBUTE]
                 if (binding != null && binding != JsonNull && binding != JsonPrimitive(installationId)) refuseBinding()
                 continue
@@ -405,7 +432,7 @@ class ConnectionService(
             val id = DeviceMessages.requestId(topic, DeviceMessages.RPC_REQUEST_PREFIX) ?: continue
             val command = DeviceMessages.command(payload)
             val answer = if (command == null) {
-                addLog(LogEntry.Kind.COMMAND, "Unreadable command", payload.take(200))
+                log.add(LogEntry.Event.COMMAND_UNREADABLE, detail = payload.take(200))
                 JsonObject(mapOf("error" to JsonPrimitive(Commands.INVALID_PARAMS)))
             } else {
                 carryOut(command)
@@ -414,17 +441,21 @@ class ConnectionService(
         }
     }
 
-    private fun applyShared(shared: Map<String, JsonElement>, complete: Boolean) {
-        addLog(
-            LogEntry.Kind.SHARED_ATTRIBUTES,
-            if (complete) "Shared attributes after connect" else "Shared attributes changed",
-            JsonCodec.compact(JsonObject(shared)),
-        )
+    private fun applyShared(shared: Map<String, JsonElement>, event: LogEntry.Event, complete: Boolean) {
+        // The log can be passed on, so it says only whether the binding belongs to this phone.
+        val logged = shared.mapValues { (key, value) ->
+            when {
+                key != BINDING_ATTRIBUTE || value == JsonNull -> value
+                value == JsonPrimitive(installationId) -> JsonPrimitive("this phone")
+                else -> JsonPrimitive("another phone")
+            }
+        }
+        log.add(event, detail = JsonCodec.compact(JsonObject(logged)))
         var ignored: Map<String, JsonElement> = emptyMap()
         changeSettings { current ->
             SharedAttributes.apply(current, shared, complete).also { ignored = it.ignored }.settings
         }
-        for ((key, value) in ignored) addLog(LogEntry.Kind.PROBLEM, "Ignored $key", "The value $value cannot be used.")
+        for ((key, value) in ignored) log.add(LogEntry.Event.VALUE_IGNORED, key, value.toString())
     }
 
     private fun carryOut(command: DeviceMessages.Command): JsonObject {
@@ -434,7 +465,7 @@ class ConnectionService(
         }
         val done = result!!
         if (done.sendNow) sendNow.trySend(Unit)
-        addLog(LogEntry.Kind.COMMAND, command.method, "${JsonCodec.compact(command.params)} → ${JsonCodec.compact(done.answer)}")
+        log.add(LogEntry.Event.COMMAND, command.method, "${JsonCodec.compact(command.params)} → ${JsonCodec.compact(done.answer)}")
         return done.answer
     }
 
@@ -518,22 +549,33 @@ class ConnectionService(
         settings.map { Triple(it.transmitting, it.sendRate, it.sendMode) }.distinctUntilChanged().collectLatest { (on, rate, mode) ->
             if (!on) {
                 lastSensors = null
+                _live.value = LiveState()
                 return@collectLatest
             }
             if (lastSensors == null) {
                 filter = SendFilter(mode)
                 tick = 0
+                _live.value = LiveState(since = clock())
             }
             filter.mode = mode
             var next = clock()
+            var previous = next
             while (true) {
                 val current = settings.value
                 if (lastSensors != null && current.sensors != lastSensors) filter.selectionChanged()
                 lastSensors = current.sensors
                 val ts = clock()
+                if (ts - previous > Readings.maxAgeMillis(rate)) {
+                    log.add(LogEntry.Event.PAUSED, ((ts - previous) / 1000).toString())
+                }
+                previous = ts
                 val measured = measure(current.selection.items(offered), ts, ++tick)
-                filter.sample(ts, measured)?.let(queue::append)
+                val sample = filter.sample(ts, measured)
+                sample?.let(queue::append)
+                _live.update { it.copy(samples = it.samples + if (sample == null) 0 else 1, values = rounded(measured)) }
                 next += rate * 1000L
+                // After a pause the ticks start again from now instead of catching up.
+                if (next < clock()) next = clock() + rate * 1000L
                 delay((next - clock()).coerceAtLeast(0))
             }
         }
@@ -544,11 +586,10 @@ class ConnectionService(
         val current = settings.value
         val ts = clock()
         val measured = measure(current.selection.items(offered), ts, tick = null)
-        val values = measured.filterValues { it.isSendable }.mapValues { (key, value) -> SendFilter.round(value, key) }
+        val values = rounded(measured)
         if (values.isNotEmpty()) queue.append(Sample(ts, values))
     }
 
-    private companion object {
-        const val LOG_SIZE = 200
-    }
+    private fun rounded(measured: Map<String, TelemetryValue>) =
+        measured.filterValues { it.isSendable }.mapValues { (key, value) -> SendFilter.round(value, key) }
 }

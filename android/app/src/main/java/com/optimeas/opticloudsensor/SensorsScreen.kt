@@ -150,7 +150,7 @@ fun missingPermissions(settings: DeviceSettings, offered: Set<String>, permitted
     settings.selection.items(offered).filter { it !in permitted && Permissions.of(it).isNotEmpty() }.toSet()
 
 @Composable
-private fun groupName(group: Group): String = stringResource(
+fun groupName(group: Group): String = stringResource(
     when (group.key) {
         "motion" -> R.string.group_motion
         "environment" -> R.string.group_environment
@@ -164,7 +164,7 @@ private fun groupName(group: Group): String = stringResource(
 )
 
 @Composable
-private fun itemName(item: String): String = when (item) {
+fun itemName(item: String): String = when (item) {
     "accel" -> stringResource(R.string.item_accel)
     "accelMagnitude" -> stringResource(R.string.item_accel_magnitude)
     "gyro" -> stringResource(R.string.item_gyro)
