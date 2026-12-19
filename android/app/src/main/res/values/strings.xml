@@ -248,4 +248,38 @@
     <string name="error_device_blocked">This device is blocked in optiCLOUD.</string>
     <string name="error_server">The server reported an error.</string>
     <string name="error_unexpected">The server gave an unexpected answer.</string>
+
+    <!-- Welcome, what is new, and the version history, see docs/spec/whats-new.md -->
+    <string name="welcome_title">Welcome to optiCLOUD Sensor</string>
+    <string name="welcome_subtitle">Your phone as a sensor for optiCLOUD.</string>
+    <string name="welcome_start">Get started</string>
+    <string name="welcome_measure_title">Measure what matters</string>
+    <string name="welcome_measure_text">Motion, location, sound, and more: you choose what your phone measures.</string>
+    <string name="welcome_live_title">Live in optiCLOUD</string>
+    <string name="welcome_live_text">The values go to your device in optiCLOUD, also with the screen locked. Without a network, they wait and follow later.</string>
+    <string name="welcome_notes_title">Notes and favorites</string>
+    <string name="welcome_notes_text">Note what happens with a tap, and open your dashboards right in the app.</string>
+    <string name="welcome_private_title">Open and private</string>
+    <string name="welcome_private_text">The app sends only what you choose, to the device you choose. Its code is open source.</string>
+    <string name="whats_new_title">What’s new in optiCLOUD Sensor</string>
+    <string name="whats_new_versions">Versions %1$s to %2$s</string>
+    <string name="whats_new_continue">Continue</string>
+    <string name="version_title">Version %1$s</string>
+    <string name="version_history">Version history</string>
+    <string name="change_new">New</string>
+    <string name="change_improved">Improved</string>
+    <string name="change_fixed">Fixed</string>
+    <string name="change_0_1_0_sign_in">Sign in to optiCLOUD and choose the device of this phone.</string>
+    <string name="change_0_1_0_sensors">Sensors for motion, environment, location, activity, the device, and sound, and a test signal.</string>
+    <string name="change_0_1_0_background">Sending in the background, and a queue that delivers the values later when there is no network.</string>
+    <string name="change_0_1_0_notes">Notes with a queue, also from the shortcut of the app icon.</string>
+    <string name="change_0_1_0_favorites">Your dashboards and favorites from optiCLOUD in one tab, opened without signing in again.</string>
+    <string name="change_0_1_0_data_volume">The data volume of the app, by day, week, and month.</string>
+
+    <!-- About -->
+    <string name="about_title">About optiCLOUD Sensor</string>
+    <string name="about_welcome">Welcome</string>
+    <string name="about_version">Version</string>
+    <string name="about_source">Source code</string>
+    <string name="about_open_source">optiCLOUD Sensor by optiMEAS is open source under the MIT license.</string>
 </resources>

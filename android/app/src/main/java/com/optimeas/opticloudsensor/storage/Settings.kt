@@ -47,6 +47,11 @@ class Settings(context: Context) : SettingsStore {
         get() = preferences.getString(CLIENT_ID, null)
             ?: UUID.randomUUID().toString().also { preferences.edit { putString(CLIENT_ID, it) } }
 
+    /** The version whose start screen was last shown (see `docs/spec/whats-new.md`, When a screen appears). */
+    var lastSeenVersion: String?
+        get() = preferences.getString(LAST_SEEN_VERSION, null)
+        set(value) = preferences.edit { putString(LAST_SEEN_VERSION, value) }
+
     override fun load(): DeviceSettings {
         val defaults = DeviceSettings()
         return DeviceSettings(
@@ -83,5 +88,6 @@ class Settings(context: Context) : SettingsStore {
         const val CONNECTED = "connected"
         const val TRANSMITTING = "transmitting"
         const val MANAGED = "managed"
+        const val LAST_SEEN_VERSION = "lastSeenVersion"
     }
 }
