@@ -282,9 +282,8 @@ fun journalSummary(status: JournalStatus): String = when {
     else -> stringResource(R.string.journal_waiting_set_aside, status.waiting, status.setAside)
 }
 
-private val savedAtFormat = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
-
-private fun savedAt(millis: Long): String = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).format(savedAtFormat)
+private fun savedAt(millis: Long): String = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault())
+    .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT))
 
 /** A pencil for the button of a new note. */
 internal val Pencil: ImageVector = ImageVector.Builder("Pencil", 24.dp, 24.dp, 24f, 24f).path(

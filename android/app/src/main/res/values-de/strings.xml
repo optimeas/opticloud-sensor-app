@@ -1,0 +1,356 @@
+<resources>
+    <string name="back">Zurück</string>
+    <string name="cancel">Abbrechen</string>
+
+    <string name="ok">OK</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+    <string name="every_seconds">Alle %1$d s</string>
+    <string name="permission_missing">Eine Berechtigung fehlt. Diese Sensoren senden keine Werte.</string>
+
+    <!-- Without a device -->
+    <string name="no_device_title">Kein Gerät</string>
+    <string name="no_device_text">Melde dich bei optiCLOUD an und wähle das Gerät, an das dieses Telefon sendet.</string>
+
+    <!-- Live -->
+    <string name="live_new_note">Notiz</string>
+    <string name="live_start">Senden starten</string>
+    <string name="live_stop">Senden stoppen</string>
+    <string name="live_since">Sendet seit</string>
+    <string name="live_samples">Proben</string>
+    <string name="live_waiting">Wartend</string>
+    <string name="live_not_sending">Die Werte erscheinen hier, solange das Telefon sendet.</string>
+    <string name="live_sound_note">Wird nur gemessen, solange die App geöffnet ist.</string>
+    <string name="live_volume_today">Heute: Mobilfunk %1$s · WLAN %2$s</string>
+    <string name="live_volume_month">Dieser Monat: Mobilfunk %1$s · WLAN %2$s</string>
+    <string name="value_network_other">Andere</string>
+    <string name="value_network_none">Keines</string>
+    <string name="value_thermal_nominal">Normal</string>
+    <string name="value_thermal_fair">Leicht erhöht</string>
+    <string name="value_thermal_serious">Hoch</string>
+    <string name="value_thermal_critical">Kritisch</string>
+
+    <!-- Settings, see docs/spec/configuration.md -->
+    <string name="settings_device">Gerät</string>
+    <string name="settings_name">Name</string>
+    <string name="settings_project">Projekt</string>
+    <string name="settings_tenant">Tenant</string>
+    <string name="settings_server">Server</string>
+    <string name="settings_choose_device">Anderes Gerät wählen</string>
+    <string name="settings_connection">Verbindung</string>
+    <string name="settings_connect">Mit optiCLOUD verbinden</string>
+    <string name="settings_connect_detail">Solange die Verbindung besteht, kann optiCLOUD Befehle an das Telefon senden, auch wenn es nicht sendet.</string>
+    <string name="settings_status">Status</string>
+    <string name="settings_connect_again">Erneut verbinden</string>
+    <string name="settings_transmission">Senden</string>
+    <string name="settings_send_rate">Senderate</string>
+    <string name="settings_send_rate_seconds">Sekunden</string>
+    <string name="settings_send_rate_range">1 bis 3600 Sekunden</string>
+    <string name="settings_managed">von optiCLOUD verwaltet</string>
+    <string name="settings_send_mode">Sendemodus</string>
+    <string name="send_mode_on_change">Bei Änderung</string>
+    <string name="send_mode_on_change_detail">Nur geänderte Werte, und alle Werte einmal pro Minute.</string>
+    <string name="send_mode_every_tick">Bei jedem Takt</string>
+    <string name="send_mode_every_tick_detail">Alle ausgewählten Werte bei jedem Takt.</string>
+    <string name="settings_data_volume">Datenvolumen heute, geschätzt</string>
+    <string name="settings_data_volume_detail">Mobilfunk %1$s · WLAN %2$s</string>
+    <string name="settings_transmission_note">Solange das Telefon sendet, zeigt das eine Benachrichtigung; die App sendet auch bei ausgeschaltetem Bildschirm und im Hintergrund weiter. Der Schallpegel wird nur gemessen, solange die App geöffnet ist.</string>
+    <string name="settings_account">Konto</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_signed_in_note">Abmelden beendet das Senden an das Gerät nicht.</string>
+    <string name="settings_signed_out_note">Nicht angemeldet. Notizen und Favoriten brauchen einen angemeldeten Benutzer.</string>
+    <string name="change_device_title">Anderes Gerät wählen?</string>
+    <plurals name="change_device_text">
+        <item quantity="one">%1$d Probe wurde noch nicht gesendet. Sie gehört zum aktuellen Gerät und wird verworfen, wenn du ein anderes wählst.</item>
+        <item quantity="other">%1$d Proben wurden noch nicht gesendet. Sie gehören zum aktuellen Gerät und werden verworfen, wenn du ein anderes wählst.</item>
+    </plurals>
+    <string name="change_device_button">Weiter</string>
+
+    <!-- Diagnosis -->
+    <string name="diagnosis_export">Protokoll exportieren</string>
+    <string name="diagnosis_send_value">Wert senden</string>
+    <string name="diagnosis_key">Schlüssel</string>
+    <string name="diagnosis_number">Zahl</string>
+    <string name="diagnosis_text">Text</string>
+    <string name="diagnosis_boolean">Ja/Nein</string>
+    <string name="diagnosis_value">Wert</string>
+    <string name="diagnosis_send_telemetry">Als Telemetrie senden</string>
+    <string name="diagnosis_send_attribute">Als Client-Attribut senden</string>
+    <string name="diagnosis_send_note">Schlüssel werden in lowerCamelCase geschrieben, zum Beispiel „testValue“. Telemetrie läuft über die Offline-Warteschlange; ein Client-Attribut braucht eine Verbindung.</string>
+    <string name="diagnosis_queue">Offline-Warteschlange</string>
+    <string name="diagnosis_samples">Proben</string>
+    <string name="diagnosis_size">Größe</string>
+    <string name="diagnosis_oldest">Älteste</string>
+    <string name="diagnosis_discarded">Verworfen</string>
+    <string name="diagnosis_discarded_range">Verworfener Zeitraum</string>
+    <string name="diagnosis_reset_discarded">Zähler „Verworfen“ zurücksetzen</string>
+    <string name="diagnosis_log">Protokoll</string>
+    <string name="diagnosis_clear">Löschen</string>
+    <string name="diagnosis_log_empty">Noch ist nichts passiert. Befehle von optiCLOUD und Änderungen der Shared Attributes erscheinen hier.</string>
+    <string name="log_app_started">App gestartet</string>
+    <string name="log_foreground">Im Vordergrund</string>
+    <string name="log_background">Im Hintergrund</string>
+    <string name="log_paused">Pausiert</string>
+    <string name="log_paused_detail">%1$s s ohne Takt.</string>
+    <string name="log_bound">Gerät an dieses Telefon gebunden</string>
+    <string name="log_shared_read">Shared Attributes des gewählten Geräts</string>
+    <string name="log_shared_after_connect">Shared Attributes nach dem Verbinden</string>
+    <string name="log_shared_changed">Shared Attributes geändert</string>
+    <string name="log_shared_unreadable">Unlesbare Shared Attributes</string>
+    <string name="log_value_ignored">%1$s ignoriert: Der Wert kann nicht verwendet werden</string>
+    <string name="log_command">Befehl %1$s</string>
+    <string name="log_command_unreadable">Unlesbarer Befehl</string>
+    <string name="log_telemetry_sent">Telemetrie %1$s</string>
+    <string name="log_attribute_sent">Client-Attribut %1$s</string>
+    <string name="log_attribute_not_sent">Client-Attribut %1$s nicht gesendet</string>
+
+    <!-- Journal, see docs/spec/journal.md and offline-queue.md, Journal entries -->
+    <string name="note_title">Neue Notiz</string>
+    <string name="note_save">Speichern</string>
+    <string name="note_text">Text</string>
+    <string name="note_title_field">Titel (optional)</string>
+    <string name="note_details">Details</string>
+    <string name="note_details_summary">%1$s · Priorität %2$s</string>
+    <string name="note_status">Status</string>
+    <string name="note_status_created">Erstellt</string>
+    <string name="note_status_archived">Archiviert</string>
+    <string name="note_priority">Priorität</string>
+    <string name="note_priority_low">Niedrig</string>
+    <string name="note_priority_medium">Mittel</string>
+    <string name="note_priority_high">Hoch</string>
+    <string name="note_full">Die Notiz wurde nicht gespeichert: Es warten schon 500 Notizen. Lösche Notizen im Journal oder lass sie zuerst senden.</string>
+    <string name="note_not_signed_in">Die Notiz wurde nicht gespeichert: Eine Notiz braucht einen angemeldeten Benutzer und ein Gerät. Melde dich zuerst an.</string>
+    <string name="journal_title">Journal</string>
+    <string name="journal_deliver">Jetzt senden</string>
+    <string name="journal_all_delivered">Alle Notizen gesendet</string>
+    <string name="journal_waiting">%1$d wartend</string>
+    <string name="journal_waiting_set_aside">%1$d wartend · %2$d nicht gesendet</string>
+    <string name="journal_sign_in">Die Notizen warten, bis du dich wieder anmeldest.</string>
+    <string name="journal_other_user">Von einem anderen Benutzer gespeicherte Notizen: %1$d. Sie warten, bis er sich anmeldet.</string>
+    <string name="journal_set_aside">Nicht gesendet: %1$s</string>
+    <string name="journal_send_again">Erneut senden</string>
+    <string name="journal_delete">Löschen</string>
+    <string name="journal_delete_title">Notiz löschen?</string>
+    <string name="journal_delete_text">„%1$s“ wird vom Telefon gelöscht und kommt nie in optiCLOUD an.</string>
+    <string name="shortcut_new_note">Neue optiCLOUD-Notiz</string>
+    <string name="shortcut_new_note_short">Neue Notiz</string>
+
+    <!-- Tabs -->
+    <string name="tab_live">Live</string>
+    <string name="tab_diagnosis">Diagnose</string>
+    <string name="tab_settings">Einstellungen</string>
+    <string name="tab_favorites">Favoriten</string>
+
+    <!-- Favorites, see docs/spec/favorites.md -->
+    <string name="favorites_title">Favoriten</string>
+    <string name="favorites_add">Hinzufügen</string>
+    <string name="favorites_more">Mehr</string>
+    <string name="favorites_home">Startseite</string>
+    <string name="favorites_home_detail">Startseite von optiCLOUD; kein Standard-Dashboard festgelegt</string>
+    <string name="favorites_default_dashboard">Standard-Dashboard</string>
+    <string name="favorites_default_managed">Standard-Dashboard, von optiCLOUD verwaltet</string>
+    <string name="favorites_choose_default">Standard-Dashboard wählen</string>
+    <string name="favorites_remove_default">Standard-Dashboard entfernen</string>
+    <string name="favorites_set_default">Als Standard-Dashboard festlegen</string>
+    <string name="favorites_sign_in">Melde dich an, um deine Favoriten aus optiCLOUD und die auf diesem Telefon zu sehen.</string>
+    <string name="favorites_from_opticloud">Aus optiCLOUD</string>
+    <string name="favorites_on_phone">Auf diesem Telefon</string>
+    <string name="favorites_not_read">Noch nicht gelesen. Zum Aktualisieren nach unten ziehen.</string>
+    <string name="favorites_none_in_opticloud">Keine Favoriten. Du fügst sie in der Webanwendung von optiCLOUD hinzu.</string>
+    <string name="favorites_none_on_phone">Keine Favoriten auf diesem Telefon. Tippe auf „Hinzufügen“, um eine Seite zu wählen.</string>
+    <string name="favorites_move_up">Nach oben</string>
+    <string name="favorites_move_down">Nach unten</string>
+    <string name="favorites_remove">Entfernen</string>
+    <string name="favorites_refresh_failed">Die Favoriten aus optiCLOUD konnten nicht gelesen werden. Die Liste zeigt den letzten Stand.</string>
+    <string name="favorites_dashboard_not_signed_in">optiCLOUD verwaltet das Standard-Dashboard. Melde dich an, um es zu ändern.</string>
+    <string name="favorites_dashboard_refused">optiCLOUD hat das Standard-Dashboard nicht angenommen. Vielleicht darfst du das Gerät nicht ändern.</string>
+    <string name="favorites_add_title">Favorit hinzufügen</string>
+    <string name="favorites_own_device">Das Gerät dieses Telefons</string>
+    <string name="favorites_dashboards">Dashboards</string>
+    <string name="favorites_devices">Geräte</string>
+    <string name="favorites_dashboard_list">Die Dashboard-Liste</string>
+    <string name="favorites_device_list">Die Geräteliste</string>
+    <string name="favorites_pick_dashboard">Ein Dashboard des Projekts</string>
+    <string name="favorites_pick_device">Ein Gerät des Projekts</string>
+    <string name="favorites_already">Schon ein Favorit</string>
+    <string name="favorites_search">Suchen</string>
+    <string name="favorites_list_failed">Die Liste konnte nicht gelesen werden.</string>
+    <string name="favorites_list_empty">Nichts gefunden.</string>
+    <string name="browser_open_outside">Browser</string>
+
+    <!-- Data volume, see docs/spec/connection.md, Data volume -->
+    <string name="data_volume_title">Datenvolumen</string>
+    <string name="data_volume_today">Heute</string>
+    <string name="data_volume_week">Diese Woche</string>
+    <string name="data_volume_month">Dieser Monat</string>
+    <string name="data_volume_mobile">Mobilfunk</string>
+    <string name="data_volume_wifi">WLAN</string>
+    <string name="data_volume_sent_received">Gesendet %1$s · empfangen %2$s</string>
+    <string name="data_volume_note">Eine Schätzung: Die App zählt ihre eigenen MQTT-Pakete und REST-Anfragen und rechnet je Paket 80 Byte für TLS, TCP und IP hinzu. Daten anderer Apps sind nicht enthalten.</string>
+
+    <!-- Sensor selection, see docs/spec/sensors.md, Selection -->
+    <string name="sensors_title">Sensoren</string>
+    <string name="sensors_managed">optiCLOUD verwaltet die Auswahl dieses Geräts.</string>
+    <string name="sensors_permission_missing">Berechtigung fehlt</string>
+    <string name="sensors_allow">Erlauben</string>
+    <plurals name="sensors_selected_of">
+        <item quantity="one">%1$d von %2$d ausgewählt</item>
+        <item quantity="other">%1$d von %2$d ausgewählt</item>
+    </plurals>
+    <string name="sensors_note">Es werden nur die Sensoren gezeigt, die dieses Telefon hat. Der Schallpegel wird nur gemessen, solange die App geöffnet ist; es wird kein Ton aufgenommen oder gesendet.</string>
+    <string name="group_motion">Bewegung</string>
+    <string name="group_environment">Umgebung</string>
+    <string name="group_location">Standort</string>
+    <string name="group_activity">Aktivität</string>
+    <string name="group_device">Gerät</string>
+    <string name="group_sound">Schall</string>
+    <string name="group_test">Testsignal</string>
+    <string name="group_health">Gesundheit</string>
+    <string name="item_accel">Beschleunigung</string>
+    <string name="item_accel_magnitude">Betrag der Beschleunigung</string>
+    <string name="item_gyro">Drehrate</string>
+    <string name="item_mag">Magnetfeld</string>
+    <string name="item_orientation">Ausrichtung</string>
+    <string name="item_pressure">Luftdruck</string>
+    <string name="item_light">Umgebungslicht</string>
+    <string name="item_position">Position</string>
+    <string name="item_altitude">Höhe</string>
+    <string name="item_speed">Geschwindigkeit</string>
+    <string name="item_course">Kurs</string>
+    <string name="item_location_accuracy">Standortgenauigkeit</string>
+    <string name="item_steps">Schritte heute</string>
+    <string name="item_battery_level">Akkustand</string>
+    <string name="item_charging">Lädt</string>
+    <string name="item_network">Netzwerk</string>
+    <string name="item_thermal_state">Temperaturzustand</string>
+    <string name="item_power_saving">Energiesparmodus</string>
+    <string name="item_cellular_signal">Mobilfunksignal</string>
+    <string name="item_data_volume">Datenvolumen der App</string>
+    <string name="item_sound_level">Schallpegel</string>
+    <string name="item_test_counter">Taktzähler</string>
+    <string name="item_test_sine">Sinus, eine Periode pro Minute</string>
+
+    <!-- Status outside the app, see docs/spec/connection.md, Status outside the app -->
+    <string name="status_channel">Senden</string>
+    <string name="status_all_delivered">Sendet · alle Werte übertragen</string>
+    <plurals name="status_sending">
+        <item quantity="one">Sendet · %1$d Probe wartet</item>
+        <item quantity="other">Sendet · %1$d Proben warten</item>
+    </plurals>
+    <plurals name="status_waiting">
+        <item quantity="one">Wartet auf die Verbindung · %1$d Probe wartet</item>
+        <item quantity="other">Wartet auf die Verbindung · %1$d Proben warten</item>
+    </plurals>
+    <string name="status_refused">optiCLOUD hat das Gerät abgelehnt</string>
+    <string name="status_stop">Stoppen</string>
+    <string name="tile_on">Sendet</string>
+    <string name="tile_off">Aus</string>
+
+    <!-- Connection states, see docs/spec/connection.md, States -->
+    <string name="state_disconnected">Getrennt</string>
+    <string name="state_connecting">Verbinde …</string>
+    <string name="state_connected">Verbunden</string>
+    <string name="state_waiting">Wartend</string>
+    <string name="state_refused">Abgelehnt</string>
+    <string name="state_retry">Nächster Versuch in %1$d s.</string>
+    <string name="reason_no_network">Kein Netzwerk. Die App verbindet sich wieder, sobald das Netzwerk zurück ist.</string>
+    <string name="reason_server_not_reachable">Der Server ist nicht erreichbar.</string>
+    <string name="reason_certificate_not_trusted">Dem Zertifikat des Servers wird nicht vertraut.</string>
+    <string name="reason_connection_lost">Die Verbindung ist abgebrochen.</string>
+    <string name="reason_token_refused">Der Server hat das Access Token des Geräts abgelehnt. Wähle das Gerät erneut aus.</string>
+    <string name="reason_bound_to_another_phone">Ein anderes Telefon hat dieses Gerät übernommen. Wähle das Gerät erneut aus, um es zurückzuholen.</string>
+    <string name="reason_not_bound">Das Gerät ist nicht an dieses Telefon gebunden. Melde dich an und wähle das Gerät erneut aus.</string>
+
+    <!-- Sign-in -->
+    <string name="sign_in_title">Anmelden</string>
+    <string name="sign_in_address">Adresse von optiCLOUD</string>
+    <string name="sign_in_email">E-Mail-Adresse</string>
+    <string name="sign_in_password">Passwort</string>
+    <string name="sign_in_button">Anmelden</string>
+    <string name="tenant_title">Tenant wählen</string>
+    <string name="code_title">Code</string>
+    <string name="code_sent">Ein Code wurde an %1$s gesendet.</string>
+    <string name="code_field">Code</string>
+    <string name="code_confirm">Bestätigen</string>
+    <string name="code_resend">Neuen Code senden</string>
+    <string name="project_title">Projekt wählen</string>
+    <string name="project_current">Aktuelles Projekt</string>
+    <string name="devices_title">Gerät wählen</string>
+    <string name="devices_search">Nach Namen suchen</string>
+    <string name="devices_empty">In diesem Projekt gibt es noch kein Gerät der App.</string>
+    <string name="devices_new">Neues Gerät</string>
+    <string name="devices_new_name">Name</string>
+    <string name="devices_create">Erstellen</string>
+    <string name="binding_this_phone">Dieses Telefon</string>
+    <string name="binding_other_phone">An ein anderes Telefon gebunden</string>
+    <string name="devices_create_dashboard">Dashboard anlegen</string>
+    <string name="devices_create_dashboard_detail">Ein Dashboard in optiCLOUD, das die Werte dieses Geräts zeigt. Es wird das Standard-Dashboard im Tab Favoriten.</string>
+    <string name="dashboard_missing_title">Dashboard nicht angelegt</string>
+    <string name="dashboard_missing_text">Das Gerät wurde angelegt, sein Dashboard aber nicht. Du kannst eines in optiCLOUD anlegen.</string>
+    <string name="binding_none">An kein Telefon gebunden</string>
+    <string name="take_over_title">Gerät übernehmen?</string>
+    <string name="take_over_text">%1$s ist an ein anderes Telefon gebunden. Wenn du es übernimmst, sendet das andere Telefon nicht mehr an dieses Gerät.</string>
+    <string name="take_over_button">Übernehmen</string>
+
+    <!-- Errors, see docs/spec/sign-in.md, Errors -->
+    <string name="error_address">Die Adresse muss mit https:// beginnen und einen Hostnamen enthalten.</string>
+    <string name="error_network">Der Server ist nicht erreichbar. Prüfe das Netzwerk und die Adresse.</string>
+    <string name="error_certificate">Dem Zertifikat des Servers wird nicht vertraut.</string>
+    <string name="error_sign_in_failed">Anmeldung fehlgeschlagen. Prüfe E-Mail-Adresse und Passwort.</string>
+    <string name="error_session_expired">Die Sitzung ist abgelaufen. Bitte melde dich erneut an.</string>
+    <string name="error_account_expired">Das Konto oder der Tenant ist abgelaufen.</string>
+    <string name="error_license_limit">Die Lizenz des Tenants erlaubt kein weiteres Gerät.</string>
+    <string name="error_permission">Du hast keine Berechtigung für diesen Schritt.</string>
+    <string name="error_permission_projects">Du hast keine Berechtigung, die Projekte dieses Tenants zu verwenden.</string>
+    <string name="error_permission_device">Du hast keine Berechtigung, ein Gerät einzurichten: Geräte auflisten, anlegen oder binden oder ihr Access Token lesen.</string>
+    <string name="error_device_name">Ein Gerät mit diesem Namen gibt es schon. Bitte wähle einen anderen Namen.</string>
+    <string name="error_invalid">Der Server hat die Anfrage nicht angenommen.</string>
+    <string name="error_too_many_attempts">Zu viele Versuche. Bitte melde dich später erneut an.</string>
+    <string name="error_no_tenant">Dieses Konto hat keinen aktiven Zugang zu einem Tenant.</string>
+    <string name="error_not_access_token">Dieses Gerät verwendet kein Access Token und kann von der App nicht verwendet werden.</string>
+    <string name="error_device_blocked">Dieses Gerät ist in optiCLOUD gesperrt.</string>
+    <string name="error_server">Der Server hat einen Fehler gemeldet.</string>
+    <string name="error_unexpected">Der Server hat unerwartet geantwortet.</string>
+
+    <!-- Welcome, what is new, and the version history, see docs/spec/whats-new.md -->
+    <string name="welcome_title">Willkommen bei optiCLOUD Sensor</string>
+    <string name="welcome_subtitle">Dein Telefon als Sensor für optiCLOUD.</string>
+    <string name="welcome_start">Los geht’s</string>
+    <string name="welcome_measure_title">Messen, was zählt</string>
+    <string name="welcome_measure_text">Bewegung, Standort, Schall und mehr: Du wählst, was dein Telefon misst.</string>
+    <string name="welcome_live_title">Live in optiCLOUD</string>
+    <string name="welcome_live_text">Die Werte gehen an dein Gerät in optiCLOUD, auch bei gesperrtem Bildschirm. Ohne Netz warten sie und folgen später.</string>
+    <string name="welcome_notes_title">Notizen und Favoriten</string>
+    <string name="welcome_notes_text">Halte mit einem Tipp fest, was passiert, und öffne deine Dashboards direkt in der App.</string>
+    <string name="welcome_private_title">Offen und privat</string>
+    <string name="welcome_private_text">Die App sendet nur, was du wählst, an das Gerät, das du wählst. Ihr Code ist Open Source.</string>
+    <string name="whats_new_title">Neu in optiCLOUD Sensor</string>
+    <string name="whats_new_versions">Versionen %1$s bis %2$s</string>
+    <string name="whats_new_continue">Weiter</string>
+    <string name="version_title">Version %1$s</string>
+    <string name="version_history">Versionsverlauf</string>
+    <string name="change_new">Neu</string>
+    <string name="change_improved">Verbessert</string>
+    <string name="change_fixed">Behoben</string>
+    <string name="change_0_1_0_sign_in">In optiCLOUD anmelden und das Gerät dieses Telefons wählen.</string>
+    <string name="change_0_1_0_sensors">Sensoren für Bewegung, Umgebung, Standort, Aktivität, das Gerät und Schall und ein Testsignal.</string>
+    <string name="change_0_1_0_background">Senden im Hintergrund und eine Warteschlange, die Werte nachliefert, wenn kein Netz da war.</string>
+    <string name="change_0_1_0_notes">Notizen mit Warteschlange, auch über die Verknüpfung des App-Symbols.</string>
+    <string name="change_0_1_0_favorites">Deine Dashboards und Favoriten aus optiCLOUD in einem Tab, geöffnet ohne neue Anmeldung.</string>
+    <string name="change_0_1_0_dashboard">Ein neues Gerät bekommt ein Dashboard in optiCLOUD, das seine Werte zeigt.</string>
+    <string name="change_0_1_0_live">Die Werte des letzten Takts im Tab Live.</string>
+    <string name="change_0_1_0_diagnosis">Eine Diagnose mit einem Protokoll zum Weitergeben und von Hand gesendeten Einzelwerten.</string>
+    <string name="change_0_1_0_data_volume">Das Datenvolumen der App, nach Tag, Woche und Monat.</string>
+    <string name="change_0_1_0_languages">In Deutsch, Englisch, Französisch, Italienisch und Spanisch.</string>
+    <string name="change_0_1_0_about">Die Anleitung und die Lizenzen der App und ihrer Bibliotheken, aus den Informationen über die App.</string>
+
+    <!-- About -->
+    <string name="about_title">Über optiCLOUD Sensor</string>
+    <string name="about_welcome">Willkommen</string>
+    <string name="about_version">Version</string>
+    <string name="about_source">Quellcode</string>
+    <string name="about_manual">Anleitung</string>
+    <string name="about_license">Lizenz</string>
+    <string name="about_licenses">Open-Source-Lizenzen</string>
+    <string name="about_open_source">optiCLOUD Sensor von optiMEAS ist Open Source unter der MIT-Lizenz.</string>
+</resources>

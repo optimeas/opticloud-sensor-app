@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">optiCLOUD Sensor</string>
+    <string name="app_name" translatable="false">optiCLOUD Sensor</string>
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
 
@@ -244,7 +244,7 @@
     </plurals>
     <string name="status_refused">optiCLOUD refused the device</string>
     <string name="status_stop">Stop</string>
-    <string name="tile_label">optiCLOUD Sensor</string>
+    <string name="tile_label" translatable="false">optiCLOUD Sensor</string>
     <string name="tile_on">Transmitting</string>
     <string name="tile_off">Off</string>
 
@@ -343,11 +343,16 @@
     <string name="change_0_1_0_live">The values of the last tick on the tab Live.</string>
     <string name="change_0_1_0_diagnosis">A diagnosis with a log that can be passed on, and single values sent by hand.</string>
     <string name="change_0_1_0_data_volume">The data volume of the app, by day, week, and month.</string>
+    <string name="change_0_1_0_languages">In German, English, French, Italian, and Spanish.</string>
+    <string name="change_0_1_0_about">The manual, and the licenses of the app and its libraries, from the information about the app.</string>
 
     <!-- About -->
     <string name="about_title">About optiCLOUD Sensor</string>
     <string name="about_welcome">Welcome</string>
     <string name="about_version">Version</string>
     <string name="about_source">Source code</string>
+    <string name="about_manual">User manual</string>
+    <string name="about_license">License</string>
+    <string name="about_licenses">Open source licenses</string>
     <string name="about_open_source">optiCLOUD Sensor by optiMEAS is open source under the MIT license.</string>
 </resources>
