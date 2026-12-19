@@ -336,17 +336,20 @@
     <string name="change_new">Nuevo</string>
     <string name="change_improved">Mejorado</string>
     <string name="change_fixed">Corregido</string>
-    <string name="change_0_1_0_sign_in">Inicio de sesión en optiCLOUD y elección del dispositivo de este teléfono.</string>
-    <string name="change_0_1_0_sensors">Sensores de movimiento, entorno, ubicación, actividad, dispositivo y sonido, y una señal de prueba.</string>
-    <string name="change_0_1_0_background">Envío en segundo plano y una cola que entrega los valores más tarde cuando no hay red.</string>
-    <string name="change_0_1_0_notes">Notas con cola, también desde el acceso directo del icono de la app.</string>
-    <string name="change_0_1_0_favorites">Tus dashboards y favoritos de optiCLOUD en una pestaña, abiertos sin volver a iniciar sesión.</string>
-    <string name="change_0_1_0_dashboard">Un dispositivo nuevo recibe en optiCLOUD un Dashboard que muestra sus valores.</string>
-    <string name="change_0_1_0_live">Los valores del último ciclo en la pestaña Live.</string>
-    <string name="change_0_1_0_diagnosis">Un diagnóstico con un registro que se puede compartir y valores sueltos enviados a mano.</string>
-    <string name="change_0_1_0_data_volume">El volumen de datos de la app, por día, semana y mes.</string>
-    <string name="change_0_1_0_languages">En alemán, inglés, francés, italiano y español.</string>
-    <string name="change_0_1_0_about">El manual y las licencias de la app y sus bibliotecas, desde la información sobre la app.</string>
+    <string name="change_1_0_0_sign_in">Inicio de sesión en optiCLOUD y elección del dispositivo de este teléfono.</string>
+    <string name="change_1_0_0_trial">Probar optiCLOUD sin cuenta: la app crea una con un Tenant propio y configura un dispositivo y un Dashboard.</string>
+    <string name="change_1_0_0_sensors">Sensores de movimiento, entorno, ubicación, actividad, dispositivo y sonido, y una señal de prueba.</string>
+    <string name="change_1_0_0_background">Envío en segundo plano y una cola que entrega los valores más tarde cuando no hay red.</string>
+    <string name="change_1_0_0_status">Durante el envío, una notificación muestra el estado y permite detenerlo. Un mosaico en los ajustes rápidos lo inicia y lo detiene.</string>
+    <string name="change_1_0_0_commands">Comandos de optiCLOUD y ajustes que optiCLOUD puede gestionar: frecuencia de envío, sensores y Dashboard predeterminado.</string>
+    <string name="change_1_0_0_notes">Notas con cola, también desde el acceso directo del icono de la app.</string>
+    <string name="change_1_0_0_favorites">Tu Dashboard predeterminado, tus favoritos de optiCLOUD y tus propios favoritos en una pestaña, abiertos sin volver a iniciar sesión.</string>
+    <string name="change_1_0_0_dashboard">Un dispositivo nuevo recibe en optiCLOUD un Dashboard que muestra sus valores.</string>
+    <string name="change_1_0_0_live">Los valores del último ciclo en la pestaña Live.</string>
+    <string name="change_1_0_0_diagnosis">Un diagnóstico con un registro que se puede compartir y valores sueltos enviados a mano.</string>
+    <string name="change_1_0_0_data_volume">El volumen de datos de la app, por día, semana y mes.</string>
+    <string name="change_1_0_0_languages">En alemán, inglés, francés, italiano y español.</string>
+    <string name="change_1_0_0_about">El manual y las licencias de la app y sus bibliotecas, desde la información sobre la app.</string>
 
     <!-- About -->
     <string name="about_title">Acerca de optiCLOUD Sensor</string>

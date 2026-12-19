@@ -3,6 +3,8 @@ package com.optimeas.opticloudsensor
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.optimeas.opticloudsensor.core.WhatsNew
+import com.optimeas.opticloudsensor.core.api.ServerAddress
+import com.optimeas.opticloudsensor.signin.Trial
 import java.time.LocalDate
 
 /** A feature on the welcome screen or a highlight of a version. */
@@ -37,19 +39,24 @@ object ReleaseNotes {
 
     val all = listOf(
         Release(
-            version = "0.1.0",
-            changes = listOf(
-                Change(Change.Kind.NEW, R.string.change_0_1_0_sign_in),
-                Change(Change.Kind.NEW, R.string.change_0_1_0_sensors),
-                Change(Change.Kind.NEW, R.string.change_0_1_0_background),
-                Change(Change.Kind.NEW, R.string.change_0_1_0_notes),
-                Change(Change.Kind.NEW, R.string.change_0_1_0_favorites),
-                Change(Change.Kind.NEW, R.string.change_0_1_0_dashboard),
-                Change(Change.Kind.NEW, R.string.change_0_1_0_live),
-                Change(Change.Kind.NEW, R.string.change_0_1_0_diagnosis),
-                Change(Change.Kind.NEW, R.string.change_0_1_0_data_volume),
-                Change(Change.Kind.NEW, R.string.change_0_1_0_languages),
-                Change(Change.Kind.NEW, R.string.change_0_1_0_about),
+            version = "1.0.0",
+            date = LocalDate.of(2026, 12, 19),
+            changes = listOfNotNull(
+                Change(Change.Kind.NEW, R.string.change_1_0_0_sign_in),
+                // Only in the builds that offer it.
+                Change(Change.Kind.NEW, R.string.change_1_0_0_trial).takeIf { Trial.isOffered(ServerAddress.OFFICIAL) },
+                Change(Change.Kind.NEW, R.string.change_1_0_0_sensors),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_background),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_status),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_commands),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_notes),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_favorites),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_dashboard),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_live),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_diagnosis),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_data_volume),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_languages),
+                Change(Change.Kind.NEW, R.string.change_1_0_0_about),
             ),
         ),
     )
