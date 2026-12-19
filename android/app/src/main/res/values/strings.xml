@@ -334,17 +334,20 @@
     <string name="change_new">New</string>
     <string name="change_improved">Improved</string>
     <string name="change_fixed">Fixed</string>
-    <string name="change_0_1_0_sign_in">Sign in to optiCLOUD and choose the device of this phone.</string>
-    <string name="change_0_1_0_sensors">Sensors for motion, environment, location, activity, the device, and sound, and a test signal.</string>
-    <string name="change_0_1_0_background">Sending in the background, and a queue that delivers the values later when there is no network.</string>
-    <string name="change_0_1_0_notes">Notes with a queue, also from the shortcut of the app icon.</string>
-    <string name="change_0_1_0_favorites">Your dashboards and favorites from optiCLOUD in one tab, opened without signing in again.</string>
-    <string name="change_0_1_0_dashboard">A new device gets a dashboard in optiCLOUD that shows its values.</string>
-    <string name="change_0_1_0_live">The values of the last tick on the tab Live.</string>
-    <string name="change_0_1_0_diagnosis">A diagnosis with a log that can be passed on, and single values sent by hand.</string>
-    <string name="change_0_1_0_data_volume">The data volume of the app, by day, week, and month.</string>
-    <string name="change_0_1_0_languages">In German, English, French, Italian, and Spanish.</string>
-    <string name="change_0_1_0_about">The manual, and the licenses of the app and its libraries, from the information about the app.</string>
+    <string name="change_1_0_0_sign_in">Sign in to optiCLOUD and choose the device of this phone.</string>
+    <string name="change_1_0_0_trial">Try optiCLOUD without an account: the app creates one with a tenant of your own and sets up a device and a dashboard.</string>
+    <string name="change_1_0_0_sensors">Sensors for motion, environment, location, activity, the device, and sound, and a test signal.</string>
+    <string name="change_1_0_0_background">Sending in the background, and a queue that delivers the values later when there is no network.</string>
+    <string name="change_1_0_0_status">While sending, a notification shows the state and stops sending. A tile in Quick Settings starts and stops it.</string>
+    <string name="change_1_0_0_commands">Commands from optiCLOUD, and settings that optiCLOUD can manage: send rate, sensors, and default dashboard.</string>
+    <string name="change_1_0_0_notes">Notes with a queue, also from the shortcut of the app icon.</string>
+    <string name="change_1_0_0_favorites">Your default dashboard, your favorites from optiCLOUD, and your own favorites in one tab, opened without signing in again.</string>
+    <string name="change_1_0_0_dashboard">A new device gets a dashboard in optiCLOUD that shows its values.</string>
+    <string name="change_1_0_0_live">The values of the last tick on the tab Live.</string>
+    <string name="change_1_0_0_diagnosis">A diagnosis with a log that can be passed on, and single values sent by hand.</string>
+    <string name="change_1_0_0_data_volume">The data volume of the app, by day, week, and month.</string>
+    <string name="change_1_0_0_languages">In German, English, French, Italian, and Spanish.</string>
+    <string name="change_1_0_0_about">The manual, and the licenses of the app and its libraries, from the information about the app.</string>
 
     <!-- About -->
     <string name="about_title">About optiCLOUD Sensor</string>
