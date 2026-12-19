@@ -34,6 +34,9 @@ android {
         }
     }
 
+    // The template of the dashboard for a new device, shared by both apps.
+    sourceSets["main"].assets.directories.add("../../docs/spec/templates")
+
     buildFeatures {
         buildConfig = true
         compose = true

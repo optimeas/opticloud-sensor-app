@@ -171,6 +171,13 @@ class ConnectionService(
      */
     fun dashboardAccepted(dashboard: String) = changeSettings { it.copy(dashboard = dashboard) }
 
+    /**
+     * Applies the shared attributes of a device the user has just chosen, read through the user's session, as if they
+     * came over the connection (see `docs/spec/onboarding.md`, Dashboard from the template). Call it after [deviceChanged].
+     */
+    fun deviceAttributesRead(shared: Map<String, JsonElement>) =
+        applyShared(shared.filterKeys { it in DeviceSettings.MANAGED_KEYS }, complete = true)
+
     fun setSendMode(mode: SendMode) = changeSettings { it.copy(sendMode = mode) }
 
     /** The selection as the app reports it, for example `device,location`. */

@@ -29,8 +29,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 
 /** What the user interface shows of the app's lasting state. */
 data class AppState(val address: ServerAddress, val signedIn: Boolean, val device: DeviceChoice?)
@@ -41,6 +45,7 @@ data class AppState(val address: ServerAddress, val signedIn: Boolean, val devic
  * connection. One instance per process.
  */
 class AppModel(context: Context, foreground: StateFlow<Boolean>) {
+    private val assets = context.assets
     private val settings = Settings(context)
     private val secrets = SecretStore(context)
 
@@ -136,9 +141,10 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
 
     /**
      * Uses [choice] from now on. The samples in the queue belong to the old device and are discarded; the user was
-     * asked before (see `docs/spec/offline-queue.md`, Changing the device).
+     * asked before (see `docs/spec/offline-queue.md`, Changing the device). [shared] are the shared attributes of the
+     * device if they could be read.
      */
-    fun setDevice(choice: DeviceChoice, token: String) {
+    fun setDevice(choice: DeviceChoice, token: String, shared: Map<String, JsonElement>?) {
         val deviceChanged = choice.device.id != settings.deviceChoice?.device?.id
         val tokenChanged = token != deviceToken
         if (deviceChanged) queue.discardAll()
@@ -146,6 +152,12 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
         settings.deviceChoice = choice
         _state.update { it.copy(device = choice) }
         if (deviceChanged || tokenChanged) connection.deviceChanged()
+        shared?.let(connection::deviceAttributesRead)
+    }
+
+    /** The template of the dashboard for a new device, `docs/spec/templates/dashboard.json`. */
+    suspend fun dashboardTemplate(): JsonObject = withContext(Dispatchers.IO) {
+        Json.parseToJsonElement(assets.open("dashboard.json").use { it.readBytes() }.decodeToString()).jsonObject
     }
 
     private fun forgetDevice() {

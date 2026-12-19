@@ -48,6 +48,7 @@ object ReleaseNotes {
                 Change(Change.Kind.NEW, R.string.change_0_1_0_background),
                 Change(Change.Kind.NEW, R.string.change_0_1_0_notes),
                 Change(Change.Kind.NEW, R.string.change_0_1_0_favorites),
+                Change(Change.Kind.NEW, R.string.change_0_1_0_dashboard),
                 Change(Change.Kind.NEW, R.string.change_0_1_0_data_volume),
             ),
         ),

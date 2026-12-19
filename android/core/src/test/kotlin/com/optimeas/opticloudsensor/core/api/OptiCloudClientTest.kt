@@ -397,4 +397,32 @@ class FavoritesApiTest {
         assertTrue(changes.isEmpty())
         assertEquals("refresh-1", transport.requests.single().json().getValue("refreshToken").jsonPrimitive.content)
     }
+
+    @Test
+    fun aDashboardFromTheTemplateBecomesTheDefaultOfTheDevice() = runTest {
+        val transport = FakeTransport()
+        transport.on("GET", "/api/widgetDescriptor") { ok("""{"descriptor":{"defaultConfig":"{\"showTitle\":true,\"settings\":{\"a\":1}}"}}""") }
+        transport.on("POST", "/api/dashboard") { ok("""{"id":{"entityType":"DASHBOARD","id":"d9"},"title":"T"}""") }
+        val attributes = "/api/plugins/telemetry/DEVICE/dev1"
+        transport.on("GET", "$attributes/values/attributes/SHARED_SCOPE") { ok("[]") }
+        transport.on("POST", "$attributes/attributes/SHARED_SCOPE") { ok("") }
+        val widget = """{"bundleAlias":"charts","typeAlias":"line","config":{"settings":{"b":2}}}"""
+        val template = Json.parseToJsonElement(
+            """{"title":"x","configuration":{"widgets":{"w1":$widget,"w2":$widget},"device":"${'$'}{deviceId}"}}""",
+        ).jsonObject
+        val client = OptiCloudClient(address, fresh, transport, nowMillis = { now })
+        assertEquals("d9", client.createDashboard(template, "dev1", "A17"))
+        // The defaults of a widget type are read once.
+        assertEquals(listOf("GET", "POST", "GET", "POST"), transport.requests.map { it.method })
+        assertTrue(transport.requests[0].url.endsWith("?isSystem=true&bundleAlias=charts&alias=line"))
+        val body = transport.requests[1].json()
+        assertEquals("optiCLOUD Sensor – A17", body.getValue("title").jsonPrimitive.content)
+        val built = body.getValue("configuration").jsonObject
+        assertEquals("dev1", built.getValue("device").jsonPrimitive.content)
+        assertEquals(
+            Json.parseToJsonElement("""{"showTitle":true,"settings":{"a":1,"b":2}}"""),
+            built.getValue("widgets").jsonObject.getValue("w2").jsonObject["config"],
+        )
+        assertEquals("d9", transport.requests[3].json().getValue("dashboard").jsonPrimitive.content)
+    }
 }
