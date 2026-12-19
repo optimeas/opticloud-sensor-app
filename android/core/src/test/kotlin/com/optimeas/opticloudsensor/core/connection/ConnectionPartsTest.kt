@@ -12,6 +12,17 @@ import kotlinx.serialization.json.JsonPrimitive
 
 class ReconnectDelayTest {
     @Test
+    fun anotherDeviceForgetsWhatWasManagedAndKeepsWhatTheUserSet() {
+        val settings = DeviceSettings(
+            sendRate = 10, sensors = "motion", dashboard = "d1", connected = true, transmitting = true,
+            managed = setOf("sendRate", "dashboard"),
+        )
+        assertEquals(DeviceSettings(sensors = "motion", connected = true, transmitting = true), settings.forOtherDevice())
+        val own = settings.copy(managed = emptySet())
+        assertEquals(own, own.forOtherDevice())
+    }
+
+    @Test
     fun doublesUpToSixtySeconds() {
         assertEquals(listOf(1_000L, 2_000L, 4_000L, 8_000L, 16_000L, 32_000L, 60_000L, 60_000L), (1..8).map { ReconnectDelay.millis(it, 0.5) })
         assertEquals(60_000L, ReconnectDelay.millis(100, 0.5))

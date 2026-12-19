@@ -3,6 +3,7 @@ package com.optimeas.opticloudsensor.storage
 import android.content.Context
 import androidx.core.content.edit
 import com.optimeas.opticloudsensor.core.SendMode
+import com.optimeas.opticloudsensor.core.api.PendingAccount
 import com.optimeas.opticloudsensor.core.api.ServerAddress
 import com.optimeas.opticloudsensor.core.connection.DeviceSettings
 import com.optimeas.opticloudsensor.core.connection.SettingsStore
@@ -52,6 +53,17 @@ class Settings(context: Context) : SettingsStore {
         get() = preferences.getString(LAST_SEEN_VERSION, null)
         set(value) = preferences.edit { putString(LAST_SEEN_VERSION, value) }
 
+    /** The account the app created and that has not signed in yet. */
+    var pendingAccount: PendingAccount?
+        get() {
+            val email = preferences.getString(PENDING_EMAIL, null) ?: return null
+            return PendingAccount(email, preferences.getString(PENDING_FIRST_NAME, null).orEmpty())
+        }
+        set(value) = preferences.edit {
+            putString(PENDING_EMAIL, value?.email)
+            putString(PENDING_FIRST_NAME, value?.firstName)
+        }
+
     /** The tab the user left, by its name. */
     var selectedTab: String?
         get() = preferences.getString(SELECTED_TAB, null)
@@ -94,6 +106,8 @@ class Settings(context: Context) : SettingsStore {
         const val TRANSMITTING = "transmitting"
         const val MANAGED = "managed"
         const val SELECTED_TAB = "selectedTab"
+        const val PENDING_EMAIL = "pendingAccount.email"
+        const val PENDING_FIRST_NAME = "pendingAccount.firstName"
         const val LAST_SEEN_VERSION = "lastSeenVersion"
     }
 }
