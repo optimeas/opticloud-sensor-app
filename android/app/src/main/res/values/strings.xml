@@ -77,7 +77,49 @@
     <string name="shortcut_new_note">New optiCLOUD Note</string>
     <string name="shortcut_new_note_short">New note</string>
 
-    <!-- Data volume, see docs/spec/connection.md, Data volume -->    <string name="data_volume_title">Data volume</string>
+    <!-- Tabs -->
+    <string name="tab_sensor">Sensor</string>
+    <string name="tab_favorites">Favorites</string>
+
+    <!-- Favorites, see docs/spec/favorites.md -->
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_add">Add</string>
+    <string name="favorites_more">More</string>
+    <string name="favorites_home">Home</string>
+    <string name="favorites_home_detail">Home view of optiCLOUD; no default dashboard is set</string>
+    <string name="favorites_default_dashboard">Default dashboard</string>
+    <string name="favorites_default_managed">Default dashboard, managed by optiCLOUD</string>
+    <string name="favorites_choose_default">Choose default dashboard</string>
+    <string name="favorites_remove_default">Remove default dashboard</string>
+    <string name="favorites_set_default">Set as default dashboard</string>
+    <string name="favorites_sign_in">Sign in to see your favorites from optiCLOUD and those on this phone.</string>
+    <string name="favorites_from_opticloud">From optiCLOUD</string>
+    <string name="favorites_on_phone">On this phone</string>
+    <string name="favorites_not_read">Not read yet. Pull down to refresh.</string>
+    <string name="favorites_none_in_opticloud">No favorites. They are added in the web application of optiCLOUD.</string>
+    <string name="favorites_none_on_phone">No favorites on this phone. Tap Add to pick a page.</string>
+    <string name="favorites_move_up">Move up</string>
+    <string name="favorites_move_down">Move down</string>
+    <string name="favorites_remove">Remove</string>
+    <string name="favorites_refresh_failed">The favorites from optiCLOUD could not be read. The list shows the last one.</string>
+    <string name="favorites_dashboard_not_signed_in">optiCLOUD manages the default dashboard. Sign in to change it.</string>
+    <string name="favorites_dashboard_refused">optiCLOUD did not accept the default dashboard. You may not be allowed to change the device.</string>
+    <string name="favorites_add_title">Add a favorite</string>
+    <string name="favorites_own_device">The device of this phone</string>
+    <string name="favorites_dashboards">Dashboards</string>
+    <string name="favorites_devices">Devices</string>
+    <string name="favorites_dashboard_list">The list of dashboards</string>
+    <string name="favorites_device_list">The list of devices</string>
+    <string name="favorites_pick_dashboard">A dashboard of the project</string>
+    <string name="favorites_pick_device">A device of the project</string>
+    <string name="favorites_already">Already a favorite</string>
+    <string name="favorites_search">Search</string>
+    <string name="favorites_list_failed">The list could not be read.</string>
+    <string name="favorites_list_empty">Nothing found.</string>
+    <string name="browser_open_outside">Browser</string>
+
+    <!-- Data volume, see docs/spec/connection.md, Data volume -->
+    <string name="data_volume_title">Data volume</string>
     <string name="data_volume_today">Today</string>
     <string name="data_volume_week">This week</string>
     <string name="data_volume_month">This month</string>

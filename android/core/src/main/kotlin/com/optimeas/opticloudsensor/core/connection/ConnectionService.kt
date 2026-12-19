@@ -165,6 +165,12 @@ class ConnectionService(
 
     fun setDashboard(dashboard: String?): Boolean = changeUnmanaged("dashboard") { it.copy(dashboard = dashboard) }
 
+    /**
+     * Applies a default dashboard that optiCLOUD has accepted for the shared attribute `dashboard`; the app changed it
+     * there (see `docs/spec/favorites.md`, Default dashboard). The setting stays managed.
+     */
+    fun dashboardAccepted(dashboard: String) = changeSettings { it.copy(dashboard = dashboard) }
+
     fun setSendMode(mode: SendMode) = changeSettings { it.copy(sendMode = mode) }
 
     /** The selection as the app reports it, for example `device,location`. */

@@ -94,6 +94,9 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
         sensors.follow(scope, it.settings, foreground)
     }
 
+    /** The favorites of the user (see `docs/spec/favorites.md`). */
+    val favorites = FavoritesModel(context, scope, { client }, connection, { settings.deviceChoice })
+
     /**
      * Changes the address of the web application. This switches transmission off, disconnects, signs the user out,
      * and forgets the device, because the device belongs to the old server (see `docs/spec/configuration.md`,
