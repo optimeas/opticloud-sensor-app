@@ -5,6 +5,7 @@ import android.os.Build
 import com.optimeas.opticloudsensor.BuildConfig
 import com.optimeas.opticloudsensor.ReleaseNotes
 import com.optimeas.opticloudsensor.StartScreen
+import com.optimeas.opticloudsensor.Tab
 import com.optimeas.opticloudsensor.connection.HiveMqConnector
 import com.optimeas.opticloudsensor.connection.NetworkMonitor
 import com.optimeas.opticloudsensor.core.TelemetryValue
@@ -15,10 +16,14 @@ import com.optimeas.opticloudsensor.core.api.OptiCloudClient
 import com.optimeas.opticloudsensor.core.api.ServerAddress
 import com.optimeas.opticloudsensor.core.api.TokenPair
 import com.optimeas.opticloudsensor.core.connection.ConnectionService
+import com.optimeas.opticloudsensor.core.connection.EventLog
+import com.optimeas.opticloudsensor.core.connection.FileLogStore
+import com.optimeas.opticloudsensor.core.connection.LogEntry
 import com.optimeas.opticloudsensor.core.connection.MqttEndpoint
 import com.optimeas.opticloudsensor.core.connection.TelemetryQueue
 import com.optimeas.opticloudsensor.sensors.PhoneSensors
 import com.optimeas.opticloudsensor.storage.SecretStore.Key
+import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,8 +32,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -64,6 +71,16 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
         if (_startScreen.value == null) settings.lastSeenVersion = BuildConfig.VERSION_NAME
     }
 
+    /** The tab the app opens with. */
+    var selectedTab: Tab
+        get() = Tab.entries.firstOrNull { it.name == settings.selectedTab } ?: Tab.LIVE
+        set(value) {
+            settings.selectedTab = value.name
+        }
+
+    /** The log of the diagnosis; it survives a restart of the app. */
+    val log = EventLog(FileLogStore(File(context.filesDir, "log.jsonl"))).also { it.add(LogEntry.Event.APP_STARTED) }
+
     private val network = NetworkMonitor(context)
 
     /** The app's own data volume, counted for MQTT and REST (see `docs/spec/connection.md`, Data volume). */
@@ -79,6 +96,12 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
     val deviceToken: String? get() = secrets.get(Key.DEVICE_TOKEN)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    init {
+        scope.launch {
+            foreground.drop(1).collect { log.add(if (it) LogEntry.Event.FOREGROUND else LogEntry.Event.BACKGROUND) }
+        }
+    }
 
     val queue = TelemetryQueue(SqliteQueueStore(context))
 
@@ -107,6 +130,7 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
             "model" to TelemetryValue.Text(Build.MODEL),
         ),
         traffic = dataVolume,
+        log = log,
     ).also {
         it.start()
         sensors.follow(scope, it.settings, foreground)

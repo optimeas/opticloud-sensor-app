@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -24,6 +25,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.lifecycleScope
 import com.optimeas.opticloudsensor.core.Favorites
+import com.optimeas.opticloudsensor.core.SendMode
+import com.optimeas.opticloudsensor.core.TelemetryValue
+import com.optimeas.opticloudsensor.core.connection.ConnectionState
 import kotlinx.coroutines.launch
 import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -36,8 +40,8 @@ import com.optimeas.opticloudsensor.signin.SignInViewModel
 import com.optimeas.opticloudsensor.storage.AppModel
 import kotlinx.coroutines.flow.MutableStateFlow
 
-/** The screens after sign-in. */
-private enum class Screen { HOME, SENSORS, DATA_VOLUME, NOTE, JOURNAL, FAVORITES, ADD_FAVORITE, PICK_DASHBOARD, BROWSER, ABOUT }
+/** The screens above the tabs. */
+private enum class Screen { SENSORS, DATA_VOLUME, NOTE, JOURNAL, ADD_FAVORITE, PICK_DASHBOARD, BROWSER, ABOUT }
 
 /** A page to show in the browser view, with the second session for it. */
 private data class BrowserTarget(val title: String, val url: String, val session: Map<String, String>?)
@@ -52,11 +56,22 @@ class MainActivity : ComponentActivity() {
     /** The notification is the status of transmission; without the permission Android hides it. */
     private val notificationRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
+    /** Sending without a connection would only fill the queue, so switching it on also connects. */
     private fun setTransmitting(on: Boolean) {
         if (on && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             notificationRequest.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         app.connection.setTransmitting(on)
+        val connected = app.connection.settings.value.connected && app.connection.state.value !is ConnectionState.Refused
+        if (on && !connected) app.connection.connect()
+    }
+
+    /** Lets the user choose an app that takes the text of the diagnosis. */
+    private fun share(report: String) {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+            .putExtra(Intent.EXTRA_SUBJECT, "optiCLOUD Sensor – " + getString(R.string.tab_diagnosis))
+            .putExtra(Intent.EXTRA_TEXT, report)
+        startActivity(Intent.createChooser(send, null))
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -98,7 +113,8 @@ class MainActivity : ComponentActivity() {
                 val dataVolume by app.dataVolume.summary.collectAsStateWithLifecycle()
                 val journal by app.journal.queue.status.collectAsStateWithLifecycle()
                 val favorites by app.favorites.state.collectAsStateWithLifecycle()
-                var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
+                var screen by rememberSaveable { mutableStateOf<Screen?>(null) }
+                var tab by rememberSaveable { mutableStateOf(app.selectedTab) }
                 var browser by remember { mutableStateOf<BrowserTarget?>(null) }
                 val request by requested.collectAsStateWithLifecycle()
                 LaunchedEffect(request) {
@@ -108,14 +124,18 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 val startScreen by app.startScreen.collectAsStateWithLifecycle()
-                val offered = app.sensors.offered
+                val offered = app.connection.offered
+                val live by app.connection.live.collectAsStateWithLifecycle()
                 when {
-                    startScreen != null -> StartScreens(startScreen!!, app::closeStartScreen)
-                    signInState.active || appState.device == null ->
-                        SignInFlow(signInState, appState.address.text, signIn, canLeave = appState.device != null)
-                    screen == Screen.ABOUT -> AboutScreens { screen = Screen.HOME }
-                    screen == Screen.DATA_VOLUME -> DataVolumeScreen(dataVolume) { screen = Screen.HOME }
-                    screen == Screen.NOTE -> NoteScreen(app.journal::save) { screen = Screen.HOME }
+                    startScreen != null -> StartScreens(startScreen!!) {
+                        app.closeStartScreen()
+                        if (appState.device == null) signIn.start()
+                    }
+                    signInState.active -> SignInFlow(signInState, appState.address.text, signIn)
+                    appState.device == null -> NoDeviceScreen(appState.signedIn, signIn::start)
+                    screen == Screen.ABOUT -> AboutScreens { screen = null }
+                    screen == Screen.DATA_VOLUME -> DataVolumeScreen(dataVolume) { screen = null }
+                    screen == Screen.NOTE -> NoteScreen(app.journal::save) { screen = null }
                     screen == Screen.JOURNAL -> JournalScreen(
                         journal,
                         remember(journal) { app.journal.queue.entries() },
@@ -130,12 +150,12 @@ class MainActivity : ComponentActivity() {
                             override fun deliver() = app.journal.deliver()
 
                             override fun back() {
-                                screen = Screen.HOME
+                                screen = null
                             }
                         },
                     )
                     screen == Screen.SENSORS -> SensorsScreen(
-                        SensorsState(settings, offered, permitted),
+                        SensorsState(settings, app.sensors.offered, permitted),
                         object : SensorsActions {
                             override fun setSelection(selected: Set<String>) {
                                 app.connection.setSelection(selected)
@@ -144,14 +164,14 @@ class MainActivity : ComponentActivity() {
                             override fun requestPermissions(items: Set<String>) = askFor(items)
 
                             override fun back() {
-                                screen = Screen.HOME
+                                screen = null
                             }
                         },
                     )
                     screen == Screen.BROWSER && browser != null -> browser!!.let { target ->
                         BrowserScreen(target.title, target.url, appState.address.text, target.session) {
                             browser = null
-                            screen = Screen.FAVORITES
+                            screen = null
                         }
                     }
                     screen == Screen.ADD_FAVORITE -> AddFavoriteScreen(
@@ -160,107 +180,141 @@ class MainActivity : ComponentActivity() {
                         dashboards = { search -> app.favorites.dashboards(search).map { Choice(it.id, it.title) } },
                         devices = { search -> app.favorites.devices(search).map { Choice(it.id, it.name) } },
                         add = app.favorites::add,
-                        back = { screen = Screen.FAVORITES },
+                        back = { screen = null },
                     )
                     screen == Screen.PICK_DASHBOARD -> PickScreen(
                         stringResource(R.string.favorites_choose_default),
                         { search -> app.favorites.dashboards(search).map { Choice(it.id, it.title) } },
-                        { screen = Screen.FAVORITES },
+                        { screen = null },
                     ) { app.favorites.setDefaultDashboard(it.id, it.title) }
                     // The page of the browser view is not kept when Android ends the app; its tab is shown again.
-                    else -> Tabs(favoritesTab = screen == Screen.FAVORITES || screen == Screen.BROWSER, select = { screen = if (it) Screen.FAVORITES else Screen.HOME }) { modifier ->
-                        if (screen == Screen.FAVORITES || screen == Screen.BROWSER) {
-                            LaunchedEffect(Unit) { app.favorites.refresh() }
-                            androidx.activity.compose.BackHandler { screen = Screen.HOME }
-                            FavoritesScreen(
-                                favorites,
-                                appState.address.text,
-                                object : FavoritesActions {
-                                    override fun refresh() = app.favorites.refresh()
+                    else -> Tabs(tab, select = {
+                        tab = it
+                        app.selectedTab = it
+                    }) { modifier ->
+                        BackHandler(enabled = tab != Tab.LIVE) { tab = Tab.LIVE }
+                        val missing = missingPermissions(settings, offered, permitted)
+                        when (tab) {
+                            Tab.LIVE -> LiveScreen(
+                                LiveScreenState(appState.device, connection, settings, live, queue, offered, missing, journal),
+                                object : LiveActions {
+                                    override fun setTransmitting(on: Boolean) = this@MainActivity.setTransmitting(on)
 
-                                    override fun open(title: String, path: String) {
-                                        val url = Favorites.url(appState.address.text, path) ?: return
-                                        if (!Favorites.isWebApplicationPage(path)) {
-                                            openInSystemBrowser(this@MainActivity, url)
-                                            return
-                                        }
-                                        lifecycleScope.launch {
-                                            val target = BrowserTarget(title, url, app.favorites.webSession())
-                                            // The user may have gone elsewhere while the session was requested.
-                                            if (screen == Screen.FAVORITES || screen == Screen.BROWSER) {
-                                                browser = target
-                                                screen = Screen.BROWSER
-                                            }
-                                        }
+                                    override fun requestPermissions(items: Set<String>) = askFor(items)
+
+                                    override fun newNote() {
+                                        screen = Screen.NOTE
                                     }
 
-                                    override fun add() {
-                                        screen = Screen.ADD_FAVORITE
+                                    override fun openJournal() {
+                                        screen = Screen.JOURNAL
                                     }
-
-                                    override fun remove(path: String) = app.favorites.remove(path)
-
-                                    override fun move(from: Int, to: Int) = app.favorites.move(from, to)
-
-                                    override fun chooseDefaultDashboard() {
-                                        screen = Screen.PICK_DASHBOARD
-                                    }
-
-                                    override fun setDefaultDashboard(id: String, title: String) =
-                                        app.favorites.setDefaultDashboard(id, title)
-
-                                    override fun removeDefaultDashboard() = app.favorites.removeDefaultDashboard()
                                 },
                                 modifier,
                             )
-                        } else {
-                            HomeScreen(
-                        HomeState(
-                            appState,
-                            connection,
-                            settings,
-                            queue,
-                            app.connection.reportedSensors(settings),
-                            missingPermissions(settings, offered, permitted),
-                            dataVolume,
-                            journal,
-                        ),
-                        object : HomeActions {
-                            override fun connect() = app.connection.connect()
+                            Tab.DIAGNOSIS -> {
+                                val log by app.log.entries.collectAsStateWithLifecycle()
+                                DiagnosisScreen(
+                                    DiagnosisState(appState, connection, settings, app.connection.reportedSensors(settings), queue, journal, log),
+                                    object : DiagnosisActions {
+                                        override fun sendTelemetry(key: String, value: TelemetryValue) =
+                                            app.connection.sendTestTelemetry(key, value)
 
-                            override fun disconnect() = app.connection.disconnect()
+                                        override fun sendAttribute(key: String, value: TelemetryValue) {
+                                            lifecycleScope.launch { app.connection.sendTestAttribute(key, value) }
+                                        }
 
-                            override fun setTransmitting(on: Boolean) = this@MainActivity.setTransmitting(on)
+                                        override fun resetDiscarded() = app.queue.resetDiscarded()
 
-                            override fun openSensors() {
-                                screen = Screen.SENSORS
+                                        override fun openJournal() {
+                                            screen = Screen.JOURNAL
+                                        }
+
+                                        override fun clearLog() = app.log.clear()
+
+                                        override fun share(report: String) = this@MainActivity.share(report)
+                                    },
+                                    modifier,
+                                )
                             }
+                            Tab.SETTINGS -> SettingsScreen(
+                                SettingsScreenState(appState, connection, settings, offered, missing, queue.count, dataVolume),
+                                object : SettingsActions {
+                                    override fun connect() = app.connection.connect()
 
-                            override fun openDataVolume() {
-                                app.dataVolume.refresh()
-                                screen = Screen.DATA_VOLUME
+                                    override fun disconnect() = app.connection.disconnect()
+
+                                    override fun setSendRate(seconds: Int) {
+                                        app.connection.setSendRate(seconds)
+                                    }
+
+                                    override fun setSendMode(mode: SendMode) = app.connection.setSendMode(mode)
+
+                                    override fun openSensors() {
+                                        screen = Screen.SENSORS
+                                    }
+
+                                    override fun requestPermissions(items: Set<String>) = askFor(items)
+
+                                    override fun openDataVolume() {
+                                        app.dataVolume.refresh()
+                                        screen = Screen.DATA_VOLUME
+                                    }
+
+                                    override fun chooseDevice() = signIn.start()
+
+                                    override fun signOut() = app.signOut()
+
+                                    override fun openAbout() {
+                                        screen = Screen.ABOUT
+                                    }
+                                },
+                                modifier,
+                            )
+                            Tab.FAVORITES -> {
+                                LaunchedEffect(Unit) { app.favorites.refresh() }
+                                FavoritesScreen(
+                                    favorites,
+                                    appState.address.text,
+                                    object : FavoritesActions {
+                                        override fun refresh() = app.favorites.refresh()
+
+                                        override fun open(title: String, path: String) {
+                                            val url = Favorites.url(appState.address.text, path) ?: return
+                                            if (!Favorites.isWebApplicationPage(path)) {
+                                                openInSystemBrowser(this@MainActivity, url)
+                                                return
+                                            }
+                                            lifecycleScope.launch {
+                                                val target = BrowserTarget(title, url, app.favorites.webSession())
+                                                // The user may have gone elsewhere while the session was requested.
+                                                if (tab == Tab.FAVORITES && (screen == null || screen == Screen.BROWSER)) {
+                                                    browser = target
+                                                    screen = Screen.BROWSER
+                                                }
+                                            }
+                                        }
+
+                                        override fun add() {
+                                            screen = Screen.ADD_FAVORITE
+                                        }
+
+                                        override fun remove(path: String) = app.favorites.remove(path)
+
+                                        override fun move(from: Int, to: Int) = app.favorites.move(from, to)
+
+                                        override fun chooseDefaultDashboard() {
+                                            screen = Screen.PICK_DASHBOARD
+                                        }
+
+                                        override fun setDefaultDashboard(id: String, title: String) =
+                                            app.favorites.setDefaultDashboard(id, title)
+
+                                        override fun removeDefaultDashboard() = app.favorites.removeDefaultDashboard()
+                                    },
+                                    modifier,
+                                )
                             }
-
-                            override fun newNote() {
-                                screen = Screen.NOTE
-                            }
-
-                            override fun openJournal() {
-                                screen = Screen.JOURNAL
-                            }
-
-                            override fun requestPermissions(items: Set<String>) = askFor(items)
-
-                            override fun chooseDevice() = signIn.start()
-
-                            override fun signOut() = app.signOut()
-
-                            override fun openAbout() {
-                                screen = Screen.ABOUT
-                            }
-                        },
-                        modifier,
-                    )
                         }
                     }
                 }

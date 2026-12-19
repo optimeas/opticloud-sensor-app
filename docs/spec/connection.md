@@ -108,6 +108,7 @@ The reason is also shown in the test area, with the time it occurred.
 
 - Transmission is switched on and off by the user. It is a setting and survives a restart.
 - Every sample goes through the [offline queue](offline-queue.md). The queue is delivered while the connection state is Connected; while it is not, samples wait there.
+- When the user switches transmission on in the app, the app also connects, because without a connection the samples would only fill the queue.
 - Disconnecting does not switch transmission off, and switching transmission off does not disconnect.
 - The test area works whenever the connection state is Connected, whether transmission is on or off.
 

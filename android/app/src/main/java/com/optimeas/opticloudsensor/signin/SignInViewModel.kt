@@ -68,7 +68,7 @@ data class SignInState(
  * until sign-in with the role is finished.
  */
 class SignInViewModel(private val app: AppModel) : ViewModel() {
-    private val _state = MutableStateFlow(SignInState(active = app.state.value.device == null))
+    private val _state = MutableStateFlow(SignInState(active = false))
     val state: StateFlow<SignInState> = _state.asStateFlow()
 
     private var email = ""
@@ -173,7 +173,7 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
         when {
             current is Step.Devices && projectCount > 1 -> step { loadProjects() }
             current is Step.Tenants || current is Step.Code -> go(Step.Credentials)
-            else -> _state.value = SignInState(active = app.state.value.device == null)
+            else -> _state.value = SignInState(active = false)
         }
     }
 

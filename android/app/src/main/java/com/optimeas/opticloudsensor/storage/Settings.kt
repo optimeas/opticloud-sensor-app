@@ -52,6 +52,11 @@ class Settings(context: Context) : SettingsStore {
         get() = preferences.getString(LAST_SEEN_VERSION, null)
         set(value) = preferences.edit { putString(LAST_SEEN_VERSION, value) }
 
+    /** The tab the user left, by its name. */
+    var selectedTab: String?
+        get() = preferences.getString(SELECTED_TAB, null)
+        set(value) = preferences.edit { putString(SELECTED_TAB, value) }
+
     override fun load(): DeviceSettings {
         val defaults = DeviceSettings()
         return DeviceSettings(
@@ -88,6 +93,7 @@ class Settings(context: Context) : SettingsStore {
         const val CONNECTED = "connected"
         const val TRANSMITTING = "transmitting"
         const val MANAGED = "managed"
+        const val SELECTED_TAB = "selectedTab"
         const val LAST_SEEN_VERSION = "lastSeenVersion"
     }
 }

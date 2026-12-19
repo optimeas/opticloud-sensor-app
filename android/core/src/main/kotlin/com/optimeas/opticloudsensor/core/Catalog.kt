@@ -5,16 +5,38 @@ enum class Kind { SAMPLED, AGGREGATED, EVENT }
 
 /**
  * The smallest unit the user can select. [valueKeys] are the keys of its values in a sample; an aggregated
- * item also sends each of them with `Min` and `Max`. [resolution] is null for values that are not numbers.
+ * item also sends each of them with `Min` and `Max`. [resolution] is null for values that are not numbers. [unit] is
+ * empty for a value without a unit that is written after it.
  */
-data class Item(val key: String, val valueKeys: List<String>, val resolution: Resolution?, val kind: Kind)
+data class Item(val key: String, val valueKeys: List<String>, val resolution: Resolution?, val kind: Kind, val unit: String = "")
 
 data class Group(val key: String, val items: List<Item>)
 
 /** The catalog of groups, items, keys, and resolutions (see `docs/spec/sensors.md`, Catalog). */
 object Catalog {
     private fun item(key: String, resolution: Int?, kind: Kind, vararg valueKeys: String) =
-        Item(key, if (valueKeys.isEmpty()) listOf(key) else valueKeys.toList(), resolution?.let(::Resolution), kind)
+        Item(key, if (valueKeys.isEmpty()) listOf(key) else valueKeys.toList(), resolution?.let(::Resolution), kind, units[key] ?: "")
+
+    private val units = mapOf(
+        "accel" to "m/s²",
+        "accelMagnitude" to "m/s²",
+        "gyro" to "rad/s",
+        "mag" to "µT",
+        "orientation" to "°",
+        "pressure" to "hPa",
+        "light" to "lx",
+        "position" to "°",
+        "altitude" to "m",
+        "speed" to "km/h",
+        "course" to "°",
+        "locationAccuracy" to "m",
+        "cellularSignal" to "dBm",
+        "soundLevel" to "dB",
+        "heartRate" to "1/min",
+        "bodyTemperature" to "°C",
+        "oxygenSaturation" to "%",
+        "respiratoryRate" to "1/min",
+    )
 
     private val S = Kind.SAMPLED
     private val A = Kind.AGGREGATED

@@ -57,10 +57,9 @@ import com.optimeas.opticloudsensor.core.api.Binding
 /** The flow of sign-in and device selection. [address] prefills the address field. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SignInFlow(state: SignInState, address: String, model: SignInViewModel, canLeave: Boolean) {
+fun SignInFlow(state: SignInState, address: String, model: SignInViewModel) {
     val step = state.step
-    val canGoBack = step !is Step.Credentials || canLeave
-    BackHandler(enabled = canGoBack && !state.busy) { model.back() }
+    BackHandler(enabled = !state.busy) { model.back() }
     val title = when (step) {
         Step.Credentials -> R.string.sign_in_title
         is Step.Tenants -> R.string.tenant_title
@@ -73,10 +72,8 @@ fun SignInFlow(state: SignInState, address: String, model: SignInViewModel, canL
             TopAppBar(
                 title = { Text(stringResource(title)) },
                 navigationIcon = {
-                    if (canGoBack) {
-                        IconButton(onClick = model::back, enabled = !state.busy) {
-                            Icon(BackArrow, contentDescription = stringResource(R.string.back))
-                        }
+                    IconButton(onClick = model::back, enabled = !state.busy) {
+                        Icon(BackArrow, contentDescription = stringResource(R.string.back))
                     }
                 },
             )
