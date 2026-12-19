@@ -3,6 +3,8 @@ package com.optimeas.opticloudsensor.storage
 import android.content.Context
 import android.os.Build
 import com.optimeas.opticloudsensor.BuildConfig
+import com.optimeas.opticloudsensor.ReleaseNotes
+import com.optimeas.opticloudsensor.StartScreen
 import com.optimeas.opticloudsensor.connection.HiveMqConnector
 import com.optimeas.opticloudsensor.connection.NetworkMonitor
 import com.optimeas.opticloudsensor.core.TelemetryValue
@@ -45,6 +47,17 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
     /** The random identifier of this installation; it binds devices to this phone. Lower case with hyphens. */
     val installationId: String = secrets.get(Key.INSTALLATION_ID)
         ?: UUID.randomUUID().toString().also { secrets.set(Key.INSTALLATION_ID, it) }
+
+    private val _startScreen = MutableStateFlow(
+        ReleaseNotes.startScreen(settings.lastSeenVersion, BuildConfig.VERSION_NAME, settings.deviceChoice != null),
+    )
+
+    /** The welcome or what is new, until the user closes it; null for none (see `docs/spec/whats-new.md`). */
+    val startScreen: StateFlow<StartScreen?> = _startScreen.asStateFlow()
+
+    init {
+        if (_startScreen.value == null) settings.lastSeenVersion = BuildConfig.VERSION_NAME
+    }
 
     private val network = NetworkMonitor(context)
 
@@ -111,6 +124,11 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
         settings.address = address
         client = createClient(address, null)
         _state.update { AppState(address, signedIn = false, device = null) }
+    }
+
+    fun closeStartScreen() {
+        settings.lastSeenVersion = BuildConfig.VERSION_NAME
+        _startScreen.value = null
     }
 
     /** Deletes the session tokens. The device, its token, and the settings stay. */

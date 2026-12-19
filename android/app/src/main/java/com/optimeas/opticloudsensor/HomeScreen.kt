@@ -78,6 +78,8 @@ interface HomeActions {
     fun chooseDevice()
 
     fun signOut()
+
+    fun openAbout()
 }
 
 /** What the phone is set up for, the connection, and transmission (see `docs/spec/connection.md`, States). */
@@ -115,6 +117,10 @@ fun HomeScreen(state: HomeState, actions: HomeActions, modifier: Modifier = Modi
                 Row(R.string.home_device, choice.device.name)
             }
             Row(R.string.home_session, stringResource(if (state.app.signedIn) R.string.home_signed_in else R.string.home_signed_out))
+            ListItem(
+                modifier = Modifier.clickable(onClick = actions::openAbout),
+                headlineContent = { Text(stringResource(R.string.about_title)) },
+            )
             Column(Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = { if (state.queue.count > 0) askDeviceChange = true else actions.chooseDevice() },

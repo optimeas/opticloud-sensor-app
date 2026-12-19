@@ -1,6 +1,6 @@
 # Welcome and what is new
 
-**Status: draft.** Implemented in the iOS app since 2026-10-27. The Android app follows.
+**Status: draft.** Implemented in the iOS app since 2026-10-27 and in the Android app since 2026-12-19.
 
 The app greets a new user with a welcome screen, and after an update it says what the new version brings. Both screens can be opened again later, together with the history of all versions.
 
@@ -45,7 +45,7 @@ The test vectors are in [vectors/whats-new-versions.json](vectors/whats-new-vers
 
 ## Content
 
-Each app keeps its own versions and texts, because the two apps are released separately. The history describes only what was released. It gives the build number when a version had more than one build.
+Each app keeps its own versions and texts, because the two apps are released separately. The history describes only what was released; before its first release, an app lists its first version without a date. It gives the build number when a version had more than one build.
 
 ## Open points
 

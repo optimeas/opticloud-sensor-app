@@ -37,7 +37,7 @@ import com.optimeas.opticloudsensor.storage.AppModel
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /** The screens after sign-in. */
-private enum class Screen { HOME, SENSORS, DATA_VOLUME, NOTE, JOURNAL, FAVORITES, ADD_FAVORITE, PICK_DASHBOARD, BROWSER }
+private enum class Screen { HOME, SENSORS, DATA_VOLUME, NOTE, JOURNAL, FAVORITES, ADD_FAVORITE, PICK_DASHBOARD, BROWSER, ABOUT }
 
 /** A page to show in the browser view, with the second session for it. */
 private data class BrowserTarget(val title: String, val url: String, val session: Map<String, String>?)
@@ -107,10 +107,13 @@ class MainActivity : ComponentActivity() {
                         requested.value = null
                     }
                 }
+                val startScreen by app.startScreen.collectAsStateWithLifecycle()
                 val offered = app.sensors.offered
                 when {
+                    startScreen != null -> StartScreens(startScreen!!, app::closeStartScreen)
                     signInState.active || appState.device == null ->
                         SignInFlow(signInState, appState.address.text, signIn, canLeave = appState.device != null)
+                    screen == Screen.ABOUT -> AboutScreens { screen = Screen.HOME }
                     screen == Screen.DATA_VOLUME -> DataVolumeScreen(dataVolume) { screen = Screen.HOME }
                     screen == Screen.NOTE -> NoteScreen(app.journal::save) { screen = Screen.HOME }
                     screen == Screen.JOURNAL -> JournalScreen(
@@ -251,6 +254,10 @@ class MainActivity : ComponentActivity() {
                             override fun chooseDevice() = signIn.start()
 
                             override fun signOut() = app.signOut()
+
+                            override fun openAbout() {
+                                screen = Screen.ABOUT
+                            }
                         },
                         modifier,
                     )
