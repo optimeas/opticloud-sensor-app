@@ -150,6 +150,9 @@ class ConnectionService(
         }
     }
 
+    /** Forgets the settings that optiCLOUD managed for the device before. Call it when another device is used. */
+    fun forgetManagedSettings() = changeSettings { it.forOtherDevice() }
+
     fun setTransmitting(on: Boolean) = changeSettings { it.copy(transmitting = on) }
 
     /** Changes a setting of the user. Returns false if optiCLOUD manages it. */

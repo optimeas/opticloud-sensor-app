@@ -22,6 +22,20 @@ data class DeviceSettings(
 ) {
     val selection: Selection get() = Selection.parse(sensors) ?: Selection.parse("")!!
 
+    /**
+     * The settings for another device: those that optiCLOUD managed for the device before go back to their defaults
+     * (see `docs/spec/configuration.md`, Signing out and changing the device). What the user set stays.
+     */
+    fun forOtherDevice(): DeviceSettings {
+        val defaults = DeviceSettings()
+        return copy(
+            sendRate = if ("sendRate" in managed) defaults.sendRate else sendRate,
+            sensors = if ("sensors" in managed) defaults.sensors else sensors,
+            dashboard = if ("dashboard" in managed) defaults.dashboard else dashboard,
+            managed = emptySet(),
+        )
+    }
+
     companion object {
         const val DEFAULT_SEND_RATE = 2
         const val DEFAULT_SENSORS = "device,location"

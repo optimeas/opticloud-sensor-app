@@ -355,4 +355,21 @@
     <string name="about_license">License</string>
     <string name="about_licenses">Open source licenses</string>
     <string name="about_open_source">optiCLOUD Sensor by optiMEAS is open source under the MIT license.</string>
+
+    <!-- Try optiCLOUD -->
+    <string name="trial_title">Try optiCLOUD</string>
+    <string name="trial_hint">No account yet? Create one with a tenant of your own. The app then sets up a device and a dashboard for you.</string>
+    <string name="trial_first_name">First name</string>
+    <string name="trial_last_name">Last name</string>
+    <string name="trial_explanation">optiCLOUD creates a tenant for you and sends you an e-mail to activate the account. There you set your password.</string>
+    <string name="trial_accept_privacy">I accept the privacy policy of optiMEAS.</string>
+    <string name="trial_privacy_policy">Privacy policy</string>
+    <string name="trial_create">Create account</string>
+    <string name="activation_title">Activate account</string>
+    <string name="activation_heading">Check your e-mail</string>
+    <string name="activation_text">We sent an e-mail to %1$s. Open the link in it and set your password. Then come back here and sign in.</string>
+    <string name="activation_no_email">No e-mail? Look in the spam folder. If the address is wrong, go back and correct it.</string>
+    <string name="error_account_exists">An account with this e-mail address already exists. Sign in with it.</string>
+    <string name="error_email_refused">The server did not accept the e-mail address.</string>
+    <string name="activation_wrong_address">Wrong address</string>
 </resources>

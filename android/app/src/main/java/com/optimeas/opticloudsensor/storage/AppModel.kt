@@ -2,6 +2,7 @@ package com.optimeas.opticloudsensor.storage
 
 import android.content.Context
 import android.os.Build
+import android.provider.Settings as SystemSettings
 import com.optimeas.opticloudsensor.BuildConfig
 import com.optimeas.opticloudsensor.ReleaseNotes
 import com.optimeas.opticloudsensor.StartScreen
@@ -13,6 +14,7 @@ import com.optimeas.opticloudsensor.core.api.BINDING_ATTRIBUTE
 import com.optimeas.opticloudsensor.core.api.CountingTransport
 import com.optimeas.opticloudsensor.core.api.UrlConnectionTransport
 import com.optimeas.opticloudsensor.core.api.OptiCloudClient
+import com.optimeas.opticloudsensor.core.api.PendingAccount
 import com.optimeas.opticloudsensor.core.api.ServerAddress
 import com.optimeas.opticloudsensor.core.api.TokenPair
 import com.optimeas.opticloudsensor.core.connection.ConnectionService
@@ -59,6 +61,13 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
     /** The random identifier of this installation; it binds devices to this phone. Lower case with hyphens. */
     val installationId: String = secrets.get(Key.INSTALLATION_ID)
         ?: UUID.randomUUID().toString().also { secrets.set(Key.INSTALLATION_ID, it) }
+
+    /** The name of the phone as the user set it in the system settings, else the model. */
+    val phoneName: String =
+        SystemSettings.Global.getString(context.contentResolver, SystemSettings.Global.DEVICE_NAME) ?: Build.MODEL
+
+    /** The account the app created, until its first sign-in (see `docs/spec/onboarding.md`). */
+    var pendingAccount: PendingAccount? by settings::pendingAccount
 
     private val _startScreen = MutableStateFlow(
         ReleaseNotes.startScreen(settings.lastSeenVersion, BuildConfig.VERSION_NAME, settings.deviceChoice != null),
@@ -155,6 +164,10 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
         _state.update { AppState(address, signedIn = false, device = null) }
     }
 
+    /** A client for creating an account. It does not touch the session of the app. */
+    fun registrationClient(address: ServerAddress) =
+        OptiCloudClient(address, transport = CountingTransport(UrlConnectionTransport(), dataVolume))
+
     fun closeStartScreen() {
         settings.lastSeenVersion = BuildConfig.VERSION_NAME
         _startScreen.value = null
@@ -171,7 +184,10 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
     fun setDevice(choice: DeviceChoice, token: String, shared: Map<String, JsonElement>?) {
         val deviceChanged = choice.device.id != settings.deviceChoice?.device?.id
         val tokenChanged = token != deviceToken
-        if (deviceChanged) queue.discardAll()
+        if (deviceChanged) {
+            queue.discardAll()
+            connection.forgetManagedSettings()
+        }
         secrets.set(Key.DEVICE_TOKEN, token)
         settings.deviceChoice = choice
         _state.update { it.copy(device = choice) }
@@ -186,6 +202,7 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
 
     private fun forgetDevice() {
         queue.discardAll()
+        connection.forgetManagedSettings()
         secrets.set(Key.DEVICE_TOKEN, null)
         settings.deviceChoice = null
     }

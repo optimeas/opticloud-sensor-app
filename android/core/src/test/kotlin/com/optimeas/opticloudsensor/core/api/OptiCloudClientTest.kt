@@ -186,6 +186,68 @@ class OptiCloudClientTest {
     }
 
     @Test
+    fun registrationSendsTheTrimmedInputWithoutASession() = runTest {
+        val transport = FakeTransport()
+        transport.on("POST", "/api/noauth/registration") { ok("{}") }
+        val account = NewAccount.of(" Anna@Example.com ", " Anna ", " Muster")!!
+        OptiCloudClient(address, transport = transport, nowMillis = { now }).register(account)
+        val request = transport.requests.single()
+        assertEquals("""{"email":"anna@example.com","firstName":"Anna","lastName":"Muster"}""", request.json().toString())
+        assertNull(request.headers["X-Authorization"])
+        assertEquals(PendingAccount("anna@example.com", "Anna"), account.pending)
+    }
+
+    @Test
+    fun registrationTellsAnExistingAccountFromARefusedAddress() = runTest {
+        val transport = FakeTransport()
+        val client = OptiCloudClient(address, transport = transport, nowMillis = { now })
+        val account = NewAccount.of("anna@example.com", "Anna", "Muster")!!
+        transport.on("POST", "/api/noauth/registration") {
+            HttpResponse(400, """{"status":400,"message":"User with specified email already exists!","errorCode":31}""".toByteArray())
+        }
+        assertFailsWith<OptiCloudException.AccountExists> { client.register(account) }
+        transport.on("POST", "/api/noauth/registration") { error(400, 31) }
+        assertFailsWith<OptiCloudException.RegistrationRefused> { client.register(account) }
+        transport.on("POST", "/api/noauth/registration") { HttpResponse(503, ByteArray(0)) }
+        assertEquals(503, assertFailsWith<OptiCloudException.Api> { client.register(account) }.status)
+    }
+
+    @Test
+    fun newAccountNeedsAnAddressAndBothNames() {
+        assertNull(NewAccount.of("anna", "Anna", "Muster"))
+        assertNull(NewAccount.of("@example.com", "Anna", "Muster"))
+        assertNull(NewAccount.of("anna@", "Anna", "Muster"))
+        assertNull(NewAccount.of("anna@example.com", " ", "Muster"))
+        assertNull(NewAccount.of("anna@example.com", "Anna", ""))
+        val pending = PendingAccount("anna@example.com", "Anna")
+        assertTrue(pending.isFor(" Anna@example.com"))
+        assertTrue(!pending.isFor("ben@example.com"))
+        assertEquals("Pixel 9 Anna", pending.deviceName("Pixel 9"))
+    }
+
+    @Test
+    fun firstDeviceTriesOtherNames() = runTest {
+        val transport = FakeTransport()
+        val client = OptiCloudClient(address, fresh, transport, { now })
+        fun names() = transport.requests.map { it.json().getValue("name").jsonPrimitive.content }
+        transport.on("POST", "/api/devices") {
+            if (transport.requests.size < 3) error(400, 31) else ok("""{"id":{"id":"d1"},"name":"Phone Anna 3","type":"x"}""")
+        }
+        assertEquals("d1", client.createFirstDevice("Phone Anna").id)
+        assertEquals(listOf("Phone Anna", "Phone Anna 2", "Phone Anna 3"), names())
+
+        transport.requests.clear()
+        transport.on("POST", "/api/devices") { error(400, 31) }
+        assertFailsWith<OptiCloudException.Api> { client.createFirstDevice("Phone Anna") }
+        assertEquals(listOf("Phone Anna", "Phone Anna 2", "Phone Anna 3", "Phone Anna 4", "Phone Anna 5"), names())
+
+        transport.requests.clear()
+        transport.on("POST", "/api/devices") { error(403, 14) }
+        assertFailsWith<OptiCloudException.Api> { client.createFirstDevice("Phone Anna") }
+        assertEquals(1, names().size)
+    }
+
+    @Test
     fun errorWithoutBody() = runTest {
         val transport = FakeTransport()
         transport.on("GET", "/api/projects/enabled") { HttpResponse(502, ByteArray(0)) }

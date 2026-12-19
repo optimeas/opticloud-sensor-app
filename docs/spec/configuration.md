@@ -40,8 +40,8 @@ The password of the user is never stored.
 ## Signing out and changing the device
 
 - Signing out deletes the session tokens. The device, its token, and all settings stay, and transmission goes on.
-- Picking another device replaces the device token. The settings stay; shared attributes of the new device apply from the next connect.
-- Changing the address of the web application signs the user out and forgets the device, because the device belongs to the old server. The app switches transmission off and disconnects before.
+- Picking another device replaces the device token. The app forgets the settings that optiCLOUD managed for the device before (`sendRate`, `sensors`, `dashboard`): they go back to their defaults and are no longer locked. The settings of the user stay. Then the shared attributes of the new device apply (see [onboarding.md](onboarding.md#dashboard-from-the-template)). Decided on 2026-12-19; the Android app does it, the iOS app does not yet.
+- Changing the address of the web application signs the user out and forgets the device and the settings that optiCLOUD managed for it, because the device belongs to the old server. The app switches transmission off and disconnects before.
 
 ## Support option
 

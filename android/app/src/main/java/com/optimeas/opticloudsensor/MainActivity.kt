@@ -131,7 +131,7 @@ class MainActivity : ComponentActivity() {
                         app.closeStartScreen()
                         if (appState.device == null) signIn.start()
                     }
-                    signInState.active -> SignInFlow(signInState, appState.address.text, signIn)
+                    signInState.active -> SignInFlow(signInState, app.phoneName, signIn)
                     appState.device == null -> NoDeviceScreen(appState.signedIn, signIn::start)
                     screen == Screen.ABOUT -> AboutScreens { screen = null }
                     screen == Screen.DATA_VOLUME -> DataVolumeScreen(dataVolume) { screen = null }

@@ -1,6 +1,6 @@
 # Favorites
 
-**Status: draft.** The interfaces were read from the optiCLOUD source on 2026-10-27. The Android app was tested against an optiCLOUD server on 2026-12-19: pages open signed in, the favorites from optiCLOUD are listed and open, favorites on the phone are added from the lists, and the default dashboard is set and removed on the phone. A default dashboard that optiCLOUD manages is shown and opens. Not yet tested: changing it from the app.
+**Status: draft.** The interfaces were read from the optiCLOUD source on 2026-10-27. The Android app was tested against an optiCLOUD server on 2026-12-19: pages open signed in, the favorites from optiCLOUD are listed and open, favorites on the phone are added from the lists, and the default dashboard is set and removed on the phone. A default dashboard that optiCLOUD manages is shown and opens; changed from the app with a tenant administrator, optiCLOUD accepted it and reported the change over MQTT.
 
 The tab Favorites lists pages of the optiCLOUD web application. A tap opens the page in a browser view of the app, already signed in with the user's account, so that it shows exactly this page (see [Opening a page](#opening-a-page)).
 
@@ -75,6 +75,5 @@ The web application works in the tenant and the project of the session. A device
 
 ## Open points
 
-1. Test against an optiCLOUD server, with a tenant administrator and with a tenant user: the favorites from optiCLOUD with both roles, and changing the default dashboard that optiCLOUD manages.
+1. Test against an optiCLOUD server, with a tenant administrator and with a tenant user: the favorites from optiCLOUD and changing the default dashboard that optiCLOUD manages. The Android app passed both with a tenant administrator on 2026-12-19; a tenant user is still to be tested.
 2. optiMEAS is asked for a supported way to open a page of the web application signed in, for example a one-time code that the app gets through the REST interface and that the web application exchanges for a session before it opens a return address. The apps then switch to it.
-3. Picking another device: when the device before had the attribute `dashboard` and the new one has not, the setting keeps its last value (see [messages.md](messages.md#changes-of-shared-attributes)), so the dashboard of the device before stays the default dashboard. Decide whether the app forgets the values that optiCLOUD managed when the user picks another device; the same holds for `sendRate` and `sensors`.

@@ -9,6 +9,7 @@ import com.optimeas.opticloudsensor.core.api.Binding
 import com.optimeas.opticloudsensor.core.api.Device
 import com.optimeas.opticloudsensor.core.api.DeviceCredentials
 import com.optimeas.opticloudsensor.core.api.LoginResult
+import com.optimeas.opticloudsensor.core.api.NewAccount
 import com.optimeas.opticloudsensor.core.api.OptiCloudException
 import com.optimeas.opticloudsensor.core.api.Project
 import com.optimeas.opticloudsensor.core.api.Role
@@ -41,6 +42,12 @@ data class DeviceRow(val device: Device, val binding: Binding)
 sealed interface Step {
     data object Credentials : Step
 
+    /** "Try optiCLOUD": creating an account (see `docs/spec/onboarding.md`). */
+    data object Register : Step
+
+    /** The note to activate the account from the e-mail. */
+    data class Activation(val email: String) : Step
+
     data class Tenants(val roles: List<Role>) : Step
 
     data class Code(val role: Role, val twoFactorToken: String, val email: String) : Step
@@ -51,10 +58,14 @@ sealed interface Step {
     data class Devices(val rows: List<DeviceRow>, val search: String = "") : Step
 }
 
+/** The input of the sign-in and of creating an account, kept while the user goes between the two. */
+data class AccountForm(val address: String, val email: String = "", val firstName: String = "", val lastName: String = "")
+
 data class SignInState(
     /** Whether the flow is shown. It ends when a device is chosen or the user leaves it. */
     val active: Boolean = false,
     val step: Step = Step.Credentials,
+    val form: AccountForm = AccountForm(""),
     val busy: Boolean = false,
     val message: UserMessage? = null,
     /** A device bound to another phone that the user wants to take over; asks for confirmation. */
@@ -81,11 +92,42 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
 
     /** Starts the flow: at the projects when the user is still signed in, otherwise at the credentials. */
     fun start() {
-        _state.value = SignInState(active = true)
+        val pending = app.pendingAccount
+        val form = AccountForm(app.state.value.address.text, pending?.email.orEmpty(), pending?.firstName.orEmpty())
+        _state.value = SignInState(active = true, form = form)
         if (client.isSignedIn) step { loadProjects() }
     }
 
+    /** Opens "Try optiCLOUD" with what the user has entered for the sign-in. */
+    fun tryOptiCloud(addressText: String, email: String) {
+        _state.update { it.copy(form = it.form.copy(address = addressText, email = email)) }
+        go(Step.Register)
+    }
+
+    /** Creates the account. The next step tells the user to activate it from the e-mail. */
+    fun register(form: AccountForm) {
+        _state.update { it.copy(form = form) }
+        step {
+            val address = ServerAddress.parse(form.address)?.takeIf(Trial::isOffered) ?: run {
+                show(UserMessage(R.string.error_address))
+                return@step
+            }
+            val account = NewAccount.of(form.email, form.firstName, form.lastName) ?: run {
+                show(UserMessage(R.string.error_email_refused))
+                return@step
+            }
+            app.registrationClient(address).register(account)
+            app.pendingAccount = account.pending
+            _state.update { it.copy(form = form.copy(email = account.email)) }
+            go(Step.Activation(account.email))
+        }
+    }
+
+    /** To the sign-in, with the e-mail address of the new account filled in. */
+    fun signInAfterRegistration() = go(Step.Credentials)
+
     fun signIn(addressText: String, email: String, password: String) = step {
+        _state.update { it.copy(form = it.form.copy(address = addressText, email = email)) }
         val address = ServerAddress.parse(addressText) ?: run {
             show(UserMessage(R.string.error_address))
             return@step
@@ -139,7 +181,11 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
     fun cancelTakeOver() = _state.update { it.copy(takeOverCandidate = null) }
 
     fun createDevice(name: String, withDashboard: Boolean) = step {
-        val device = client.createDevice(name.trim())
+        setUpDevice(client.createDevice(name.trim()), withDashboard)
+    }
+
+    /** Binds a new device, creates its dashboard, and ends the flow with it. */
+    private suspend fun setUpDevice(device: Device, withDashboard: Boolean) {
         bind(device.id)
         if (withDashboard && !createDashboard(device)) {
             _state.update { it.copy(deviceWithoutDashboard = device) }
@@ -172,6 +218,8 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
         val current = _state.value.step
         when {
             current is Step.Devices && projectCount > 1 -> step { loadProjects() }
+            current is Step.Register -> go(Step.Credentials)
+            current is Step.Activation -> go(Step.Register)
             current is Step.Tenants || current is Step.Code -> go(Step.Credentials)
             else -> _state.value = SignInState(active = false)
         }
@@ -198,18 +246,42 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
         projectCount = flattened.size
         when (flattened.size) {
             0 -> show(UserMessage(R.string.error_permission_projects))
-            1 -> enterProject(flattened.single().first)
+            1 -> enterProject(flattened.single().first, setUp = true)
             else -> go(Step.Projects(flattened, client.claims?.projectId))
         }
     }
 
-    private suspend fun enterProject(chosen: Project) {
+    private suspend fun enterProject(chosen: Project, setUp: Boolean = false) {
         if (chosen.id != client.claims?.projectId) client.selectProject(chosen.id)
         project = Named(chosen.id, chosen.name)
-        loadDevices("")
+        if (!setUp || !setUpNewAccount()) loadDevices("")
     }
 
-    private suspend fun loadDevices(search: String) {
+    /**
+     * Sets up the tenant after the first sign-in of an account the app created: a device, bound to this phone, with a
+     * dashboard (see `docs/spec/onboarding.md`, Automatic setup). Returns false when this is not such a sign-in.
+     */
+    private suspend fun setUpNewAccount(): Boolean {
+        val pending = app.pendingAccount?.takeIf { it.isFor(email) } ?: return false
+        // The setup is tried once only.
+        app.pendingAccount = null
+        val rows = deviceRows("")
+        if (rows.isNotEmpty()) return false
+        try {
+            setUpDevice(client.createFirstDevice(pending.deviceName(app.phoneName)), withDashboard = true)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // The device selection shows the error, as after a normal sign-in. It lists a device that was created.
+            go(Step.Devices(runCatching { deviceRows("") }.getOrDefault(rows)))
+            throw e
+        }
+        return true
+    }
+
+    private suspend fun loadDevices(search: String) = go(Step.Devices(deviceRows(search), search))
+
+    private suspend fun deviceRows(search: String): List<DeviceRow> {
         val claims = client.claims ?: throw OptiCloudException.NotSignedIn()
         val projectId = claims.projectId ?: throw OptiCloudException.UnexpectedAnswer()
         val devices = client.devices(projectId, search.trim()).filter { it.isSensorAppDevice }
@@ -218,7 +290,7 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
                 async { DeviceRow(device, Binding.of(client.sharedAttributes(device.id), app.installationId)) }
             }.awaitAll()
         }
-        go(Step.Devices(rows.sortedBy { it.device.name.lowercase() }, search))
+        return rows.sortedBy { it.device.name.lowercase() }
     }
 
     private suspend fun bind(deviceId: String) {
@@ -287,6 +359,8 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
     private fun messageFor(e: Exception): UserMessage = when (e) {
         is SSLException -> UserMessage(R.string.error_certificate, e.message)
         is IOException -> UserMessage(R.string.error_network, e.message)
+        is OptiCloudException.AccountExists -> UserMessage(R.string.error_account_exists)
+        is OptiCloudException.RegistrationRefused -> UserMessage(R.string.error_email_refused, e.serverMessage)
         is OptiCloudException.NotSignedIn -> sessionExpired(null)
         is OptiCloudException.UnexpectedAnswer -> UserMessage(R.string.error_unexpected, e.detail)
         is OptiCloudException.Api -> {

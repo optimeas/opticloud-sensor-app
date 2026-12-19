@@ -23,6 +23,12 @@ sealed class OptiCloudException(message: String) : Exception(message) {
      */
     class UnexpectedAnswer(val detail: String? = null) : OptiCloudException("unexpected answer" + (detail?.let { ": $it" } ?: ""))
 
+    /** An account with the e-mail address of the registration exists. */
+    class AccountExists(val serverMessage: String?) : OptiCloudException("account exists")
+
+    /** The server did not accept the input of the registration, usually the e-mail address. */
+    class RegistrationRefused(val serverMessage: String?) : OptiCloudException("registration refused: $serverMessage")
+
     /** The request needs a signed-in user. */
     class NotSignedIn : OptiCloudException("not signed in")
 
@@ -78,6 +84,23 @@ class OptiCloudClient(
         // An unknown e-mail address is answered with status 400 and no errorCode.
         if (e.status != 400 || e.errorCode != null) throw e
         throw OptiCloudException.Api(e.status, OptiCloudException.Code.SIGN_IN_FAILED, e.serverMessage, e.path)
+    }
+
+    /**
+     * Creates a tenant and a user in it, who gets an e-mail to activate the account (see `docs/spec/onboarding.md`,
+     * Creating an account). Needs no sign-in.
+     */
+    suspend fun register(account: NewAccount) {
+        try {
+            send<Unit>(
+                "POST", "/api/noauth/registration", null,
+                body = obj("email" to account.email, "firstName" to account.firstName, "lastName" to account.lastName),
+            )
+        } catch (e: OptiCloudException.Api) {
+            if (e.status != 400) throw e
+            if (e.serverMessage.orEmpty().contains("exist", ignoreCase = true)) throw OptiCloudException.AccountExists(e.serverMessage)
+            throw OptiCloudException.RegistrationRefused(e.serverMessage)
+        }
     }
 
     /** Signs in with a role. If the server requires a code, confirm it with [verify]. */
@@ -151,6 +174,22 @@ class OptiCloudClient(
     /** Creates a device of the app in the project of the session. */
     suspend fun createDevice(name: String): Device =
         authorized("POST", "/api/devices", Device.serializer(), body = obj("name" to name, "type" to DEVICE_TYPE))
+
+    /**
+     * Creates the first device of a new account, named [name]. If the server refuses the name as invalid, the app
+     * tries it with " 2" to " 5" appended (see `docs/spec/onboarding.md`, Automatic setup).
+     */
+    suspend fun createFirstDevice(name: String): Device {
+        var number = 1
+        while (true) {
+            try {
+                return createDevice(if (number == 1) name else "$name $number")
+            } catch (e: OptiCloudException.Api) {
+                if (e.errorCode != OptiCloudException.Code.INVALID_REQUEST || number == 5) throw e
+                number++
+            }
+        }
+    }
 
     suspend fun credentials(deviceId: String): DeviceCredentials =
         authorized("GET", "/api/device/$deviceId/credentials", DeviceCredentials.serializer())

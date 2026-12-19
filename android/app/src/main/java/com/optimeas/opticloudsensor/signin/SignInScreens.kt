@@ -1,7 +1,6 @@
 package com.optimeas.opticloudsensor.signin
 
-import android.os.Build
-import android.provider.Settings
+import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,11 +14,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -27,6 +29,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -39,29 +42,36 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.optimeas.opticloudsensor.R
 import com.optimeas.opticloudsensor.core.api.Binding
+import com.optimeas.opticloudsensor.core.api.NewAccount
+import com.optimeas.opticloudsensor.core.api.ServerAddress
 
-/** The flow of sign-in and device selection. [address] prefills the address field. */
+/** The flow of sign-in and device selection. [phoneName] is proposed as the name of a new device. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SignInFlow(state: SignInState, address: String, model: SignInViewModel) {
+fun SignInFlow(state: SignInState, phoneName: String, model: SignInViewModel) {
     val step = state.step
     BackHandler(enabled = !state.busy) { model.back() }
     val title = when (step) {
         Step.Credentials -> R.string.sign_in_title
+        Step.Register -> R.string.trial_title
+        is Step.Activation -> R.string.activation_title
         is Step.Tenants -> R.string.tenant_title
         is Step.Code -> R.string.code_title
         is Step.Projects -> R.string.project_title
@@ -83,11 +93,13 @@ fun SignInFlow(state: SignInState, address: String, model: SignInViewModel) {
             if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth()) else Spacer(Modifier.padding(top = 4.dp))
             state.message?.let { Message(it) }
             when (step) {
-                Step.Credentials -> CredentialsStep(address, state.busy, model)
+                Step.Credentials -> CredentialsStep(state.form, state.busy, model)
+                Step.Register -> RegisterStep(state.form, state.busy, model)
+                is Step.Activation -> ActivationStep(step, model)
                 is Step.Tenants -> TenantStep(step, state.busy, model)
                 is Step.Code -> CodeStep(step, state.busy, model)
                 is Step.Projects -> ProjectStep(step, state.busy, model)
-                is Step.Devices -> DeviceStep(step, state.busy, model)
+                is Step.Devices -> DeviceStep(step, phoneName, state.busy, model)
             }
         }
     }
@@ -125,14 +137,14 @@ private fun Message(message: UserMessage) {
 }
 
 @Composable
-private fun CredentialsStep(initialAddress: String, busy: Boolean, model: SignInViewModel) {
-    var address by rememberSaveable { mutableStateOf(initialAddress) }
-    var email by rememberSaveable { mutableStateOf("") }
+private fun CredentialsStep(form: AccountForm, busy: Boolean, model: SignInViewModel) {
+    var address by rememberSaveable { mutableStateOf(form.address) }
+    var email by rememberSaveable { mutableStateOf(form.email) }
     // The password is not saved across process death.
     var password by androidx.compose.runtime.remember { mutableStateOf("") }
     val canSubmit = !busy && address.isNotBlank() && email.isNotBlank() && password.isNotEmpty()
     val submit = { if (canSubmit) model.signIn(address, email, password) }
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         OutlinedTextField(
             value = address,
             onValueChange = { address = it },
@@ -162,6 +174,90 @@ private fun CredentialsStep(initialAddress: String, busy: Boolean, model: SignIn
         Button(onClick = submit, enabled = canSubmit, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.sign_in_button))
         }
+        if (ServerAddress.parse(address)?.let(Trial::isOffered) == true) {
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            OutlinedButton(onClick = { model.tryOptiCloud(address, email) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.trial_title))
+            }
+            Hint(R.string.trial_hint)
+        }
+    }
+}
+
+@Composable
+private fun Hint(@StringRes text: Int) =
+    Text(stringResource(text), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+
+/** "Try optiCLOUD": creates an account with a tenant of its own (see `docs/spec/onboarding.md`, Creating an account). */
+@Composable
+private fun RegisterStep(form: AccountForm, busy: Boolean, model: SignInViewModel) {
+    val uriHandler = LocalUriHandler.current
+    val language = LocalConfiguration.current.locales[0].language
+    var email by rememberSaveable { mutableStateOf(form.email) }
+    var firstName by rememberSaveable { mutableStateOf(form.firstName) }
+    var lastName by rememberSaveable { mutableStateOf(form.lastName) }
+    var accepted by rememberSaveable { mutableStateOf(false) }
+    val canSubmit = !busy && accepted && NewAccount.of(email, firstName, lastName) != null
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedTextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text(stringResource(R.string.sign_in_email)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next, autoCorrectEnabled = false),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedTextField(
+            value = firstName,
+            onValueChange = { firstName = it },
+            label = { Text(stringResource(R.string.trial_first_name)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedTextField(
+            value = lastName,
+            onValueChange = { lastName = it },
+            label = { Text(stringResource(R.string.trial_last_name)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Hint(R.string.trial_explanation)
+        Row(
+            Modifier.fillMaxWidth().toggleable(value = accepted, role = Role.Checkbox, onValueChange = { accepted = it }).padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Checkbox(checked = accepted, onCheckedChange = null)
+            Text(stringResource(R.string.trial_accept_privacy))
+        }
+        TextButton(onClick = { uriHandler.openUri(privacyPolicyUrl(language)) }) { Text(stringResource(R.string.trial_privacy_policy)) }
+        Button(
+            onClick = { model.register(form.copy(email = email, firstName = firstName, lastName = lastName)) },
+            enabled = canSubmit,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.trial_create))
+        }
+    }
+}
+
+/** The privacy policy of optiMEAS, in German or in English. */
+private fun privacyPolicyUrl(language: String) =
+    if (language == "de") "https://www.optimeas.ch/datenschutz/" else "https://www.optimeas.ch/en/datenschutz/"
+
+/** After creating an account: the user activates it from the e-mail and comes back to sign in. */
+@Composable
+private fun ActivationStep(step: Step.Activation, model: SignInViewModel) {
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(stringResource(R.string.activation_heading), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.activation_text, step.email))
+        Button(onClick = model::signInAfterRegistration, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.sign_in_button))
+        }
+        Hint(R.string.activation_no_email)
+        TextButton(onClick = model::back) { Text(stringResource(R.string.activation_wrong_address)) }
     }
 }
 
@@ -222,14 +318,10 @@ private fun ProjectStep(step: Step.Projects, busy: Boolean, model: SignInViewMod
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DeviceStep(step: Step.Devices, busy: Boolean, model: SignInViewModel) {
-    val context = LocalContext.current
+private fun DeviceStep(step: Step.Devices, phoneName: String, busy: Boolean, model: SignInViewModel) {
     var search by rememberSaveable { mutableStateOf(step.search) }
     var withDashboard by rememberSaveable { mutableStateOf(true) }
-    var name by rememberSaveable {
-        // The name of the phone as the user set it in the system settings, else the model.
-        mutableStateOf(Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME) ?: Build.MODEL)
-    }
+    var name by rememberSaveable { mutableStateOf(phoneName) }
     PullToRefreshBox(isRefreshing = busy, onRefresh = model::refreshDevices) {
         LazyColumn(Modifier.fillMaxSize()) {
             item {
