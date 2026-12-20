@@ -11,7 +11,7 @@ keywords:
   - ajustes rápidos
   - permisos
 last_update:
-  date: 2026-12-19
+  date: 2026-12-20
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -48,6 +48,7 @@ En **Ajustes → Envío → Sensores**, la app muestra solo los sensores que tie
 | `activityType` | No existe en Android |
 | `steps` | Solo desde la primera medianoche que la app ha pasado midiendo los pasos sin pausa. Después de reiniciar el teléfono, esto empieza de nuevo. |
 | `altitude` | Solo desde Android 14 |
+| `speed`, `course` | Solo si la posición tiene una precisión de 20 m o mejor |
 
 Los valores de los grupos movimiento, entorno, actividad y sonido dependen además de los sensores que lleva el teléfono. También en Android la app mide el nivel sonoro solo mientras está abierta.
 

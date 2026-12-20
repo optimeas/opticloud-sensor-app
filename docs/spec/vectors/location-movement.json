@@ -1,0 +1,10 @@
+{
+  "description": "Whether speed and course of a position fix are sent. Input: accuracy, the horizontal accuracy of the fix in meters, not rounded; null means the fix has none. Expected: sent, false means speed and course are left out. See sensors.md, Speed and course.",
+  "cases": [
+    { "name": "good fix", "accuracy": 4, "sent": true },
+    { "name": "at the limit", "accuracy": 20, "sent": true },
+    { "name": "just above the limit, rounds to 20", "accuracy": 20.4, "sent": false },
+    { "name": "position from radio networks", "accuracy": 150, "sent": false },
+    { "name": "no accuracy", "accuracy": null, "sent": false }
+  ]
+}

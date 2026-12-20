@@ -336,6 +336,7 @@
     <string name="change_new">Nouveau</string>
     <string name="change_improved">Amélioré</string>
     <string name="change_fixed">Corrigé</string>
+    <string name="change_1_0_1_speed">Plus de vitesse ni de cap erronés à l’arrêt : les deux ne sont envoyés que si la position est précise à 20 m ou mieux.</string>
     <string name="change_1_0_0_sign_in">Connexion à optiCLOUD et choix de l’appareil de ce téléphone.</string>
     <string name="change_1_0_0_trial">Essayer optiCLOUD sans compte : l’app en crée un avec votre propre Tenant et configure un appareil et un Dashboard.</string>
     <string name="change_1_0_0_sensors">Capteurs de mouvement, d’environnement, de position, d’activité, de l’appareil et de son, et un signal de test.</string>

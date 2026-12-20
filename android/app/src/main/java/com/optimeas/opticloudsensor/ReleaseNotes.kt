@@ -39,6 +39,11 @@ object ReleaseNotes {
 
     val all = listOf(
         Release(
+            version = "1.0.1",
+            date = LocalDate.of(2026, 12, 20),
+            changes = listOf(Change(Change.Kind.FIXED, R.string.change_1_0_1_speed)),
+        ),
+        Release(
             version = "1.0.0",
             date = LocalDate.of(2026, 12, 19),
             changes = listOfNotNull(

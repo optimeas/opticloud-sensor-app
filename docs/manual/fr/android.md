@@ -11,7 +11,7 @@ keywords:
   - réglages rapides
   - autorisations
 last_update:
-  date: 2026-12-19
+  date: 2026-12-20
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -48,6 +48,7 @@ Sous **Paramètres → Envoi → Capteurs**, l’app n’affiche que les capteur
 | `activityType` | N’existe pas sur Android |
 | `steps` | Seulement à partir du premier minuit que l’app a passé en mesurant les pas sans interruption. Après un redémarrage du téléphone, cela recommence. |
 | `altitude` | Seulement à partir d’Android 14 |
+| `speed`, `course` | Seulement si la position est précise à 20 m ou mieux |
 
 Les valeurs des groupes mouvement, environnement, activité et son dépendent aussi des capteurs intégrés au téléphone. Sur Android aussi, l’app ne mesure le niveau sonore que lorsqu’elle est ouverte.
 

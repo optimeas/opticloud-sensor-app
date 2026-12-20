@@ -11,7 +11,7 @@ keywords:
   - Quick Settings
   - permissions
 last_update:
-  date: 2026-12-19
+  date: 2026-12-20
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -48,6 +48,7 @@ Under **Settings → Transmission → Sensors**, the app shows only the sensors 
 | `activityType` | Not available on Android |
 | `steps` | Only from the first midnight across which the app measured the steps without a gap. After a restart of the phone, this begins again. |
 | `altitude` | Only from Android 14 on |
+| `speed`, `course` | Only when the position is accurate to 20 m or better |
 
 The values of the groups motion, environment, activity, and sound also depend on the sensors built into the phone. On Android, too, the app measures the sound level only while it is open.
 

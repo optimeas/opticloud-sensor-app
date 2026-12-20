@@ -10,6 +10,7 @@ import android.location.LocationRequest
 import android.location.altitude.AltitudeConverter
 import android.os.Build
 import android.os.SystemClock
+import com.optimeas.opticloudsensor.core.LocationMovement
 import com.optimeas.opticloudsensor.core.Readings
 import com.optimeas.opticloudsensor.core.TelemetryValue
 import java.util.concurrent.Executors
@@ -57,9 +58,11 @@ class LocationSensor(private val context: Context, private val readings: Reading
             if (values == null) readings.clear(item) else readings.sampled(item, values.mapValues { TelemetryValue.Number(it.value) }, at)
         }
         put("position", mapOf("latitude" to location.latitude, "longitude" to location.longitude))
-        put("speed", if (location.hasSpeed()) mapOf("speed" to location.speed * 3.6) else null)
+        // A rough fix can come with a speed that is far off, also while the phone is at rest.
+        val hasMovement = location.hasSpeed() && LocationMovement.isSent(if (location.hasAccuracy()) location.accuracy.toDouble() else null)
+        put("speed", if (hasMovement) mapOf("speed" to location.speed * 3.6) else null)
         // A direction of travel exists only while the phone moves.
-        val moving = location.hasSpeed() && location.speed > 0f
+        val moving = hasMovement && location.speed > 0f
         put("course", if (location.hasBearing() && moving) mapOf("course" to location.bearing.toDouble()) else null)
         put("locationAccuracy", if (location.hasAccuracy()) mapOf("locationAccuracy" to location.accuracy.toDouble()) else null)
         if (altitudeConverter != null && "altitude" in active) put("altitude", mslAltitude(location)?.let { mapOf("altitude" to it) })
