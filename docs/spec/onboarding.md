@@ -2,6 +2,8 @@
 
 **Status: draft.** The iOS app implements the dashboard from the template when a device is created in the device selection, and "Try optiCLOUD" with the automatic setup in development builds only (see [Availability](#availability)). The Android app implements the same; its "Try optiCLOUD" with the automatic setup passed in the emulator against a simulated server on 2026-12-19 and is not yet tested against an optiCLOUD server. With the dashboard from the template it created a device with its dashboard on an optiCLOUD server on 2026-12-19, the dashboard was the default dashboard in Favorites at once, and it showed the values of the phone. The interfaces were read from the optiCLOUD source on 2026-12-15. Creating a dashboard from the template and the registration were tested against optiCLOUD servers on 2026-12-15: a new address got status 200 and an inactive user, an existing one status 400 with the message "User with specified email already exists!" and `errorCode` 31. On 2026-12-16 the whole path was tested in the simulator against an optiCLOUD server, with a Gmail address and a fresh installation of the app: the registration got status 200 and the server logged the activation e-mail as sent, but it never reached the mailbox (see open point 7), so the account was activated by a system administrator. After the sign-in the app created the device, bound it, created the dashboard and set its attribute `dashboard`; the dashboard was first in Favorites and opened, and the values the app sent were stored.
 
+On 2026-12-20 the registration changed: it needs the accepted version of the terms of use, answers the same for a new and an existing address, and can be switched off on the server; deleting the account is new. This page describes the changed interfaces, read from the optiCLOUD source. The Android app follows them, the iOS app does not yet. On 2026-12-20 the registration with the terms, a change of the terms in between, the automatic setup, and deleting a tenant passed on Android in the emulator against a simulated server. Nothing of this is tested against an optiCLOUD server yet: on the test server creating accounts is switched off and has no terms; the app says there that new accounts cannot be created.
+
 A new user should see values of their own phone in optiCLOUD within a few minutes. There are two kinds of new users:
 
 - **Customers** already have a tenant and an account. They sign in as described in [sign-in.md](sign-in.md).
@@ -22,16 +24,16 @@ The user enters:
 | E-mail address | yes | A valid address; it becomes the user name |
 | First name | yes | Not empty after trimming white space |
 | Last name | yes | Not empty after trimming white space |
-| Consent | yes | The user accepts the privacy policy of optiMEAS, shown as a link; later also the terms of use (see [Open points](#open-points)) |
+| Consent | yes | The user accepts the [terms of use](#terms-of-use) and the privacy policy of optiMEAS |
 
 The app sends:
 
 ```
 POST /api/noauth/registration
-{ "email": "anna@example.com", "firstName": "Anna", "lastName": "Muster" }
+{ "email": "anna@example.com", "firstName": "Anna", "lastName": "Muster", "lang": "en-US", "acceptedTermsVersion": 1797000000000 }
 ```
 
-The request needs no sign-in. The e-mail address is sent in lower case; all three are sent without leading and trailing white space.
+The request needs no sign-in. The e-mail address is sent in lower case; it and the names are sent without leading and trailing white space. `lang` and `acceptedTermsVersion` (a number) are the language and the version of the terms the user accepted.
 
 The server then:
 
@@ -39,18 +41,34 @@ The server then:
 2. creates the user in it with the role of tenant administrator,
 3. sends the user an e-mail with a link to activate the account. On the page of the link the user sets the password.
 
-Each e-mail address can have only one account: if a user with this address exists, the server refuses the request.
+Each e-mail address can have only one account. If a user with this address exists, the server creates nothing and sends no e-mail, but answers as for a new address, so that nobody can find out who has an account. The app cannot tell the two apart and says so while [waiting for activation](#waiting-for-activation).
 
 | Answer | What the app does |
 | --- | --- |
-| 200 | Shows [Waiting for activation](#waiting-for-activation) |
-| 400 with a message that contains "exist" | Says that an account with this address exists and that the user signs in with it |
-| 400 otherwise | Says that the server did not accept the address |
+| 2xx (202 without a body) | Shows [Waiting for activation](#waiting-for-activation) |
+| 400 | Reads the terms again. If their version changed, it shows that they changed and the user accepts them again; otherwise it says that the server did not accept the address |
+| 404 | Says that new accounts cannot be created on this server at the moment: creating accounts is switched off |
+| `errorCode` 33 | Says that there were too many new accounts from this network and that the user tries again later |
 | No network, 5xx | Says that optiCLOUD cannot be reached; the form keeps its content |
+
+### Terms of use
+
+The server keeps the terms of use for free accounts. When the form opens, the app reads them in its own language:
+
+```
+GET /api/noauth/policy-template?type=FREE_ACCOUNT&lang=<language>
+{ "defaultPolicy": { "type": "FREE_ACCOUNT", "lang": "en-US", "updateTime": 1797000000000, "text": "<p>…</p>" }, … }
+```
+
+- The request needs no sign-in. `<language>` is the two-letter code of the app's language. If the server does not have the terms in it, it answers with the English ones; `lang` tells which.
+- `updateTime` is the version and `text` the text in HTML.
+- The app shows this text itself, not a web page, so that the user accepts exactly the version the app sends. The privacy policy stays a link.
+- The consent can be given only after the terms were read. If another version arrives, the user has to accept again.
+- On status 404, or if `type` is not `FREE_ACCOUNT`, the app says that new accounts cannot be created on this server at the moment. The second case is an older server: it ignores the parameter and answers with its general terms, which are not the ones for free accounts.
 
 ### Waiting for activation
 
-The app says that it has sent an e-mail to the address, that the user sets the password there, and that they then come back to the app. It offers:
+The app says that it has sent an e-mail to the address, that the user sets the password there, and that they then come back to the app. It adds that no e-mail comes if an account with this address exists, and that the user then signs in with it. It offers:
 
 - **Sign in**: the sign-in with the e-mail address filled in.
 - **Wrong address**: back to the form, with the input kept.
@@ -70,6 +88,33 @@ After the first sign-in of an account that the app created, and only then, the a
 5. It closes the sign-in and shows the live view, where the user starts sending.
 
 The app forgets the kept e-mail address and first name when the setup starts, so that it is tried only once. If the project already has a device of the app, or a step fails, the app shows the device selection, with the error if there was one, as after a normal sign-in.
+
+## Deleting the account
+
+A signed-in user finds "Delete account" in the settings, in the section of the account. The app first reads who the user is, with `GET /api/user-data?projectId=<project of the session>`:
+
+| Answer | What the app offers |
+| --- | --- |
+| `tenant.origin` is `SELF_SIGNUP` and `authority` is `TENANT_ADMIN` | Deleting the account and the tenant with all its users, devices, dashboards, and data |
+| `tenant.origin` is `SELF_SIGNUP` with another `authority` | Deleting the user's own account; the tenant stays |
+| Anything else, also without `origin` | Nothing: the app says that an administrator set the account up and that the user asks the administrator of the tenant |
+
+The app says what is deleted and that it cannot be undone, links the page `/legal/account-deletion` of the web application, which explains it without a sign-in, and asks for the password. Then it sends, with the session of the user:
+
+```
+POST /api/account/delete
+{ "password": "…" }
+```
+
+| Answer | What the app does |
+| --- | --- |
+| 204 | Cleans up as below and says that the account is being deleted |
+| 400 | Says that the password is not correct; the user can try again |
+| Other errors | Shows the error; nothing changes on the phone |
+
+The server blocks the devices at once and deletes the data of a tenant afterwards, in the background. The session is not valid any more.
+
+After the 204 the app stops transmission, disconnects, forgets the session, the device with its token, the samples that were not sent, and the settings optiCLOUD managed, and removes the notes of this user that were not sent. The user's own settings stay. The app then shows its start without a device. It does the same for an account that was not the tenant administrator's, although the device still exists then.
 
 ## Dashboard from the template
 
@@ -127,20 +172,20 @@ The template is made from the dashboard "optiCLOUD Sensor – Demo" of the revie
 - for the official optiCLOUD server `https://dashboard.opticloud.io`, and
 - in builds in which it is switched on.
 
-It stays switched off in builds for TestFlight and the App Store until optiCLOUD offers what the store rules and the operation of free accounts need (see [Open points](#open-points)). Development builds offer it for every server, so that it can be tested against a test server.
+It stays switched off in builds for the stores, also for TestFlight, until the production server offers what the store rules and the operation of free accounts need and the open points marked as blockers are closed (see [Open points](#open-points)). Development builds offer it for every server, so that it can be tested against a test server.
 
 Both apps implement "Try optiCLOUD" and the automatic setup in their debug builds only; the switch for release builds is off.
 
-The dashboard from the template does not depend on this switch.
+The dashboard from the template and [deleting the account](#deleting-the-account) do not depend on this switch.
+
+An administrator of the server can also switch creating accounts off; it is off by default.
 
 ## Open points
 
-The points 1 to 4 and 6 were requested from the optiCLOUD developers on 2026-12-15, point 7 on 2026-12-16. Deleting the account and the delivery of the e-mails come first, because without them the store versions cannot offer "Try optiCLOUD".
+Solved in optiCLOUD, as read from the source on 2026-12-20, and not yet on the production server: deleting the account, the limits of free accounts and the deletion of unused ones, protection against misuse, and the terms of use with the accepted version.
 
-1. **Deleting the account.** An app that creates accounts must also delete them. Planned: a tenant administrator of a tenant created by "Try optiCLOUD" deletes the account and with it the tenant, its devices, and its data, in the app and in the web application. In other tenants a user deletes only their own account. optiCLOUD has no interface for this yet.
-2. **Free accounts.** Planned limits for tenants created by "Try optiCLOUD": up to 3 phones and 2 other devices, data kept for 2 months. Tenants that were not activated are deleted after 7 days; tenants without sign-in and without data from devices for 12 months are deleted after warnings by e-mail. This needs a separate tenant profile and jobs in optiCLOUD.
-3. **Protection against misuse** of the open registration, agreed with the optiCLOUD developers.
-4. **Terms of use** for free accounts. optiMEAS proposes them to the optiCLOUD developers, who keep them in optiCLOUD and serve them at a fixed public address, in English and German; the form then links them, and optiCLOUD stores which version the user accepted. The proposal is [terms-free-accounts.md](terms-free-accounts.md), a draft that a lawyer still has to review.
-5. **Returning to the app** after the activation, for example with a link that opens the app; for now the user switches back by hand.
-6. **News of a sign-up.** optiMEAS learns about every new account created by "Try optiCLOUD" by e-mail to its info addresses in Switzerland and Germany.
-7. **Delivery of the e-mails (blocker).** Newcomers activate their account with the link in an e-mail, so the activation e-mail must reach the common free mail services. On 2026-12-16 it did not reach a Gmail address, not even its spam folder, though the server logged it as sent; e-mails of the same sender do reach the mailboxes of optiMEAS. The sender domain of optiCLOUD publishes neither SPF nor DMARC, and Gmail refuses senders without SPF or DKIM since 2024. Needed: SPF, DKIM, and DMARC for the server that sends the e-mails of optiCLOUD, then a test with Gmail, Outlook.com, and iCloud Mail. The same applies to the e-mails for resetting a password and for confirmation codes.
+1. **Delivery of the e-mails (blocker).** Newcomers activate their account with the link in an e-mail, so it must reach the common free mail services. On 2026-12-16 it did not reach a Gmail address, not even its spam folder. Since then the sender domain publishes SPF and DMARC; whether the e-mails carry a DKIM signature and arrive is not yet tested. Needed: a test with Gmail, Outlook.com, and iCloud Mail. The same applies to the e-mails for resetting a password and for confirmation codes.
+2. **The text of the terms of use (blocker).** The proposal is [terms-free-accounts.md](terms-free-accounts.md), a draft that a lawyer still has to review. The server answers in English for languages of the app it does not have, at present French and Spanish.
+3. **Sending the activation e-mail again.** optiCLOUD has no interface for it. A user whose e-mail got lost can register again only after the account that was not activated is deleted, 7 days later.
+4. **Returning to the app** after the activation, for example with a link that opens the app; for now the user switches back by hand.
+5. **News of a sign-up.** optiMEAS learns about every new account created by "Try optiCLOUD" by e-mail to its info addresses in Switzerland and Germany. Not yet confirmed.

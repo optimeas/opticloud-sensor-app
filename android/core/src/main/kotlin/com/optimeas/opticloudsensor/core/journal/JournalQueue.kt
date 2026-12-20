@@ -78,6 +78,12 @@ class JournalQueue(private val store: JournalStore) {
         update()
     }
 
+    /** Removes all entries of a user whose account was deleted. */
+    fun deleteAllOf(userId: String) {
+        store.all().filter { it.userId == userId }.forEach { store.remove(it.id) }
+        update()
+    }
+
     /** Delivers the waiting entries of the signed-in user, one request at a time, oldest first. */
     suspend fun deliver(session: NoteSession) = delivery.withLock {
         userId = session.currentUserId

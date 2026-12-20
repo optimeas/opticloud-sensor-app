@@ -10,6 +10,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 
 /** Errors of the REST interface. */
 sealed class OptiCloudException(message: String) : Exception(message) {
@@ -23,11 +24,14 @@ sealed class OptiCloudException(message: String) : Exception(message) {
      */
     class UnexpectedAnswer(val detail: String? = null) : OptiCloudException("unexpected answer" + (detail?.let { ": $it" } ?: ""))
 
-    /** An account with the e-mail address of the registration exists. */
-    class AccountExists(val serverMessage: String?) : OptiCloudException("account exists")
+    /** The server does not let people create accounts: it is switched off, has no terms of use, or is too old. */
+    class RegistrationUnavailable : OptiCloudException("registration unavailable")
 
-    /** The server did not accept the input of the registration, usually the e-mail address. */
+    /** The server did not accept the input of the registration: the e-mail address or the version of the terms of use. */
     class RegistrationRefused(val serverMessage: String?) : OptiCloudException("registration refused: $serverMessage")
+
+    /** The password that confirms the deletion of the account is wrong. */
+    class WrongPassword : OptiCloudException("wrong password")
 
     /** The request needs a signed-in user. */
     class NotSignedIn : OptiCloudException("not signed in")
@@ -87,20 +91,70 @@ class OptiCloudClient(
     }
 
     /**
-     * Creates a tenant and a user in it, who gets an e-mail to activate the account (see `docs/spec/onboarding.md`,
-     * Creating an account). Needs no sign-in.
+     * The terms of use for free accounts in [lang], or in English when the server does not have them in it. Needs no
+     * sign-in.
      */
-    suspend fun register(account: NewAccount) {
+    suspend fun freeAccountTerms(lang: String): FreeAccountTerms {
+        val answer = try {
+            send("GET", "/api/noauth/policy-template", JsonObject.serializer(), listOf("type" to FREE_ACCOUNT, "lang" to lang))
+        } catch (e: OptiCloudException.Api) {
+            throw if (e.status == 404) OptiCloudException.RegistrationUnavailable() else e
+        }
+        val terms = answer["defaultPolicy"] as? JsonObject
+        fun member(key: String) = (terms?.get(key) as? JsonPrimitive)?.contentOrNull
+        // A server without free accounts ignores the type and answers with its general terms.
+        if (member("type") != FREE_ACCOUNT) throw OptiCloudException.RegistrationUnavailable()
+        return FreeAccountTerms(
+            version = member("updateTime")?.toLongOrNull() ?: throw OptiCloudException.UnexpectedAnswer("terms without updateTime"),
+            lang = member("lang") ?: lang,
+            html = member("text").orEmpty(),
+        )
+    }
+
+    /**
+     * Creates a tenant and a user in it, who accepted [terms] and gets an e-mail to activate the account (see
+     * `docs/spec/onboarding.md`, Creating an account). The server does not tell when the address already has an
+     * account. Needs no sign-in.
+     */
+    suspend fun register(account: NewAccount, terms: FreeAccountTerms) {
         try {
             send<Unit>(
                 "POST", "/api/noauth/registration", null,
-                body = obj("email" to account.email, "firstName" to account.firstName, "lastName" to account.lastName),
+                body = JsonObject(
+                    obj(
+                        "email" to account.email, "firstName" to account.firstName, "lastName" to account.lastName,
+                        "lang" to terms.lang,
+                    ) + ("acceptedTermsVersion" to JsonPrimitive(terms.version)),
+                ),
             )
         } catch (e: OptiCloudException.Api) {
-            if (e.status != 400) throw e
-            if (e.serverMessage.orEmpty().contains("exist", ignoreCase = true)) throw OptiCloudException.AccountExists(e.serverMessage)
-            throw OptiCloudException.RegistrationRefused(e.serverMessage)
+            throw when (e.status) {
+                400 -> OptiCloudException.RegistrationRefused(e.serverMessage)
+                404 -> OptiCloudException.RegistrationUnavailable()
+                else -> e
+            }
         }
+    }
+
+    /** What deleting the account of the session removes. */
+    suspend fun accountDeletion(): AccountDeletion {
+        val user = userData()
+        val origin = ((user["tenant"] as? JsonObject)?.get("origin") as? JsonPrimitive)?.contentOrNull
+        return when {
+            origin != "SELF_SIGNUP" -> AccountDeletion.NOT_OFFERED
+            (user["authority"] as? JsonPrimitive)?.contentOrNull == "TENANT_ADMIN" -> AccountDeletion.TENANT
+            else -> AccountDeletion.USER
+        }
+    }
+
+    /** Deletes the account of the session for good, confirmed with the user's [password], and forgets the tokens. */
+    suspend fun deleteAccount(password: String) {
+        try {
+            authorized<Unit>("POST", "/api/account/delete", null, body = obj("password" to password))
+        } catch (e: OptiCloudException.Api) {
+            throw if (e.status == 400) OptiCloudException.WrongPassword() else e
+        }
+        signOut()
     }
 
     /** Signs in with a role. If the server requires a code, confirm it with [verify]. */
@@ -220,9 +274,7 @@ class OptiCloudClient(
      * [com.optimeas.opticloudsensor.core.Favorites.url].
      */
     suspend fun favoritePages(): List<FavoritePage> {
-        val query = listOfNotNull(claims?.projectId?.let { "projectId" to it })
-        val user = authorized("GET", "/api/user-data", JsonObject.serializer(), query)
-        val pages = (user["additionalInfo"] as? JsonObject)?.get("favoritePages") as? JsonArray ?: return emptyList()
+        val pages = (userData()["additionalInfo"] as? JsonObject)?.get("favoritePages") as? JsonArray ?: return emptyList()
         return pages.mapNotNull { page ->
             val member = page as? JsonObject ?: return@mapNotNull null
             val title = (member["title"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.isNotBlank() }
@@ -230,6 +282,10 @@ class OptiCloudClient(
             if (title == null || path == null) null else FavoritePage(title, path)
         }
     }
+
+    /** The signed-in user in the role of the session, with the tenant. */
+    private suspend fun userData(): JsonObject =
+        authorized("GET", "/api/user-data", JsonObject.serializer(), listOfNotNull(claims?.projectId?.let { "projectId" to it }))
 
     /** The dashboards of a project, all pages. */
     suspend fun dashboards(projectId: String, textSearch: String? = null): List<Dashboard> {
@@ -358,6 +414,9 @@ class OptiCloudClient(
         const val RENEWAL_MARGIN_SECONDS = 120L
 
         private const val PAGE_SIZE = 100
+
+        /** The type of the terms of use for free accounts. */
+        private const val FREE_ACCOUNT = "FREE_ACCOUNT"
 
         private val json = Json { ignoreUnknownKeys = true }
     }

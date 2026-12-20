@@ -59,6 +59,15 @@
     <string name="settings_sign_out">Se déconnecter</string>
     <string name="settings_signed_in_note">La déconnexion n’arrête pas l’envoi vers l’appareil.</string>
     <string name="settings_signed_out_note">Non connecté. Les notes et les favoris nécessitent un utilisateur connecté.</string>
+    <string name="delete_account">Supprimer le compte</string>
+    <string name="delete_account_title">Supprimer le compte ?</string>
+    <string name="delete_account_tenant">Votre compte et votre Tenant sont supprimés, avec tous les utilisateurs, appareils, Dashboards, valeurs mesurées et fichiers. Cette action est irréversible. Saisissez votre mot de passe pour confirmer.</string>
+    <string name="delete_account_user">Votre propre compte est supprimé. Le Tenant, ses appareils et leurs données restent. Cette action est irréversible. Saisissez votre mot de passe pour confirmer.</string>
+    <string name="delete_account_not_offered">Votre compte a été créé par un administrateur, l’app ne peut donc pas le supprimer. Adressez-vous à l’administrateur de votre Tenant.</string>
+    <string name="delete_account_more">Ce qui est supprimé</string>
+    <string name="delete_account_button">Supprimer</string>
+    <string name="delete_account_done">Votre compte est en cours de suppression.</string>
+    <string name="error_wrong_password">Le mot de passe est incorrect.</string>
     <string name="change_device_title">Choisir un autre appareil ?</string>
     <plurals name="change_device_text">
         <item quantity="one">%1$d échantillon n’a pas encore été envoyé. Il appartient à l’appareil actuel et sera rejeté si vous en choisissez un autre.</item>
@@ -337,6 +346,7 @@
     <string name="change_improved">Amélioré</string>
     <string name="change_fixed">Corrigé</string>
     <string name="change_1_0_1_speed">Plus de vitesse ni de cap erronés à l’arrêt : les deux ne sont envoyés que si la position est précise à 20 m ou mieux.</string>
+    <string name="change_1_0_1_delete_account">Supprimer dans les paramètres un compte créé avec « Essayer optiCLOUD ».</string>
     <string name="change_1_0_0_sign_in">Connexion à optiCLOUD et choix de l’appareil de ce téléphone.</string>
     <string name="change_1_0_0_trial">Essayer optiCLOUD sans compte : l’app en crée un avec votre propre Tenant et configure un appareil et un Dashboard.</string>
     <string name="change_1_0_0_sensors">Capteurs de mouvement, d’environnement, de position, d’activité, de l’appareil et de son, et un signal de test.</string>
@@ -368,14 +378,17 @@
     <string name="trial_first_name">Prénom</string>
     <string name="trial_last_name">Nom</string>
     <string name="trial_explanation">optiCLOUD crée un Tenant pour vous et vous envoie un e-mail pour activer le compte. Vous y définissez votre mot de passe.</string>
-    <string name="trial_accept_privacy">J’accepte la politique de confidentialité d’optiMEAS.</string>
+    <string name="trial_accept">J’accepte les conditions d’utilisation des comptes gratuits et la politique de confidentialité d’optiMEAS.</string>
+    <string name="trial_terms">Conditions d’utilisation</string>
     <string name="trial_privacy_policy">Politique de confidentialité</string>
     <string name="trial_create">Créer un compte</string>
     <string name="activation_title">Activer le compte</string>
     <string name="activation_heading">Consultez vos e-mails</string>
     <string name="activation_text">Nous avons envoyé un e-mail à %1$s. Ouvrez le lien qu’il contient et définissez votre mot de passe. Revenez ensuite ici pour vous connecter.</string>
-    <string name="activation_no_email">Pas d’e-mail ? Regardez dans le dossier des spams. Si l’adresse est fausse, revenez en arrière pour la corriger.</string>
-    <string name="error_account_exists">Un compte existe déjà avec cette adresse e-mail. Connectez-vous avec celui-ci.</string>
+    <string name="activation_no_email">Pas d’e-mail ? Regardez dans le dossier des spams. Si l’adresse est fausse, revenez en arrière pour la corriger. Si vous avez déjà un compte avec cette adresse, aucun e-mail n’arrive : connectez-vous avec celui-ci.</string>
+    <string name="error_sign_up_unavailable">Il n’est pas possible de créer de nouveaux comptes sur ce serveur pour le moment.</string>
+    <string name="error_terms_changed">Les conditions d’utilisation ont changé. Veuillez les lire et les accepter à nouveau.</string>
+    <string name="error_too_many_sign_ups">Trop de nouveaux comptes depuis votre réseau. Veuillez réessayer plus tard.</string>
     <string name="error_email_refused">Le serveur n’a pas accepté l’adresse e-mail.</string>
     <string name="activation_wrong_address">Mauvaise adresse</string>
 </resources>

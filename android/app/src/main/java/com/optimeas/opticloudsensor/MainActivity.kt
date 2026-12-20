@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -28,6 +29,7 @@ import com.optimeas.opticloudsensor.core.Favorites
 import com.optimeas.opticloudsensor.core.SendMode
 import com.optimeas.opticloudsensor.core.TelemetryValue
 import com.optimeas.opticloudsensor.core.connection.ConnectionState
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -264,6 +266,14 @@ class MainActivity : ComponentActivity() {
                                     override fun chooseDevice() = signIn.start()
 
                                     override fun signOut() = app.signOut()
+
+                                    override suspend fun accountDeletion() = app.client.accountDeletion()
+
+                                    // The screen goes away with the account, so the message needs a longer life.
+                                    override suspend fun deleteAccount(password: String) = lifecycleScope.async {
+                                        app.deleteAccount(password)
+                                        Toast.makeText(this@MainActivity, R.string.delete_account_done, Toast.LENGTH_LONG).show()
+                                    }.await()
 
                                     override fun openAbout() {
                                         screen = Screen.ABOUT

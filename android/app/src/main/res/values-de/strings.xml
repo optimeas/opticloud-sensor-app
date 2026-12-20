@@ -59,6 +59,15 @@
     <string name="settings_sign_out">Abmelden</string>
     <string name="settings_signed_in_note">Abmelden beendet das Senden an das Gerät nicht.</string>
     <string name="settings_signed_out_note">Nicht angemeldet. Notizen und Favoriten brauchen einen angemeldeten Benutzer.</string>
+    <string name="delete_account">Konto löschen</string>
+    <string name="delete_account_title">Konto löschen?</string>
+    <string name="delete_account_tenant">Damit löschst du dein Konto und deinen Tenant mit allen Benutzern, Geräten, Dashboards, Messwerten und Dateien. Das lässt sich nicht rückgängig machen. Gib zur Bestätigung dein Passwort ein.</string>
+    <string name="delete_account_user">Damit löschst du dein eigenes Konto. Der Tenant, seine Geräte und ihre Daten bleiben. Das lässt sich nicht rückgängig machen. Gib zur Bestätigung dein Passwort ein.</string>
+    <string name="delete_account_not_offered">Dein Konto hat ein Administrator eingerichtet, deshalb kann die App es nicht löschen. Bitte wende dich an den Administrator deines Tenants.</string>
+    <string name="delete_account_more">Was gelöscht wird</string>
+    <string name="delete_account_button">Löschen</string>
+    <string name="delete_account_done">Dein Konto wird gelöscht.</string>
+    <string name="error_wrong_password">Das Passwort ist nicht richtig.</string>
     <string name="change_device_title">Anderes Gerät wählen?</string>
     <plurals name="change_device_text">
         <item quantity="one">%1$d Probe wurde noch nicht gesendet. Sie gehört zum aktuellen Gerät und wird verworfen, wenn du ein anderes wählst.</item>
@@ -333,6 +342,7 @@
     <string name="change_improved">Verbessert</string>
     <string name="change_fixed">Behoben</string>
     <string name="change_1_0_1_speed">Keine falsche Geschwindigkeit und kein falscher Kurs mehr im Stand: Beide werden nur gesendet, wenn die Position auf 20 m oder besser genau ist.</string>
+    <string name="change_1_0_1_delete_account">Ein mit „optiCLOUD ausprobieren“ angelegtes Konto in den Einstellungen löschen.</string>
     <string name="change_1_0_0_sign_in">In optiCLOUD anmelden und das Gerät dieses Telefons wählen.</string>
     <string name="change_1_0_0_trial">optiCLOUD ohne Konto ausprobieren: Die App legt eines mit einem eigenen Tenant an und richtet ein Gerät und ein Dashboard ein.</string>
     <string name="change_1_0_0_sensors">Sensoren für Bewegung, Umgebung, Standort, Aktivität, das Gerät und Schall und ein Testsignal.</string>
@@ -364,14 +374,17 @@
     <string name="trial_first_name">Vorname</string>
     <string name="trial_last_name">Nachname</string>
     <string name="trial_explanation">optiCLOUD legt einen Tenant für dich an und schickt dir eine E-Mail, um das Konto zu aktivieren. Dort legst du dein Passwort fest.</string>
-    <string name="trial_accept_privacy">Ich akzeptiere die Datenschutzerklärung von optiMEAS.</string>
+    <string name="trial_accept">Ich akzeptiere die Nutzungsbedingungen für kostenlose Konten und die Datenschutzerklärung von optiMEAS.</string>
+    <string name="trial_terms">Nutzungsbedingungen</string>
     <string name="trial_privacy_policy">Datenschutzerklärung</string>
     <string name="trial_create">Konto anlegen</string>
     <string name="activation_title">Konto aktivieren</string>
     <string name="activation_heading">Schau in deine E-Mails</string>
     <string name="activation_text">Wir haben eine E-Mail an %1$s geschickt. Öffne den Link darin und leg dein Passwort fest. Komm dann hierher zurück und melde dich an.</string>
-    <string name="activation_no_email">Keine E-Mail? Schau im Spam-Ordner nach. Ist die Adresse falsch, geh zurück und korrigiere sie.</string>
-    <string name="error_account_exists">Es gibt bereits ein Konto mit dieser E-Mail-Adresse. Melde dich damit an.</string>
+    <string name="activation_no_email">Keine E-Mail? Schau im Spam-Ordner nach. Ist die Adresse falsch, geh zurück und korrigiere sie. Hast du mit dieser Adresse schon ein Konto, kommt keine E-Mail: Melde dich damit an.</string>
+    <string name="error_sign_up_unavailable">Auf diesem Server lassen sich im Moment keine neuen Konten anlegen.</string>
+    <string name="error_terms_changed">Die Nutzungsbedingungen haben sich geändert. Bitte lies und akzeptiere sie noch einmal.</string>
+    <string name="error_too_many_sign_ups">Zu viele neue Konten aus deinem Netzwerk. Bitte versuch es später noch einmal.</string>
     <string name="error_email_refused">Der Server hat die E-Mail-Adresse nicht akzeptiert.</string>
     <string name="activation_wrong_address">Falsche Adresse</string>
 </resources>

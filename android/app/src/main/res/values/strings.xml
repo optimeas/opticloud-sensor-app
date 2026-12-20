@@ -60,6 +60,15 @@
     <string name="settings_sign_out">Sign out</string>
     <string name="settings_signed_in_note">Signing out does not stop sending to the device.</string>
     <string name="settings_signed_out_note">Not signed in. Notes and favorites need a signed-in user.</string>
+    <string name="delete_account">Delete account</string>
+    <string name="delete_account_title">Delete account?</string>
+    <string name="delete_account_tenant">This deletes your account and your tenant with all its users, devices, dashboards, measured values, and files. It cannot be undone. Enter your password to confirm.</string>
+    <string name="delete_account_user">This deletes your own account. The tenant, its devices, and their data stay. It cannot be undone. Enter your password to confirm.</string>
+    <string name="delete_account_not_offered">Your account was set up by an administrator, so the app cannot delete it. Please ask the administrator of your tenant.</string>
+    <string name="delete_account_more">What is deleted</string>
+    <string name="delete_account_button">Delete</string>
+    <string name="delete_account_done">Your account is being deleted.</string>
+    <string name="error_wrong_password">The password is not correct.</string>
     <string name="change_device_title">Choose another device?</string>
     <plurals name="change_device_text">
         <item quantity="one">%1$d sample has not been sent yet. It belongs to the current device and is discarded if you pick another one.</item>
@@ -335,6 +344,7 @@
     <string name="change_improved">Improved</string>
     <string name="change_fixed">Fixed</string>
     <string name="change_1_0_1_speed">No more false speed and course while the phone is at rest: both are sent only when the position is accurate to 20 m or better.</string>
+    <string name="change_1_0_1_delete_account">Delete an account created with “Try optiCLOUD” in Settings.</string>
     <string name="change_1_0_0_sign_in">Sign in to optiCLOUD and choose the device of this phone.</string>
     <string name="change_1_0_0_trial">Try optiCLOUD without an account: the app creates one with a tenant of your own and sets up a device and a dashboard.</string>
     <string name="change_1_0_0_sensors">Sensors for motion, environment, location, activity, the device, and sound, and a test signal.</string>
@@ -366,14 +376,17 @@
     <string name="trial_first_name">First name</string>
     <string name="trial_last_name">Last name</string>
     <string name="trial_explanation">optiCLOUD creates a tenant for you and sends you an e-mail to activate the account. There you set your password.</string>
-    <string name="trial_accept_privacy">I accept the privacy policy of optiMEAS.</string>
+    <string name="trial_accept">I accept the terms of use for free accounts and the privacy policy of optiMEAS.</string>
+    <string name="trial_terms">Terms of use</string>
     <string name="trial_privacy_policy">Privacy policy</string>
     <string name="trial_create">Create account</string>
     <string name="activation_title">Activate account</string>
     <string name="activation_heading">Check your e-mail</string>
     <string name="activation_text">We sent an e-mail to %1$s. Open the link in it and set your password. Then come back here and sign in.</string>
-    <string name="activation_no_email">No e-mail? Look in the spam folder. If the address is wrong, go back and correct it.</string>
-    <string name="error_account_exists">An account with this e-mail address already exists. Sign in with it.</string>
+    <string name="activation_no_email">No e-mail? Look in the spam folder. If the address is wrong, go back and correct it. If you already have an account with this address, no e-mail comes: sign in with it.</string>
+    <string name="error_sign_up_unavailable">New accounts cannot be created on this server at the moment.</string>
+    <string name="error_terms_changed">The terms of use have changed. Please read and accept them again.</string>
+    <string name="error_too_many_sign_ups">Too many new accounts from your network. Please try again later.</string>
     <string name="error_email_refused">The server did not accept the e-mail address.</string>
     <string name="activation_wrong_address">Wrong address</string>
 </resources>

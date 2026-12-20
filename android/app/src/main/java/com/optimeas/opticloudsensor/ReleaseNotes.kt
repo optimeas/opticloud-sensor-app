@@ -41,7 +41,10 @@ object ReleaseNotes {
         Release(
             version = "1.0.1",
             date = LocalDate.of(2026, 12, 20),
-            changes = listOf(Change(Change.Kind.FIXED, R.string.change_1_0_1_speed)),
+            changes = listOf(
+                Change(Change.Kind.NEW, R.string.change_1_0_1_delete_account),
+                Change(Change.Kind.FIXED, R.string.change_1_0_1_speed),
+            ),
         ),
         Release(
             version = "1.0.0",

@@ -185,31 +185,83 @@ class OptiCloudClientTest {
         assertEquals(OptiCloudException.Code.SIGN_IN_FAILED, e.errorCode)
     }
 
+    private val terms = FreeAccountTerms(1_797_000_000_000, "de-DE", "<p>Terms</p>")
+
     @Test
-    fun registrationSendsTheTrimmedInputWithoutASession() = runTest {
+    fun registrationSendsTheTrimmedInputAndTheAcceptedTermsWithoutASession() = runTest {
         val transport = FakeTransport()
-        transport.on("POST", "/api/noauth/registration") { ok("{}") }
+        transport.on("POST", "/api/noauth/registration") { HttpResponse(202, ByteArray(0)) }
         val account = NewAccount.of(" Anna@Example.com ", " Anna ", " Muster")!!
-        OptiCloudClient(address, transport = transport, nowMillis = { now }).register(account)
+        OptiCloudClient(address, transport = transport, nowMillis = { now }).register(account, terms)
         val request = transport.requests.single()
-        assertEquals("""{"email":"anna@example.com","firstName":"Anna","lastName":"Muster"}""", request.json().toString())
+        assertEquals(
+            """{"email":"anna@example.com","firstName":"Anna","lastName":"Muster","lang":"de-DE","acceptedTermsVersion":1797000000000}""",
+            request.json().toString(),
+        )
         assertNull(request.headers["X-Authorization"])
         assertEquals(PendingAccount("anna@example.com", "Anna"), account.pending)
     }
 
     @Test
-    fun registrationTellsAnExistingAccountFromARefusedAddress() = runTest {
+    fun registrationTellsRefusedInputFromASwitchedOffRegistration() = runTest {
         val transport = FakeTransport()
         val client = OptiCloudClient(address, transport = transport, nowMillis = { now })
         val account = NewAccount.of("anna@example.com", "Anna", "Muster")!!
-        transport.on("POST", "/api/noauth/registration") {
-            HttpResponse(400, """{"status":400,"message":"User with specified email already exists!","errorCode":31}""".toByteArray())
-        }
-        assertFailsWith<OptiCloudException.AccountExists> { client.register(account) }
         transport.on("POST", "/api/noauth/registration") { error(400, 31) }
-        assertFailsWith<OptiCloudException.RegistrationRefused> { client.register(account) }
+        assertFailsWith<OptiCloudException.RegistrationRefused> { client.register(account, terms) }
+        transport.on("POST", "/api/noauth/registration") { HttpResponse(404, ByteArray(0)) }
+        assertFailsWith<OptiCloudException.RegistrationUnavailable> { client.register(account, terms) }
+        transport.on("POST", "/api/noauth/registration") { error(429, 33) }
+        assertEquals(33, assertFailsWith<OptiCloudException.Api> { client.register(account, terms) }.errorCode)
         transport.on("POST", "/api/noauth/registration") { HttpResponse(503, ByteArray(0)) }
-        assertEquals(503, assertFailsWith<OptiCloudException.Api> { client.register(account) }.status)
+        assertEquals(503, assertFailsWith<OptiCloudException.Api> { client.register(account, terms) }.status)
+    }
+
+    @Test
+    fun termsOfUseOfFreeAccounts() = runTest {
+        val transport = FakeTransport()
+        val client = OptiCloudClient(address, transport = transport, nowMillis = { now })
+        val path = "/api/noauth/policy-template"
+        transport.on("GET", path) {
+            ok("""{"defaultPolicy":{"type":"FREE_ACCOUNT","lang":"de-DE","updateTime":1797000000000,"text":"<p>Terms</p>"},"tenantPolicy":null}""")
+        }
+        assertEquals(terms, client.freeAccountTerms("de"))
+        assertTrue(transport.requests.single().url.endsWith("?type=FREE_ACCOUNT&lang=de"))
+        // A server that does not know free accounts answers with its general terms.
+        transport.on("GET", path) { ok("""{"defaultPolicy":{"updateTime":1543497143145,"text":"general"}}""") }
+        assertFailsWith<OptiCloudException.RegistrationUnavailable> { client.freeAccountTerms("de") }
+        transport.on("GET", path) { error(404, 32) }
+        assertFailsWith<OptiCloudException.RegistrationUnavailable> { client.freeAccountTerms("de") }
+    }
+
+    @Test
+    fun whatDeletingTheAccountRemoves() = runTest {
+        suspend fun deletion(user: String): AccountDeletion {
+            val transport = FakeTransport()
+            transport.on("GET", "/api/user-data") { ok(user) }
+            return OptiCloudClient(address, fresh, transport, { now }).accountDeletion()
+        }
+        assertEquals(AccountDeletion.TENANT, deletion("""{"authority":"TENANT_ADMIN","tenant":{"origin":"SELF_SIGNUP"}}"""))
+        assertEquals(AccountDeletion.USER, deletion("""{"authority":"TENANT_USER","tenant":{"origin":"SELF_SIGNUP"}}"""))
+        assertEquals(AccountDeletion.NOT_OFFERED, deletion("""{"authority":"TENANT_ADMIN","tenant":{"origin":"ADMIN"}}"""))
+        assertEquals(AccountDeletion.NOT_OFFERED, deletion("""{"authority":"TENANT_ADMIN"}"""))
+    }
+
+    @Test
+    fun deletingTheAccountNeedsThePasswordAndEndsTheSession() = runTest {
+        val transport = FakeTransport()
+        val client = OptiCloudClient(address, fresh, transport, { now })
+        transport.on("POST", "/api/account/delete") { error(400, 31) }
+        assertFailsWith<OptiCloudException.WrongPassword> { client.deleteAccount("wrong") }
+        assertTrue(client.isSignedIn)
+        transport.on("POST", "/api/account/delete") { error(403, 20) }
+        assertEquals(403, assertFailsWith<OptiCloudException.Api> { client.deleteAccount("secret") }.status)
+        assertTrue(client.isSignedIn)
+        transport.on("POST", "/api/account/delete") { HttpResponse(204, ByteArray(0)) }
+        client.deleteAccount("secret")
+        assertEquals("""{"password":"secret"}""", transport.requests.last().json().toString())
+        assertEquals("Bearer ${fresh.token}", transport.requests.last().headers["X-Authorization"])
+        assertTrue(!client.isSignedIn)
     }
 
     @Test

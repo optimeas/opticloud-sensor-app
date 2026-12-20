@@ -52,6 +52,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -59,6 +61,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.optimeas.opticloudsensor.R
 import com.optimeas.opticloudsensor.core.api.Binding
+import com.optimeas.opticloudsensor.core.api.FreeAccountTerms
 import com.optimeas.opticloudsensor.core.api.NewAccount
 import com.optimeas.opticloudsensor.core.api.ServerAddress
 
@@ -94,7 +97,7 @@ fun SignInFlow(state: SignInState, phoneName: String, model: SignInViewModel) {
             state.message?.let { Message(it) }
             when (step) {
                 Step.Credentials -> CredentialsStep(state.form, state.busy, model)
-                Step.Register -> RegisterStep(state.form, state.busy, model)
+                Step.Register -> RegisterStep(state.form, state.terms, state.busy, model)
                 is Step.Activation -> ActivationStep(step, model)
                 is Step.Tenants -> TenantStep(step, state.busy, model)
                 is Step.Code -> CodeStep(step, state.busy, model)
@@ -142,6 +145,7 @@ private fun CredentialsStep(form: AccountForm, busy: Boolean, model: SignInViewM
     var email by rememberSaveable { mutableStateOf(form.email) }
     // The password is not saved across process death.
     var password by androidx.compose.runtime.remember { mutableStateOf("") }
+    val language = LocalConfiguration.current.locales[0].language
     val canSubmit = !busy && address.isNotBlank() && email.isNotBlank() && password.isNotEmpty()
     val submit = { if (canSubmit) model.signIn(address, email, password) }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -176,7 +180,7 @@ private fun CredentialsStep(form: AccountForm, busy: Boolean, model: SignInViewM
         }
         if (ServerAddress.parse(address)?.let(Trial::isOffered) == true) {
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
-            OutlinedButton(onClick = { model.tryOptiCloud(address, email) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = { model.tryOptiCloud(address, email, language) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.trial_title))
             }
             Hint(R.string.trial_hint)
@@ -190,14 +194,16 @@ private fun Hint(@StringRes text: Int) =
 
 /** "Try optiCLOUD": creates an account with a tenant of its own (see `docs/spec/onboarding.md`, Creating an account). */
 @Composable
-private fun RegisterStep(form: AccountForm, busy: Boolean, model: SignInViewModel) {
+private fun RegisterStep(form: AccountForm, terms: FreeAccountTerms?, busy: Boolean, model: SignInViewModel) {
     val uriHandler = LocalUriHandler.current
     val language = LocalConfiguration.current.locales[0].language
     var email by rememberSaveable { mutableStateOf(form.email) }
     var firstName by rememberSaveable { mutableStateOf(form.firstName) }
     var lastName by rememberSaveable { mutableStateOf(form.lastName) }
-    var accepted by rememberSaveable { mutableStateOf(false) }
-    val canSubmit = !busy && accepted && NewAccount.of(email, firstName, lastName) != null
+    // Another version of the terms needs to be accepted again.
+    var accepted by rememberSaveable(terms?.version) { mutableStateOf(false) }
+    var showTerms by rememberSaveable { mutableStateOf(false) }
+    val canSubmit = !busy && terms != null && accepted && NewAccount.of(email, firstName, lastName) != null
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         OutlinedTextField(
             value = email,
@@ -225,13 +231,14 @@ private fun RegisterStep(form: AccountForm, busy: Boolean, model: SignInViewMode
         )
         Hint(R.string.trial_explanation)
         Row(
-            Modifier.fillMaxWidth().toggleable(value = accepted, role = Role.Checkbox, onValueChange = { accepted = it }).padding(vertical = 8.dp),
+            Modifier.fillMaxWidth().toggleable(value = accepted, enabled = terms != null, role = Role.Checkbox, onValueChange = { accepted = it }).padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Checkbox(checked = accepted, onCheckedChange = null)
-            Text(stringResource(R.string.trial_accept_privacy))
+            Checkbox(checked = accepted, onCheckedChange = null, enabled = terms != null)
+            Text(stringResource(R.string.trial_accept))
         }
+        TextButton(onClick = { showTerms = true }, enabled = terms != null) { Text(stringResource(R.string.trial_terms)) }
         TextButton(onClick = { uriHandler.openUri(privacyPolicyUrl(language)) }) { Text(stringResource(R.string.trial_privacy_policy)) }
         Button(
             onClick = { model.register(form.copy(email = email, firstName = firstName, lastName = lastName)) },
@@ -240,6 +247,14 @@ private fun RegisterStep(form: AccountForm, busy: Boolean, model: SignInViewMode
         ) {
             Text(stringResource(R.string.trial_create))
         }
+    }
+    if (showTerms && terms != null) {
+        AlertDialog(
+            onDismissRequest = { showTerms = false },
+            title = { Text(stringResource(R.string.trial_terms)) },
+            text = { Text(AnnotatedString.fromHtml(terms.html), Modifier.verticalScroll(rememberScrollState())) },
+            confirmButton = { TextButton(onClick = { showTerms = false }) { Text(stringResource(R.string.ok)) } },
+        )
     }
 }
 

@@ -59,6 +59,15 @@
     <string name="settings_sign_out">Esci</string>
     <string name="settings_signed_in_note">Uscire non interrompe l’invio al dispositivo.</string>
     <string name="settings_signed_out_note">Accesso non effettuato. Note e preferiti richiedono un utente che abbia effettuato l’accesso.</string>
+    <string name="delete_account">Elimina account</string>
+    <string name="delete_account_title">Eliminare l’account?</string>
+    <string name="delete_account_tenant">Vengono eliminati il tuo account e il tuo tenant con tutti gli utenti, i dispositivi, i Dashboard, i valori misurati e i file. L’operazione non può essere annullata. Inserisci la password per confermare.</string>
+    <string name="delete_account_user">Viene eliminato il tuo account. Il tenant, i suoi dispositivi e i loro dati restano. L’operazione non può essere annullata. Inserisci la password per confermare.</string>
+    <string name="delete_account_not_offered">Il tuo account è stato creato da un amministratore, quindi l’app non può eliminarlo. Rivolgiti all’amministratore del tuo tenant.</string>
+    <string name="delete_account_more">Che cosa viene eliminato</string>
+    <string name="delete_account_button">Elimina</string>
+    <string name="delete_account_done">Il tuo account viene eliminato.</string>
+    <string name="error_wrong_password">La password non è corretta.</string>
     <string name="change_device_title">Scegliere un altro dispositivo?</string>
     <plurals name="change_device_text">
         <item quantity="one">%1$d campione non è ancora stato inviato. Appartiene al dispositivo attuale e viene scartato se ne scegli un altro.</item>
@@ -337,6 +346,7 @@
     <string name="change_improved">Migliorato</string>
     <string name="change_fixed">Corretto</string>
     <string name="change_1_0_1_speed">Niente più velocità e rotta errate da fermi: entrambe vengono inviate solo se la posizione è precisa entro 20 m.</string>
+    <string name="change_1_0_1_delete_account">Eliminare nelle impostazioni un account creato con “Prova optiCLOUD”.</string>
     <string name="change_1_0_0_sign_in">Accesso a optiCLOUD e scelta del dispositivo di questo telefono.</string>
     <string name="change_1_0_0_trial">Provare optiCLOUD senza account: l’app ne crea uno con un tuo tenant e configura un dispositivo e un Dashboard.</string>
     <string name="change_1_0_0_sensors">Sensori per movimento, ambiente, posizione, attività, dispositivo e suono, e un segnale di test.</string>
@@ -368,14 +378,17 @@
     <string name="trial_first_name">Nome</string>
     <string name="trial_last_name">Cognome</string>
     <string name="trial_explanation">optiCLOUD crea un tenant per te e ti invia un’e-mail per attivare l’account. Lì imposti la tua password.</string>
-    <string name="trial_accept_privacy">Accetto l’informativa sulla privacy di optiMEAS.</string>
+    <string name="trial_accept">Accetto le condizioni d’uso per gli account gratuiti e l’informativa sulla privacy di optiMEAS.</string>
+    <string name="trial_terms">Condizioni d’uso</string>
     <string name="trial_privacy_policy">Informativa sulla privacy</string>
     <string name="trial_create">Crea account</string>
     <string name="activation_title">Attiva account</string>
     <string name="activation_heading">Controlla la tua e-mail</string>
     <string name="activation_text">Abbiamo inviato un’e-mail a %1$s. Apri il link che contiene e imposta la tua password. Poi torna qui e accedi.</string>
-    <string name="activation_no_email">Nessuna e-mail? Controlla la cartella spam. Se l’indirizzo è sbagliato, torna indietro e correggilo.</string>
-    <string name="error_account_exists">Esiste già un account con questo indirizzo e-mail. Accedi con quello.</string>
+    <string name="activation_no_email">Nessuna e-mail? Controlla la cartella spam. Se l’indirizzo è sbagliato, torna indietro e correggilo. Se hai già un account con questo indirizzo, non arriva nessuna e-mail: accedi con quello.</string>
+    <string name="error_sign_up_unavailable">Al momento non è possibile creare nuovi account su questo server.</string>
+    <string name="error_terms_changed">Le condizioni d’uso sono cambiate. Leggile e accettale di nuovo.</string>
+    <string name="error_too_many_sign_ups">Troppi nuovi account dalla tua rete. Riprova più tardi.</string>
     <string name="error_email_refused">Il server non ha accettato l’indirizzo e-mail.</string>
     <string name="activation_wrong_address">Indirizzo sbagliato</string>
 </resources>

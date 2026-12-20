@@ -104,7 +104,7 @@ After that the user only has to connect and start transmitting.
 Planned on 2026-12-15, details in [docs/spec/onboarding.md](spec/onboarding.md).
 
 - **Dashboard from a template.** A new device of the app gets a dashboard made from a template the app carries, and it becomes the default dashboard of the device. The iOS app implements this.
-- **Try optiCLOUD.** A newcomer without an account creates one from the app: optiCLOUD creates a tenant and a user, one per e-mail address, and the app sets up a device with its dashboard after the first sign-in. The iOS app implements it in development builds only. It is offered in the stores only after optiCLOUD supports deleting the account from the app and the web application, limits for free tenants, protection against misuse, and the deletion of tenants that were not activated within 7 days or not used for 12 months.
+- **Try optiCLOUD.** A newcomer without an account creates one from the app: optiCLOUD creates a tenant and a user, one per e-mail address, and the app sets up a device with its dashboard after the first sign-in. Both apps implement it in development builds only. It is offered in the stores only after the production server supports deleting the account from the app and the web application, limits for free tenants, protection against misuse, and the deletion of tenants that were not activated within 7 days or not used for 12 months, and after the activation e-mails are known to arrive (see [onboarding.md](spec/onboarding.md#open-points)).
 
 ### Favorites
 

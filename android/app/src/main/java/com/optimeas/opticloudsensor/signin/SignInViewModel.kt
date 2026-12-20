@@ -8,6 +8,7 @@ import com.optimeas.opticloudsensor.core.api.BINDING_ATTRIBUTE
 import com.optimeas.opticloudsensor.core.api.Binding
 import com.optimeas.opticloudsensor.core.api.Device
 import com.optimeas.opticloudsensor.core.api.DeviceCredentials
+import com.optimeas.opticloudsensor.core.api.FreeAccountTerms
 import com.optimeas.opticloudsensor.core.api.LoginResult
 import com.optimeas.opticloudsensor.core.api.NewAccount
 import com.optimeas.opticloudsensor.core.api.OptiCloudException
@@ -68,6 +69,8 @@ data class SignInState(
     val form: AccountForm = AccountForm(""),
     val busy: Boolean = false,
     val message: UserMessage? = null,
+    /** The terms of use the user accepts when creating an account; null until the server has sent them. */
+    val terms: FreeAccountTerms? = null,
     /** A device bound to another phone that the user wants to take over; asks for confirmation. */
     val takeOverCandidate: DeviceRow? = null,
     /** A new device whose dashboard could not be created; the flow ends with it once the user has read the note. */
@@ -98,10 +101,19 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
         if (client.isSignedIn) step { loadProjects() }
     }
 
-    /** Opens "Try optiCLOUD" with what the user has entered for the sign-in. */
-    fun tryOptiCloud(addressText: String, email: String) {
-        _state.update { it.copy(form = it.form.copy(address = addressText, email = email)) }
+    /** The language of the app, for the terms of use. */
+    private var language = ""
+
+    /** Opens "Try optiCLOUD" with what the user has entered for the sign-in, and reads the terms of use in [language]. */
+    fun tryOptiCloud(addressText: String, email: String, language: String) {
+        this.language = language
+        _state.update { it.copy(form = it.form.copy(address = addressText, email = email), terms = null) }
         go(Step.Register)
+        step {
+            val address = ServerAddress.parse(addressText) ?: return@step
+            val terms = app.registrationClient(address).freeAccountTerms(language)
+            _state.update { it.copy(terms = terms) }
+        }
     }
 
     /** Creates the account. The next step tells the user to activate it from the e-mail. */
@@ -116,7 +128,18 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
                 show(UserMessage(R.string.error_email_refused))
                 return@step
             }
-            app.registrationClient(address).register(account)
+            val accepted = _state.value.terms ?: return@step
+            val client = app.registrationClient(address)
+            try {
+                client.register(account, accepted)
+            } catch (e: OptiCloudException.RegistrationRefused) {
+                // The server refuses an old version of the terms like a wrong address; only the version tells.
+                val current = client.freeAccountTerms(language)
+                if (current.version == accepted.version) throw e
+                _state.update { it.copy(terms = current) }
+                show(UserMessage(R.string.error_terms_changed))
+                return@step
+            }
             app.pendingAccount = account.pending
             _state.update { it.copy(form = form.copy(email = account.email)) }
             go(Step.Activation(account.email))
@@ -359,7 +382,7 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
     private fun messageFor(e: Exception): UserMessage = when (e) {
         is SSLException -> UserMessage(R.string.error_certificate, e.message)
         is IOException -> UserMessage(R.string.error_network, e.message)
-        is OptiCloudException.AccountExists -> UserMessage(R.string.error_account_exists)
+        is OptiCloudException.RegistrationUnavailable -> UserMessage(R.string.error_sign_up_unavailable)
         is OptiCloudException.RegistrationRefused -> UserMessage(R.string.error_email_refused, e.serverMessage)
         is OptiCloudException.NotSignedIn -> sessionExpired(null)
         is OptiCloudException.UnexpectedAnswer -> UserMessage(R.string.error_unexpected, e.detail)
@@ -378,7 +401,10 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
                 OptiCloudException.Code.LICENSE_LIMIT -> UserMessage(R.string.error_license_limit, detail)
                 OptiCloudException.Code.PERMISSION_MISSING -> UserMessage(permissionMessage(), detail)
                 OptiCloudException.Code.INVALID_REQUEST -> UserMessage(invalidMessage(), detail)
-                OptiCloudException.Code.TOO_MANY_ATTEMPTS -> UserMessage(R.string.error_too_many_attempts, detail)
+                OptiCloudException.Code.TOO_MANY_ATTEMPTS -> UserMessage(
+                    if (_state.value.step is Step.Register) R.string.error_too_many_sign_ups else R.string.error_too_many_attempts,
+                    detail,
+                )
                 else -> UserMessage(R.string.error_server, detail)
             }
         }
