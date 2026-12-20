@@ -59,10 +59,6 @@ Nella scheda **Live** scrivi una nota con il pulsante **Nota** in basso a destra
 
 Con **Browser** apri la pagina attuale nel browser del telefono. Lì accedi da solo. Anche le pagine di altri siti web si aprono nel browser.
 
-## Eliminare l’account
-
-In **Impostazioni → Account** trovi **Elimina account**. Se hai creato il tuo account con **Prova optiCLOUD**, lo elimini lì con la tua password, insieme al tuo tenant, ai suoi dispositivi e a tutti i dati. L’operazione non può essere annullata. L’app interrompe l’invio e rimuove dal telefono il dispositivo e le note non ancora inviate. Se il tuo account è stato creato da un amministratore, rivolgiti all’amministratore del tuo tenant.
-
 ## Lingua
 
 L’app segue la lingua del telefono. Da Android 13 puoi scegliere una lingua diversa per l’app nelle sue impostazioni di sistema.

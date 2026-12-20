@@ -30,6 +30,7 @@ Esta página lista todas las versiones de la app para iOS, la más reciente prim
 
 20 de diciembre de 2026
 
+- **Nuevo:** En Ajustes → Cuenta puedes eliminar tu cuenta. Si la creaste con Probar optiCLOUD, también se elimina tu Tenant con sus dispositivos y datos.
 - **Mejorado:** Si eliges otro dispositivo, los ajustes que optiCLOUD gestionaba para el dispositivo anterior vuelven a sus valores predeterminados. Tus propios ajustes se mantienen.
 - **Corregido:** Con una posición imprecisa, por ejemplo en interiores, la app podía enviar una velocidad muy equivocada. Ahora envía la velocidad y el rumbo solo si la posición tiene una precisión de 20 m o mejor.
 - **Corregido:** Con el teléfono orientado al norte, la app podía enviar la dirección yaw como 360°. Ahora envía 0°.

@@ -43,6 +43,7 @@ enum ReleaseNotes {
             version: "1.2.0", build: nil, date: day(2026, 12, 20),
             highlights: [],
             changes: [
+                Change(.new, LocalizedStringResource("Under Settings → Account you can delete your account. If you created it with Try optiCLOUD, your tenant with its devices and data is deleted as well.", comment: "Change in version 1.2")),
                 Change(.improved, LocalizedStringResource("When you pick another device, the settings that optiCLOUD managed for the previous device go back to their defaults. Your own settings stay.", comment: "Change in version 1.2")),
                 Change(.fixed, LocalizedStringResource("With a rough position, for example indoors, the app could send a speed that was far off. It now sends speed and course only when the position is accurate to 20 m or better.", comment: "Change in version 1.2")),
                 Change(.fixed, LocalizedStringResource("A phone facing north could send the direction yaw as 360°. It now sends 0°.", comment: "Change in version 1.2")),

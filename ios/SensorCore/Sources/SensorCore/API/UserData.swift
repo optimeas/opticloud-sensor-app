@@ -41,3 +41,23 @@ public enum AccountDeletion: Hashable, Sendable {
     /// Nothing: an administrator set the account up.
     case askAdministrator
 }
+
+/// The terms of use for free accounts (see `docs/spec/onboarding.md`, Terms of use).
+public struct Terms: Hashable, Sendable {
+    static let freeAccount = "FREE_ACCOUNT"
+
+    public let type: String
+    /// The language of the text, such as `en-US`.
+    public let lang: String
+    /// The version: the time of the last change, in milliseconds since 1970.
+    public let updateTime: Int64
+    /// The text in HTML.
+    public let text: String
+
+    public init(type: String = "FREE_ACCOUNT", lang: String, updateTime: Int64, text: String) {
+        self.type = type
+        self.lang = lang
+        self.updateTime = updateTime
+        self.text = text
+    }
+}

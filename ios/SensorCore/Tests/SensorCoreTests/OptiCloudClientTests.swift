@@ -364,31 +364,72 @@ struct OptiCloudClientTests {
 struct OnboardingClientTests {
     let address = ServerAddress(parsing: "https://cloud.example.com")!
 
-    @Test func registrationSendsTrimmedLowerCaseInputWithoutToken() async throws {
-        let transport = MockTransport([.init(status: 200, body: #"{"id":{"id":"u1"},"email":"anna@example.com"}"#)])
+    static let terms = Terms(lang: "en-US", updateTime: 1_797_000_000_000, text: "<p>Terms</p>")
+
+    @Test func registrationSendsTheAcceptedTermsAndAccepts202WithoutBody() async throws {
+        let transport = MockTransport([.init(status: 202, body: "")])
         let client = OptiCloudClient(address: address, transport: transport)
-        try await client.register(email: " Anna@Example.com ", firstName: " Anna ", lastName: "Muster")
+        try await client.register(email: " Anna@Example.com ", firstName: " Anna ", lastName: "Muster", terms: Self.terms)
         let request = try #require(transport.requests.first)
         #expect(request.url?.path() == "/api/noauth/registration")
         #expect(request.httpMethod == "POST")
         #expect(request.value(forHTTPHeaderField: "X-Authorization") == nil)
-        #expect(try body(of: request) == .object(["email": .string("anna@example.com"), "firstName": .string("Anna"), "lastName": .string("Muster")]))
+        #expect(try body(of: request) == .object([
+            "email": .string("anna@example.com"), "firstName": .string("Anna"), "lastName": .string("Muster"),
+            "lang": .string("en-US"), "acceptedTermsVersion": .number(1_797_000_000_000),
+        ]))
     }
 
-    @Test func registrationOfAnExistingAddressIsRecognized() async throws {
-        let transport = MockTransport([.init(status: 400, body: #"{"message":"User with specified email already exists!","errorCode":31,"status":400}"#)])
-        let client = OptiCloudClient(address: address, transport: transport)
-        await #expect(throws: OptiCloudClient.RegistrationError.accountExists) {
-            try await client.register(email: "anna@example.com", firstName: "Anna", lastName: "Muster")
+    @Test(arguments: [
+        (400, #"{"message":"Terms changed","errorCode":31,"status":400}"#, OptiCloudClient.RegistrationError.refused),
+        (404, "", .unavailable),
+        (429, #"{"message":"Too many","errorCode":33,"status":429}"#, .tooManyAttempts),
+        (400, #"{"message":"Too many","errorCode":33,"status":400}"#, .tooManyAttempts),
+    ])
+    func registrationErrors(status: Int, body: String, error: OptiCloudClient.RegistrationError) async throws {
+        let client = OptiCloudClient(address: address, transport: MockTransport([.init(status: status, body: body)]))
+        await #expect(throws: error) {
+            try await client.register(email: "anna@example.com", firstName: "Anna", lastName: "Muster", terms: Self.terms)
         }
     }
 
-    @Test func registrationWithAnInvalidAddressIsRecognized() async throws {
-        let transport = MockTransport([.init(status: 400, body: #"{"message":"Email is invalid","errorCode":31,"status":400}"#)])
+    @Test func termsOfFreeAccountsAreReadInTheLanguageOfTheApp() async throws {
+        let transport = MockTransport([.init(status: 200, body: #"{"defaultPolicy":{"type":"FREE_ACCOUNT","lang":"de-DE","updateTime":1797000000000,"text":"<p>Bedingungen</p>"},"other":1}"#)])
         let client = OptiCloudClient(address: address, transport: transport)
-        await #expect(throws: OptiCloudClient.RegistrationError.invalidInput(message: "Email is invalid")) {
-            try await client.register(email: "anna", firstName: "Anna", lastName: "Muster")
+        let terms = try await client.freeAccountTerms(language: "de")
+        #expect(terms == Terms(lang: "de-DE", updateTime: 1_797_000_000_000, text: "<p>Bedingungen</p>"))
+        let request = try #require(transport.requests.first)
+        #expect(request.url?.path() == "/api/noauth/policy-template")
+        let query = URLComponents(url: request.url!, resolvingAgainstBaseURL: false)!.queryItems ?? []
+        #expect(query == [URLQueryItem(name: "type", value: "FREE_ACCOUNT"), URLQueryItem(name: "lang", value: "de")])
+    }
+
+    @Test(arguments: [
+        (200, #"{"defaultPolicy":{"type":"GENERAL","lang":"en-US","updateTime":1,"text":"x"}}"#),
+        (200, #"{"defaultPolicy":{"updateTime":1687171419611,"text":"<p>General</p>"},"tenant":null}"#),
+        (404, ""),
+    ])
+    func termsOfAnOlderOrClosedServerMeanNoNewAccounts(status: Int, body: String) async throws {
+        let client = OptiCloudClient(address: address, transport: MockTransport([.init(status: status, body: body)]))
+        await #expect(throws: OptiCloudClient.RegistrationError.unavailable) {
+            try await client.freeAccountTerms(language: "en")
         }
+    }
+
+    @Test func deletingTheAccountSendsThePassword() async throws {
+        let transport = MockTransport([.init(status: 204, body: "")])
+        let client = OptiCloudClient(address: address, tokens: TokenPair(token: jwt(["projectId": "p1", "exp": 4_000_000_000]), refreshToken: "r"), transport: transport)
+        try await client.deleteAccount(password: "secret")
+        let request = try #require(transport.requests.first)
+        #expect(request.url?.path() == "/api/account/delete")
+        #expect(request.httpMethod == "POST")
+        #expect(try body(of: request) == .object(["password": .string("secret")]))
+    }
+
+    @Test func deletingTheAccountWithAWrongPassword() async throws {
+        let transport = MockTransport([.init(status: 400, body: #"{"message":"Wrong password","status":400}"#)])
+        let client = OptiCloudClient(address: address, tokens: TokenPair(token: jwt(["projectId": "p1", "exp": 4_000_000_000]), refreshToken: "r"), transport: transport)
+        await #expect(throws: OptiCloudClient.WrongPassword()) { try await client.deleteAccount(password: "wrong") }
     }
 
     @Test func dashboardFromTemplateReadsDefaultsCreatesAndSetsTheAttribute() async throws {

@@ -4,6 +4,10 @@ Every version of the iOS app, newest first, in the format of [Keep a Changelog](
 
 ## 1.2.0 – 2026-12-20
 
+### Added
+
+- Under Settings → Account you can delete your account. If you created it with Try optiCLOUD, your tenant with its devices and data is deleted as well.
+
 ### Changed
 
 - When you pick another device, the settings that optiCLOUD managed for the previous device go back to their defaults. Your own settings stay.

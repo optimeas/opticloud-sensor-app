@@ -72,6 +72,16 @@ En **Ajustes → Cuenta** cierras la sesión. Cerrar sesión no detiene el enví
 
 En **Ajustes → Dispositivo** toca **Elegir otro dispositivo**. Si en la cola sin conexión quedan valores aún no entregados, la app te dice cuántos son. Pertenecen al dispositivo anterior y se descartan si eliges otro.
 
+## Eliminar la cuenta
+
+En **Ajustes → Cuenta** encuentras **Eliminar cuenta** mientras tienes la sesión iniciada. Lo que se elimina depende de cómo se creó tu cuenta:
+
+- Si la creaste con **Probar optiCLOUD**, la eliminas con tu contraseña junto con tu Tenant, sus dispositivos, Dashboards y todos los datos.
+- Si eres usuario de un Tenant así, pero no su administrador, eliminas solo tu propia cuenta. El Tenant se mantiene.
+- Si un administrador creó tu cuenta, dirígete al administrador de tu Tenant.
+
+La eliminación no se puede deshacer. Después, la app detiene el envío, cierra tu sesión y quita del teléfono el dispositivo, los valores aún no enviados y tus notas aún no enviadas. Tus propios ajustes se mantienen.
+
 ---
 
 Esta documentación está publicada bajo la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Atribución: optiMEAS GmbH y optiMEAS Switzerland GmbH.

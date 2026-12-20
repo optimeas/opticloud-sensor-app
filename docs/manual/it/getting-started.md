@@ -72,6 +72,16 @@ In **Impostazioni → Account** esci dal tuo account. Uscire non interrompe l’
 
 In **Impostazioni → Dispositivo** tocca **Scegli un altro dispositivo**. Se nella coda offline ci sono ancora valori non consegnati, l’app ti dice quanti sono. Appartengono al dispositivo precedente e vengono scartati se ne scegli un altro.
 
+## Eliminare l’account
+
+In **Impostazioni → Account** trovi **Elimina account** finché hai effettuato l’accesso. Cosa viene eliminato dipende da come è nato il tuo account:
+
+- Se l’hai creato con **Prova optiCLOUD**, lo elimini con la tua password insieme al tuo Tenant, ai suoi dispositivi, ai Dashboard e a tutti i dati.
+- Se sei un utente di un Tenant di questo tipo ma non il suo amministratore, elimini solo il tuo account. Il Tenant resta.
+- Se il tuo account è stato creato da un amministratore, rivolgiti all’amministratore del tuo Tenant.
+
+L’eliminazione non può essere annullata. Dopo, l’app interrompe l’invio, ti disconnette e rimuove dal telefono il dispositivo, i valori non ancora inviati e le tue note non ancora inviate. Le tue impostazioni restano.
+
 ---
 
 Questa documentazione è distribuita con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it). Attribuzione: optiMEAS GmbH e optiMEAS Switzerland GmbH.

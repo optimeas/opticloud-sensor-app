@@ -59,10 +59,6 @@ Dans l’onglet **Live**, vous écrivez une note avec le bouton **Note** en bas 
 
 Avec **Navigateur**, vous ouvrez la page actuelle dans le navigateur du téléphone. Vous vous y connectez vous-même. Les pages d’autres sites web s’ouvrent aussi dans le navigateur.
 
-## Supprimer le compte
-
-Sous **Paramètres → Compte**, vous trouvez **Supprimer le compte**. Si vous avez créé votre compte avec **Essayer optiCLOUD**, vous le supprimez à cet endroit avec votre mot de passe, en même temps que votre Tenant, ses appareils et toutes ses données. Cette action est irréversible. L’app arrête l’envoi et retire du téléphone l’appareil et les notes qui ne sont pas encore envoyées. Si un administrateur a créé votre compte, adressez-vous à l’administrateur de votre Tenant.
-
 ## Langue
 
 L’app suit la langue du téléphone. À partir d’Android 13, vous pouvez choisir une langue propre à l’app dans ses paramètres système.

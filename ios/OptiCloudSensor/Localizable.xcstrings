@@ -938,34 +938,6 @@
         }
       }
     },
-    "An account with this e-mail address already exists. Sign in with it." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Es gibt bereits ein Konto mit dieser E-Mail-Adresse. Melde dich damit an."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un compte existe déjà avec cette adresse e-mail. Connectez-vous avec celui-ci."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esiste già un account con questo indirizzo e-mail. Accedi con quello."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ya existe una cuenta con esta dirección de correo electrónico. Inicia sesión con ella."
-          }
-        }
-      }
-    },
     "An estimate: the app counts what it sends and receives, and adds an allowance for encryption and the network protocols. Your carrier may count differently." : {
       "localizations" : {
         "de" : {
@@ -2928,7 +2900,8 @@
             "value" : "Favoritos"
           }
         }
-      }
+      },
+      "comment" : "Highlight of version 0.8"
     },
     "First name" : {
       "localizations" : {
@@ -3069,35 +3042,8 @@
             "value" : "Alto"
           }
         }
-      }
-    },
-    "I accept the privacy policy of optiMEAS." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ich akzeptiere die Datenschutzerklärung von optiMEAS."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "J’accepte la politique de confidentialité d’optiMEAS."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Accetto l’informativa sulla privacy di optiMEAS."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acepto la política de privacidad de optiMEAS."
-          }
-        }
-      }
+      },
+      "comment" : "Priority of a note"
     },
     "Ignored %@" : {
       "localizations" : {
@@ -4283,34 +4229,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Aún no tienes cuenta? Crea una con un Tenant propio. La app te configura después un dispositivo y un Dashboard."
-          }
-        }
-      }
-    },
-    "No e-mail? Look in the spam folder. If the address is wrong, go back and correct it." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keine E-Mail? Schau im Spam-Ordner nach. Ist die Adresse falsch, geh zurück und korrigiere sie."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pas d’e-mail ? Regardez dans le dossier des spams. Si l’adresse est fausse, revenez en arrière pour la corriger."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessuna e-mail? Controlla la cartella spam. Se l’indirizzo è sbagliato, torna indietro e correggilo."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿No te ha llegado? Mira en la carpeta de spam. Si la dirección es incorrecta, vuelve atrás y corrígela."
           }
         }
       }
@@ -8966,6 +8884,35 @@
         }
       }
     },
+    "Under Settings → Account you can delete your account. If you created it with Try optiCLOUD, your tenant with its devices and data is deleted as well." : {
+      "comment" : "Change in version 1.2",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter Einstellungen → Konto kannst du dein Konto löschen. Hast du es mit optiCLOUD ausprobieren angelegt, wird auch dein Tenant mit seinen Geräten und Daten gelöscht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sous Réglages → Compte, vous pouvez supprimer votre compte. Si vous l’avez créé avec Essayer optiCLOUD, votre Tenant est également supprimé avec ses appareils et ses données."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Impostazioni → Account puoi eliminare il tuo account. Se l’hai creato con Prova optiCLOUD, viene eliminato anche il tuo Tenant con i suoi dispositivi e i dati."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Ajustes → Cuenta puedes eliminar tu cuenta. Si la creaste con Probar optiCLOUD, también se elimina tu Tenant con sus dispositivos y datos."
+          }
+        }
+      }
+    },
     "Unknown" : {
       "localizations" : {
         "de" : {
@@ -10134,6 +10081,650 @@
     },
     "↑ %@  ↓ %@" : {
       "shouldTranslate" : false
+    },
+    "About Deleting an Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über das Löschen eines Kontos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de la suppression d’un compte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informazioni sull’eliminazione di un account"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de eliminar una cuenta"
+          }
+        }
+      }
+    },
+    "Account Is Being Deleted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto wird gelöscht"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le compte est en cours de suppression"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’account viene eliminato"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cuenta se está eliminando"
+          }
+        }
+      }
+    },
+    "An administrator set up your account. To delete it, ask the administrator of your tenant." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Konto hat ein Administrator eingerichtet. Um es zu löschen, wende dich an den Administrator deines Tenants."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un administrateur a créé votre compte. Pour le supprimer, adressez-vous à l’administrateur de votre Tenant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo account è stato creato da un amministratore. Per eliminarlo, rivolgiti all’amministratore del tuo Tenant."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un administrador creó tu cuenta. Para eliminarla, pide al administrador de tu Tenant."
+          }
+        }
+      }
+    },
+    "Delete Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto löschen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le compte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina account"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar cuenta"
+          }
+        }
+      }
+    },
+    "Delete Account?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto löschen?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le compte ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare l’account?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar la cuenta?"
+          }
+        }
+      }
+    },
+    "Enter your password to confirm." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib zur Bestätigung dein Passwort ein."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez votre mot de passe pour confirmer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci la password per confermare."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce tu contraseña para confirmar."
+          }
+        }
+      }
+    },
+    "I accept the terms of use and the privacy policy of optiMEAS." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung von optiMEAS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’accepte les conditions d’utilisation et la politique de confidentialité d’optiMEAS."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accetto le condizioni d’uso e l’informativa sulla privacy di optiMEAS."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acepto las condiciones de uso y la política de privacidad de optiMEAS."
+          }
+        }
+      }
+    },
+    "It cannot be undone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das lässt sich nicht rückgängig machen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette action est irréversible."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non si può annullare."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede deshacer."
+          }
+        }
+      }
+    },
+    "New accounts cannot be created on this server at the moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Server lassen sich zurzeit keine neuen Konten anlegen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’est pas possible de créer de nouveaux comptes sur ce serveur pour le moment."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al momento non è possibile creare nuovi account su questo server."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En este momento no se pueden crear cuentas nuevas en este servidor."
+          }
+        }
+      }
+    },
+    "No e-mail? Look in the spam folder. If an account with this address exists, no e-mail comes; then sign in with it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine E-Mail? Schau im Spam-Ordner nach. Gibt es schon ein Konto mit dieser Adresse, kommt keine E-Mail; melde dich dann damit an."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’e-mail ? Regardez dans le dossier des spams. Si un compte existe déjà avec cette adresse, aucun e-mail n’arrive ; connectez-vous alors avec ce compte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna e-mail? Guarda nella cartella spam. Se esiste già un account con questo indirizzo, non arriva nessuna e-mail; in tal caso accedi con quello."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿No llega el correo? Mira en la carpeta de spam. Si ya existe una cuenta con esta dirección, no llega ningún correo; en ese caso inicia sesión con ella."
+          }
+        }
+      }
+    },
+    "Read the terms of use first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lies zuerst die Nutzungsbedingungen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisez d’abord les conditions d’utilisation."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi prima le condizioni d’uso."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee primero las condiciones de uso."
+          }
+        }
+      }
+    },
+    "Reading the terms of use …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsbedingungen werden geladen …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des conditions d’utilisation …"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento delle condizioni d’uso …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando las condiciones de uso …"
+          }
+        }
+      }
+    },
+    "Reading your account …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Konto wird gelesen …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture de votre compte …"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura del tuo account …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo tu cuenta …"
+          }
+        }
+      }
+    },
+    "Terms of Use" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsbedingungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions d’utilisation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condizioni d’uso"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condiciones de uso"
+          }
+        }
+      }
+    },
+    "The password is not correct." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Passwort ist nicht richtig."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mot de passe n’est pas correct."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La password non è corretta."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La contraseña no es correcta."
+          }
+        }
+      }
+    },
+    "The terms of use have changed. Please read and accept them again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Nutzungsbedingungen haben sich geändert. Bitte lies und akzeptiere sie erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les conditions d’utilisation ont changé. Veuillez les lire et les accepter à nouveau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le condizioni d’uso sono cambiate. Leggile e accettale di nuovo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las condiciones de uso han cambiado. Léelas y acéptalas de nuevo."
+          }
+        }
+      }
+    },
+    "There were too many new accounts from this network. Please try again later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus diesem Netz wurden zu viele neue Konten angelegt. Bitte versuche es später noch einmal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trop de nouveaux comptes ont été créés depuis ce réseau. Veuillez réessayer plus tard."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da questa rete sono stati creati troppi nuovi account. Riprova più tardi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se han creado demasiadas cuentas nuevas desde esta red. Inténtalo de nuevo más tarde."
+          }
+        }
+      }
+    },
+    "This cannot be undone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das lässt sich nicht rückgängig machen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette action est irréversible."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non si può annullare."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede deshacer."
+          }
+        }
+      }
+    },
+    "This deletes your account and your tenant with all its users, devices, dashboards, and data." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit löschst du dein Konto und deinen Tenant mit allen Benutzern, Geräten, Dashboards und Daten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela supprime votre compte et votre Tenant avec tous ses utilisateurs, appareils, Dashboards et données."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Così elimini il tuo account e il tuo Tenant con tutti i suoi utenti, dispositivi, Dashboard e dati."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto elimina tu cuenta y tu Tenant con todos sus usuarios, dispositivos, Dashboards y datos."
+          }
+        }
+      }
+    },
+    "This deletes your own account. The tenant and its data stay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit löschst du dein eigenes Konto. Der Tenant und seine Daten bleiben."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela supprime votre propre compte. Le Tenant et ses données restent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Così elimini il tuo account. Il Tenant e i suoi dati restano."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto elimina tu propia cuenta. El Tenant y sus datos se mantienen."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        }
+      }
+    },
+    "Wrong Address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falsche Adresse"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse erronée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indirizzo sbagliato"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirección incorrecta"
+          }
+        }
+      }
+    },
+    "optiCLOUD deletes your account. You are signed out, and the app no longer sends to the device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optiCLOUD löscht dein Konto. Du bist abgemeldet, und die App sendet nicht mehr an das Gerät."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optiCLOUD supprime votre compte. Vous êtes déconnecté, et l’app n’envoie plus vers l’appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optiCLOUD elimina il tuo account. Sei disconnesso e l’app non invia più al dispositivo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optiCLOUD elimina tu cuenta. Se ha cerrado tu sesión y la app ya no envía al dispositivo."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

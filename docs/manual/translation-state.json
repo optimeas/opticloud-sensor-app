@@ -1,52 +1,52 @@
 {
   "pages": {
     "es": {
-      "android.md": "92493c39a15b0bdf9baa377c121853c19000c1833ea2441c3c800cb96b7133f0",
+      "android.md": "eaedc9048c9751e1c64643935b48e9e4b08f0892dd2c714afcadafbcd142196d",
       "background.md": "1684c23081144861fc69601ab9d5a425f5c668a60ab19aeab87b506b68693580",
       "data-volume.md": "785b0e67ea81e1e036f3244bedadc3734a97ec13b1be06d6a387e0cacca3f77c",
       "device-in-opticloud.md": "2ba25f7589e8db51066646c4bb16933c197ed0fcbf94978c76614a5432d8611e",
       "diagnosis.md": "68c29b7c04694b157cfebd4721c646a70bc12ed4223045644954efce853b5201",
       "favorites.md": "434e02db700e1f122d8c1800f970b5d9a451a58648ff20c8e283d974e3ef7d11",
-      "getting-started.md": "0b16926120b5866385cf9c98d5976f3254997e8993619b9fb08598500e25ffd8",
+      "getting-started.md": "9b5e468232b2a55183787a3ab39c420f87ded91b7dc2391a968ebba1aa9d74ad",
       "index.md": "fe4041a2dc0b89c7a6d5a1fbd2ee18ddf15c495d77bee70a95083a34daabaaa7",
       "notes.md": "b2d1a7dc46b544207a708705efd30440185d0811b83adafb9134464b2df61d4e",
       "open-source.md": "da208027bebc0097dc4e9815f63e22e6c68fe8cb1c0a9828152d84a410b22b3e",
       "privacy.md": "153c1a6452275b0d7d54b7bbc68dd33d7207192fed2b6e246bab9bee6306f34a",
       "sending.md": "375056b8046eff1b96906a0eece172c4aff89e0c1a42d4f7803ebf77aeee3c98",
       "sensors.md": "6973d48f420ae9883e26d6b501b3457cf589d55faa6a6223cec90b40a1a7a1c8",
-      "whats-new.md": "62d381662bc1e7a11e4f2d1db887cf8f2f3eb7604e20e4b56b1d36ee15668f72"
+      "whats-new.md": "7234488e3d88661cf3626f51b299796af901d490a5bb2cc97358264c3c14d01a"
     },
     "fr": {
-      "android.md": "92493c39a15b0bdf9baa377c121853c19000c1833ea2441c3c800cb96b7133f0",
+      "android.md": "eaedc9048c9751e1c64643935b48e9e4b08f0892dd2c714afcadafbcd142196d",
       "background.md": "1684c23081144861fc69601ab9d5a425f5c668a60ab19aeab87b506b68693580",
       "data-volume.md": "785b0e67ea81e1e036f3244bedadc3734a97ec13b1be06d6a387e0cacca3f77c",
       "device-in-opticloud.md": "2ba25f7589e8db51066646c4bb16933c197ed0fcbf94978c76614a5432d8611e",
       "diagnosis.md": "68c29b7c04694b157cfebd4721c646a70bc12ed4223045644954efce853b5201",
       "favorites.md": "434e02db700e1f122d8c1800f970b5d9a451a58648ff20c8e283d974e3ef7d11",
-      "getting-started.md": "0b16926120b5866385cf9c98d5976f3254997e8993619b9fb08598500e25ffd8",
+      "getting-started.md": "9b5e468232b2a55183787a3ab39c420f87ded91b7dc2391a968ebba1aa9d74ad",
       "index.md": "fe4041a2dc0b89c7a6d5a1fbd2ee18ddf15c495d77bee70a95083a34daabaaa7",
       "notes.md": "b2d1a7dc46b544207a708705efd30440185d0811b83adafb9134464b2df61d4e",
       "open-source.md": "da208027bebc0097dc4e9815f63e22e6c68fe8cb1c0a9828152d84a410b22b3e",
       "privacy.md": "153c1a6452275b0d7d54b7bbc68dd33d7207192fed2b6e246bab9bee6306f34a",
       "sending.md": "375056b8046eff1b96906a0eece172c4aff89e0c1a42d4f7803ebf77aeee3c98",
       "sensors.md": "6973d48f420ae9883e26d6b501b3457cf589d55faa6a6223cec90b40a1a7a1c8",
-      "whats-new.md": "62d381662bc1e7a11e4f2d1db887cf8f2f3eb7604e20e4b56b1d36ee15668f72"
+      "whats-new.md": "7234488e3d88661cf3626f51b299796af901d490a5bb2cc97358264c3c14d01a"
     },
     "it": {
-      "android.md": "92493c39a15b0bdf9baa377c121853c19000c1833ea2441c3c800cb96b7133f0",
+      "android.md": "eaedc9048c9751e1c64643935b48e9e4b08f0892dd2c714afcadafbcd142196d",
       "background.md": "1684c23081144861fc69601ab9d5a425f5c668a60ab19aeab87b506b68693580",
       "data-volume.md": "785b0e67ea81e1e036f3244bedadc3734a97ec13b1be06d6a387e0cacca3f77c",
       "device-in-opticloud.md": "2ba25f7589e8db51066646c4bb16933c197ed0fcbf94978c76614a5432d8611e",
       "diagnosis.md": "68c29b7c04694b157cfebd4721c646a70bc12ed4223045644954efce853b5201",
       "favorites.md": "434e02db700e1f122d8c1800f970b5d9a451a58648ff20c8e283d974e3ef7d11",
-      "getting-started.md": "0b16926120b5866385cf9c98d5976f3254997e8993619b9fb08598500e25ffd8",
+      "getting-started.md": "9b5e468232b2a55183787a3ab39c420f87ded91b7dc2391a968ebba1aa9d74ad",
       "index.md": "fe4041a2dc0b89c7a6d5a1fbd2ee18ddf15c495d77bee70a95083a34daabaaa7",
       "notes.md": "b2d1a7dc46b544207a708705efd30440185d0811b83adafb9134464b2df61d4e",
       "open-source.md": "da208027bebc0097dc4e9815f63e22e6c68fe8cb1c0a9828152d84a410b22b3e",
       "privacy.md": "153c1a6452275b0d7d54b7bbc68dd33d7207192fed2b6e246bab9bee6306f34a",
       "sending.md": "375056b8046eff1b96906a0eece172c4aff89e0c1a42d4f7803ebf77aeee3c98",
       "sensors.md": "6973d48f420ae9883e26d6b501b3457cf589d55faa6a6223cec90b40a1a7a1c8",
-      "whats-new.md": "62d381662bc1e7a11e4f2d1db887cf8f2f3eb7604e20e4b56b1d36ee15668f72"
+      "whats-new.md": "7234488e3d88661cf3626f51b299796af901d490a5bb2cc97358264c3c14d01a"
     }
   },
   "source": "de"

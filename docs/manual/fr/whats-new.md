@@ -30,6 +30,7 @@ Cette page liste toutes les versions de l’app pour iOS, la plus récente en pr
 
 20 décembre 2026
 
+- **Nouveau :** Sous Réglages → Compte, vous pouvez supprimer votre compte. Si vous l’avez créé avec Essayer optiCLOUD, votre Tenant est également supprimé avec ses appareils et ses données.
 - **Amélioré :** Si vous choisissez un autre appareil, les réglages qu’optiCLOUD gérait pour l’appareil précédent reviennent à leurs valeurs par défaut. Vos propres réglages restent.
 - **Corrigé :** Avec une position imprécise, par exemple à l’intérieur, l’app pouvait envoyer une vitesse très fausse. Elle n’envoie désormais la vitesse et le cap que si la position est précise à 20 m ou mieux.
 - **Corrigé :** Un téléphone orienté vers le nord pouvait envoyer la direction yaw comme 360°. L’app envoie maintenant 0°.

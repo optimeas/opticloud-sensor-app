@@ -30,6 +30,7 @@ Questa pagina elenca tutte le versioni dell’app per iOS, la più recente per p
 
 20 dicembre 2026
 
+- **Nuovo:** In Impostazioni → Account puoi eliminare il tuo account. Se l’hai creato con Prova optiCLOUD, viene eliminato anche il tuo Tenant con i suoi dispositivi e i dati.
 - **Migliorato:** Se scegli un altro dispositivo, le impostazioni che optiCLOUD gestiva per il dispositivo precedente tornano ai valori predefiniti. Le tue impostazioni restano.
 - **Corretto:** Con una posizione imprecisa, per esempio al chiuso, l’app poteva inviare una velocità molto sbagliata. Ora invia velocità e rotta solo se la posizione è precisa entro 20 m.
 - **Corretto:** Con il telefono rivolto a nord, l’app poteva inviare la direzione yaw come 360°. Ora invia 0°.

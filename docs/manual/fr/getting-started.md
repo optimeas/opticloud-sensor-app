@@ -72,6 +72,16 @@ Sous **Réglages → Compte**, vous vous déconnectez. La déconnexion n’arrê
 
 Sous **Réglages → Appareil**, touchez **Choisir un autre appareil**. Si des valeurs pas encore livrées se trouvent dans la file hors ligne, l’app indique combien il y en a. Elles appartiennent à l’appareil précédent et sont rejetées si vous en choisissez un autre.
 
+## Supprimer le compte
+
+Sous **Réglages → Compte**, vous trouvez **Supprimer le compte** tant que vous êtes connecté. Ce qui est supprimé dépend de la façon dont votre compte a été créé :
+
+- Si vous l’avez créé avec **Essayer optiCLOUD**, vous le supprimez avec votre mot de passe, en même temps que votre Tenant, ses appareils, ses Dashboards et toutes ses données.
+- Si vous êtes utilisateur d’un tel Tenant sans en être l’administrateur, vous ne supprimez que votre propre compte. Le Tenant reste.
+- Si un administrateur a créé votre compte, adressez-vous à l’administrateur de votre Tenant.
+
+La suppression est irréversible. L’app arrête ensuite l’envoi, vous déconnecte et retire du téléphone l’appareil, les valeurs pas encore envoyées et vos notes pas encore envoyées. Vos propres réglages restent.
+
 ---
 
 Cette documentation est publiée sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Attribution : optiMEAS GmbH et optiMEAS Switzerland GmbH.

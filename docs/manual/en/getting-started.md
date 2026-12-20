@@ -72,6 +72,16 @@ Under **Settings → Account** you sign out. Signing out does not stop sending: 
 
 Under **Settings → Device** tap **Choose Another Device**. If values that have not been delivered yet are in the offline queue, the app says how many. They belong to the previous device and are discarded when you choose another one.
 
+## Deleting the account
+
+Under **Settings → Account** you find **Delete Account** while you are signed in. What is deleted depends on how your account came about:
+
+- If you created it with **Try optiCLOUD**, you delete it with your password together with your tenant, its devices, dashboards, and all its data.
+- If you are a user in such a tenant but not its administrator, you delete only your own account. The tenant stays.
+- If an administrator set up your account, ask the administrator of your tenant.
+
+Deleting cannot be undone. Afterwards the app stops sending, signs you out, and removes the device, the values not yet sent, and your notes not yet sent from the phone. Your own settings stay.
+
 ---
 
 This documentation is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution: optiMEAS GmbH and optiMEAS Switzerland GmbH.

@@ -30,6 +30,7 @@ This page lists every version of the app for iOS, newest first.
 
 December 20, 2026
 
+- **New:** Under Settings → Account you can delete your account. If you created it with Try optiCLOUD, your tenant with its devices and data is deleted as well.
 - **Improved:** When you pick another device, the settings that optiCLOUD managed for the previous device go back to their defaults. Your own settings stay.
 - **Fixed:** With a rough position, for example indoors, the app could send a speed that was far off. It now sends speed and course only when the position is accurate to 20 m or better.
 - **Fixed:** A phone facing north could send the direction yaw as 360°. It now sends 0°.
