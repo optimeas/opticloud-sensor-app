@@ -11,7 +11,7 @@ keywords:
   - impostazioni rapide
   - autorizzazioni
 last_update:
-  date: 2026-12-19
+  date: 2026-12-20
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH und optiMEAS Switzerland GmbH
@@ -48,6 +48,7 @@ In **Impostazioni → Invio → Sensori** l’app mostra solo i sensori presenti
 | `activityType` | Non esiste su Android |
 | `steps` | Solo dalla prima mezzanotte che l’app ha attraversato misurando i passi senza pause. Dopo un riavvio del telefono si ricomincia. |
 | `altitude` | Solo da Android 14 |
+| `speed`, `course` | Solo se la posizione è precisa entro 20 m |
 
 I valori dei gruppi movimento, ambiente, attività e suono dipendono inoltre dai sensori integrati nel telefono. Anche su Android l’app misura il livello sonoro solo mentre è aperta.
 

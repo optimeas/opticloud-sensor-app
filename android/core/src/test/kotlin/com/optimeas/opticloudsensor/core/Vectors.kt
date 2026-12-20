@@ -34,6 +34,7 @@ object Vectors {
         "journal-title.json",
         "test-signal.json",
         "sound-level.json",
+        "location-movement.json",
         "favorite-url.json",
         "start-screen.json",
         "whats-new-versions.json",

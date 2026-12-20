@@ -336,6 +336,7 @@
     <string name="change_new">Nuevo</string>
     <string name="change_improved">Mejorado</string>
     <string name="change_fixed">Corregido</string>
+    <string name="change_1_0_1_speed">Sin velocidad ni rumbo erróneos en reposo: ambos se envían solo si la posición tiene una precisión de 20 m o mejor.</string>
     <string name="change_1_0_0_sign_in">Inicio de sesión en optiCLOUD y elección del dispositivo de este teléfono.</string>
     <string name="change_1_0_0_trial">Probar optiCLOUD sin cuenta: la app crea una con un Tenant propio y configura un dispositivo y un Dashboard.</string>
     <string name="change_1_0_0_sensors">Sensores de movimiento, entorno, ubicación, actividad, dispositivo y sonido, y una señal de prueba.</string>

@@ -132,6 +132,12 @@ class VectorTest {
     }
 
     @Test
+    fun locationMovement() = Vectors.run("location-movement.json") { case ->
+        val accuracy = case.getValue("accuracy").jsonPrimitive.doubleOrNull
+        assertEquals(case.getValue("sent").jsonPrimitive.boolean, LocationMovement.isSent(accuracy))
+    }
+
+    @Test
     fun favoriteUrl() = Vectors.run("favorite-url.json") { case ->
         assertEquals(case.getValue("url").jsonPrimitive.contentOrNull, Favorites.url(case.string("address"), case.string("path")))
     }

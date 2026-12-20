@@ -336,6 +336,7 @@
     <string name="change_new">Nuovo</string>
     <string name="change_improved">Migliorato</string>
     <string name="change_fixed">Corretto</string>
+    <string name="change_1_0_1_speed">Niente più velocità e rotta errate da fermi: entrambe vengono inviate solo se la posizione è precisa entro 20 m.</string>
     <string name="change_1_0_0_sign_in">Accesso a optiCLOUD e scelta del dispositivo di questo telefono.</string>
     <string name="change_1_0_0_trial">Provare optiCLOUD senza account: l’app ne crea uno con un tuo tenant e configura un dispositivo e un Dashboard.</string>
     <string name="change_1_0_0_sensors">Sensori per movimento, ambiente, posizione, attività, dispositivo e suono, e un segnale di test.</string>

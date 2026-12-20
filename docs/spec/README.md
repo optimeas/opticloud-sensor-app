@@ -50,6 +50,7 @@ Numbers are compared as numbers: `0`, `0.0`, and `-0.0` are equal. A description
 | [on-change.json](vectors/on-change.json) | Which values are sent at each tick, in both send modes |
 | [aggregation.json](vectors/aggregation.json) | Mean, minimum, and maximum of aggregated values |
 | [orientation.json](vectors/orientation.json) | Roll, pitch, and yaw from gravity and the magnetic field |
+| [location-movement.json](vectors/location-movement.json) | Whether speed and course are sent, from the accuracy of the position |
 | [sound-level.json](vectors/sound-level.json) | Estimated sound level from the microphone samples |
 | [test-signal.json](vectors/test-signal.json) | The sine of the test group from the time stamp |
 | [favorite-url.json](vectors/favorite-url.json) | Address of a favorite page |

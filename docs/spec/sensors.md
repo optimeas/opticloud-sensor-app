@@ -1,6 +1,6 @@
 # Sensors
 
-**Status: draft.** Keys, units, and the list are agreed. The iOS app implements the groups `device`, `location`, `motion`, `environment`, `activity`, and `sound`; on 2026-10-25 it sent all of them to an optiCLOUD server. Sending in the background did not hold in a first test on 2026-10-26; after a fix it did in a second test the same day. The Android app implements the same groups without `activityType`; on 2026-12-18 it sent them to an optiCLOUD server, also with the screen locked. The group `health` is planned for stage 4. The group `test` is for checking the delivery.
+**Status: draft.** Keys, units, and the list are agreed. The iOS app implements the groups `device`, `location`, `motion`, `environment`, `activity`, and `sound`; on 2026-10-25 it sent all of them to an optiCLOUD server. Sending in the background did not hold in a first test on 2026-10-26; after a fix it did in a second test the same day. The Android app implements the same groups without `activityType`; on 2026-12-18 it sent them to an optiCLOUD server, also with the screen locked. The limit for [speed and course](#speed-and-course) is implemented in the Android app only. The group `health` is planned for stage 4. The group `test` is for checking the delivery.
 
 The app offers every sensor the phone has. This document defines how sensors are found, selected, and sampled, and which keys and units their values have. How the values are sent is in [messages.md](messages.md).
 
@@ -119,6 +119,12 @@ All three are in degrees. The test vectors are in [`orientation.json`](vectors/o
 | `speed` | `speed` | km/h | 0.1 | S | Speed over ground |
 | `course` | `course` | degree | 1 | S | Direction of travel, clockwise from north |
 | `locationAccuracy` | `locationAccuracy` | m | 1 | S | Horizontal accuracy of the position |
+
+#### Speed and course
+
+`speed` and `course` are left out when the horizontal accuracy of the position fix is worse than 20 m, that is, when its unrounded value is above 20, or when the fix has no accuracy. Without a good view of the satellites the platform estimates the position from radio networks, and the speed that comes with such a fix can be far off: in a recording of an Android phone on 2026-12-19, a phone at rest indoors reported about 103 km/h for minutes, with an accuracy of 150 m. The limit of 20 m removed 75 of the 77 values above 3 km/h reported at rest, and 5 of 2760 values of the rest of the recording.
+
+`latitude`, `longitude`, `altitude`, and `locationAccuracy` are sent with any accuracy: a rough position is better than none, and `locationAccuracy` says how rough it is. The test vectors are in [`location-movement.json`](vectors/location-movement.json).
 
 ### `activity`
 
