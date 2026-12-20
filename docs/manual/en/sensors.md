@@ -61,6 +61,8 @@ Ambient light (`light`) exists on Android only; iOS offers no interface for it.
 | Course | `course` | degree, clockwise from north | 1 |
 | Location accuracy | `locationAccuracy` | m | 1 |
 
+The app sends speed and course only when the position is accurate to 20 m or better. When the phone estimates the position without satellites, for example indoors, the speed can be far off. Position, altitude, and location accuracy are always sent.
+
 Location needs your permission. With "Always" the app also goes on sending in the background (see [Background and location](background.md)).
 
 ## Activity

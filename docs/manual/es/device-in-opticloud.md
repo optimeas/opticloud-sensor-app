@@ -56,6 +56,7 @@ Puedes fijar tres ajustes de la app en optiCLOUD mediante Shared Attributes del 
 - Si borras el Shared Attribute, la app conserva el último valor y el ajuste vuelve a poder cambiarse en el teléfono.
 - Un valor que la app no puede usar lo ignora y lo muestra en la pestaña [Diagnóstico](diagnosis.md). Esto vale, por ejemplo, para una frecuencia de envío fuera del rango o un nombre de sensor desconocido.
 - Si el teléfono no está conectado en ese momento, la app recoge los valores en la siguiente conexión.
+- Si eliges otro dispositivo, la app devuelve a sus valores predeterminados los ajustes que optiCLOUD gestionaba para el dispositivo anterior, y puedes volver a cambiarlos. Tus propios ajustes se mantienen. Después se aplican los Shared Attributes del nuevo dispositivo.
 
 Así puedes, por ejemplo, fijar la misma selección para todos los teléfonos de un proyecto sin configurar cada uno por separado.
 

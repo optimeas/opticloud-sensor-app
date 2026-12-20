@@ -48,7 +48,6 @@ Unter **Einstellungen → Senden → Sensoren** zeigt die App nur Sensoren, die 
 | `activityType` | Gibt es auf Android nicht |
 | `steps` | Erst ab der ersten Mitternacht, über die die App die Schritte ohne Pause gemessen hat. Nach einem Neustart des Telefons beginnt das von vorn. |
 | `altitude` | Erst ab Android 14 |
-| `speed`, `course` | Nur, wenn die Position auf 20 m oder besser genau ist |
 
 Die Werte der Gruppen Bewegung, Umgebung, Aktivität und Schall hängen außerdem davon ab, welche Sensoren das Telefon eingebaut hat. Den Schallpegel misst die App auch auf Android nur, solange sie geöffnet ist.
 
@@ -59,10 +58,6 @@ Im Tab **Live** schreibst du eine Notiz mit der Schaltfläche **Notiz** unten re
 ## Seiten von optiCLOUD
 
 Mit **Browser** öffnest du die aktuelle Seite im Browser des Telefons. Dort meldest du dich selbst an. Seiten anderer Websites öffnen sich ebenfalls im Browser.
-
-## Konto löschen
-
-Unter **Einstellungen → Konto** findest du **Konto löschen**. Hast du dein Konto mit **optiCLOUD ausprobieren** angelegt, löschst du es dort mit deinem Passwort, zusammen mit deinem Tenant, seinen Geräten und allen Daten. Das lässt sich nicht rückgängig machen. Die App beendet das Senden und entfernt das Gerät und die noch nicht gesendeten Notizen vom Telefon. Hat ein Administrator dein Konto eingerichtet, wende dich an den Administrator deines Tenants.
 
 ## Sprache
 

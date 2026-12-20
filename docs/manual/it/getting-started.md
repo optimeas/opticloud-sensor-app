@@ -55,12 +55,12 @@ Da questo momento il tab **Live** mostra i valori misurati, e in optiCLOUD arriv
 
 Con **Interrompi invio** smetti di inviare.
 
-## I tre tab
+## I quattro tab
 
 | Tab | Contenuto |
 |---|---|
 | **Live** | Avviare e interrompere l’invio, i valori attuali |
-| **Preferiti** | Aprire pagine di optiCLOUD in Safari (vedi [Preferiti](favorites.md)) |
+| **Preferiti** | Aprire pagine di optiCLOUD nell’app, con l’accesso già effettuato (vedi [Preferiti](favorites.md)) |
 | **Diagnostica** | Registro, coda offline, invio di valori di prova (vedi [Diagnostica](diagnosis.md)) |
 | **Impostazioni** | Dispositivo, Connessione, Invio, Sensori, Volume dati, Account, Informazioni |
 
@@ -71,6 +71,16 @@ In **Impostazioni → Account** esci dal tuo account. Uscire non interrompe l’
 ## Scegliere un altro dispositivo
 
 In **Impostazioni → Dispositivo** tocca **Scegli un altro dispositivo**. Se nella coda offline ci sono ancora valori non consegnati, l’app ti dice quanti sono. Appartengono al dispositivo precedente e vengono scartati se ne scegli un altro.
+
+## Eliminare l’account
+
+In **Impostazioni → Account** trovi **Elimina account** finché hai effettuato l’accesso. Cosa viene eliminato dipende da come è nato il tuo account:
+
+- Se l’hai creato con **Prova optiCLOUD**, lo elimini con la tua password insieme al tuo Tenant, ai suoi dispositivi, ai Dashboard e a tutti i dati.
+- Se sei un utente di un Tenant di questo tipo ma non il suo amministratore, elimini solo il tuo account. Il Tenant resta.
+- Se il tuo account è stato creato da un amministratore, rivolgiti all’amministratore del tuo Tenant.
+
+L’eliminazione non può essere annullata. Dopo, l’app interrompe l’invio, ti disconnette e rimuove dal telefono il dispositivo, i valori non ancora inviati e le tue note non ancora inviate. Le tue impostazioni restano.
 
 ---
 

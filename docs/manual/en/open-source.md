@@ -39,7 +39,7 @@ The app is also a complete, working example of how a device talks to optiCLOUD:
 - accepting and answering commands (RPC),
 - buffering measurements without a network and delivering them in the right order.
 
-If you want to connect a device, a gateway, or software of your own to optiCLOUD, you find a whole here, not an excerpt, one that runs in everyday use – in Swift for iOS, and soon in Kotlin for Android as well.
+If you want to connect a device, a gateway, or software of your own to optiCLOUD, you find a whole here, not an excerpt, one that runs in everyday use – in Swift for iOS and in Kotlin for Android. The app for Android is in development and not yet in the Play Store.
 
 ## An open specification
 

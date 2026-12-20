@@ -111,28 +111,82 @@ public actor OptiCloudClient {
 
     // MARK: Creating an account
 
-    /// The outcome of a registration the server refused.
+    /// Why no account was created.
     public enum RegistrationError: Error, Hashable, Sendable {
-        /// An account with this e-mail address exists.
-        case accountExists
-        /// The server did not accept the input, usually the e-mail address.
-        case invalidInput(message: String?)
+        /// Creating accounts is switched off on this server, or it has no terms of use for free accounts.
+        case unavailable
+        /// The server did not accept the registration (status 400): the terms changed, or the address was refused.
+        case refused
+        /// Too many new accounts from this network (`errorCode` 33).
+        case tooManyAttempts
+    }
+
+    /// The terms of use for free accounts in a language, or in English if the server does not have them in it
+    /// (see `docs/spec/onboarding.md`, Terms of use). Needs no sign-in.
+    public func freeAccountTerms(language: String) async throws -> Terms {
+        struct Policy: Decodable {
+            let type: String?
+            let lang: String?
+            let updateTime: Int64?
+            let text: String?
+        }
+        struct Answer: Decodable { let defaultPolicy: Policy? }
+        do {
+            let answer: Answer = try await send("GET", "/api/noauth/policy-template", query: [
+                URLQueryItem(name: "type", value: Terms.freeAccount),
+                URLQueryItem(name: "lang", value: language),
+            ])
+            // An older server ignores the type and answers with its general terms.
+            guard let policy = answer.defaultPolicy, policy.type == Terms.freeAccount,
+                  let lang = policy.lang, let version = policy.updateTime, let text = policy.text
+            else { throw RegistrationError.unavailable }
+            return Terms(lang: lang, updateTime: version, text: text)
+        } catch OptiCloudError.api(404, _), OptiCloudError.http(404) {
+            throw RegistrationError.unavailable
+        }
     }
 
     /// Creates a tenant and a user in it, who gets an e-mail to activate the account
-    /// (see `docs/spec/onboarding.md`, Creating an account). Needs no sign-in.
-    public func register(email: String, firstName: String, lastName: String) async throws {
+    /// (see `docs/spec/onboarding.md`, Creating an account). Needs no sign-in. The server answers the same for an
+    /// address that has an account.
+    public func register(email: String, firstName: String, lastName: String, terms: Terms) async throws {
+        struct Registration: Encodable, Sendable {
+            let email, firstName, lastName, lang: String
+            let acceptedTermsVersion: Int64
+        }
+        let registration = Registration(
+            email: email.trimmingCharacters(in: .whitespaces).lowercased(),
+            firstName: firstName.trimmingCharacters(in: .whitespaces),
+            lastName: lastName.trimmingCharacters(in: .whitespaces),
+            lang: terms.lang,
+            acceptedTermsVersion: terms.updateTime
+        )
         do {
-            let _: JSONValue = try await send("POST", "/api/noauth/registration", body: [
-                "email": email.trimmingCharacters(in: .whitespaces).lowercased(),
-                "firstName": firstName.trimmingCharacters(in: .whitespaces),
-                "lastName": lastName.trimmingCharacters(in: .whitespaces),
-            ])
-        } catch OptiCloudError.api(400, let body) {
-            if body.message?.localizedCaseInsensitiveContains("exist") == true { throw RegistrationError.accountExists }
-            throw RegistrationError.invalidInput(message: body.message)
-        } catch OptiCloudError.http(400) {
-            throw RegistrationError.invalidInput(message: nil)
+            let _: Empty = try await send("POST", "/api/noauth/registration", body: registration)
+        } catch let error as OptiCloudError where error.errorCode == OptiCloudError.Code.tooManyAttempts {
+            throw RegistrationError.tooManyAttempts
+        } catch OptiCloudError.api(404, _), OptiCloudError.http(404) {
+            throw RegistrationError.unavailable
+        } catch OptiCloudError.api(400, _), OptiCloudError.http(400) {
+            throw RegistrationError.refused
+        }
+    }
+
+    // MARK: Deleting the account
+
+    /// The password was not correct.
+    public struct WrongPassword: Error, Hashable, Sendable {
+        public init() {}
+    }
+
+    /// Deletes the account of the signed-in user, and with a tenant administrator of a self-created tenant the tenant
+    /// (see `docs/spec/onboarding.md`, Deleting the account). Throws `WrongPassword` on status 400. Afterwards the
+    /// session is not valid any more.
+    public func deleteAccount(password: String) async throws {
+        do {
+            let _: Empty = try await authorized("POST", "/api/account/delete", body: ["password": password])
+        } catch OptiCloudError.api(400, _), OptiCloudError.http(400) {
+            throw WrongPassword()
         }
     }
 
@@ -235,10 +289,19 @@ public actor OptiCloudClient {
 
     // MARK: Favorites
 
-    /// The favorites the user keeps in the web application (see `docs/spec/favorites.md`).
+    /// The data of the signed-in user in the project of the session: the favorites of the role
+    /// (see `docs/spec/favorites.md`) and who the user is (see `docs/spec/onboarding.md`, Deleting the account).
+    public func userData() async throws -> UserData {
+        guard let projectId = claims?.projectId else { throw OptiCloudError.unexpectedAnswer }
+        let data: JSONValue = try await authorized(
+            "GET", "/api/user-data", query: [URLQueryItem(name: "projectId", value: projectId)]
+        )
+        return UserData(data)
+    }
+
+    /// The favorites the user keeps in the web application, for the role of the session (see `docs/spec/favorites.md`).
     public func webFavorites() async throws -> [Favorite] {
-        let user: JSONValue = try await authorized("GET", "/api/auth/user")
-        return WebFavorites.favorites(inUser: user)
+        try await userData().favorites
     }
 
     /// All dashboards of a project.

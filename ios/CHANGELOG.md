@@ -2,6 +2,22 @@
 
 Every version of the iOS app, newest first, in the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The app shows the same changes in its version history (`OptiCloudSensor/WhatsNew/ReleaseNotes.swift`), and the user manual on the page [What's New](../docs/manual/en/whats-new.md). A change to one goes into all three. The behavior of the screens is in [docs/spec/whats-new.md](../docs/spec/whats-new.md).
 
+## 1.2.0 – 2026-12-20
+
+### Added
+
+- Under Settings → Account you can delete your account. If you created it with Try optiCLOUD, your tenant with its devices and data is deleted as well.
+
+### Changed
+
+- When you pick another device, the settings that optiCLOUD managed for the previous device go back to their defaults. Your own settings stay.
+
+### Fixed
+
+- With a rough position, for example indoors, the app could send a speed that was far off. It now sends speed and course only when the position is accurate to 20 m or better.
+- A phone facing north could send the direction yaw as 360°. It now sends 0°.
+- The section In optiCLOUD of the tab Favorites stayed empty. It now shows the favorites of your role in the tenant.
+
 ## 1.1.0 – 2026-12-15
 
 ### Added

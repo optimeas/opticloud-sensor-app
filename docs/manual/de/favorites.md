@@ -25,7 +25,7 @@ Der Tab **Favoriten** öffnet Seiten der optiCLOUD-Webanwendung direkt in der Ap
 | Bereich | Inhalt |
 |---|---|
 | ganz oben | Das Standard-Dashboard. Ist keines festgelegt, die **optiCLOUD-Startseite**. |
-| **In optiCLOUD** | Die Favoriten, die du in der optiCLOUD-Webanwendung angelegt hast, in derselben Reihenfolge |
+| **In optiCLOUD** | Die Favoriten, die du in der optiCLOUD-Webanwendung angelegt hast, in derselben Reihenfolge. Sie gehören zu deiner Rolle im Tenant. |
 | **Auf diesem Telefon** | Seiten, die du in der App hinzugefügt hast |
 
 Die Favoriten aus optiCLOUD änderst du in der Webanwendung; die App zeigt sie nur an. Sie liest sie jedes Mal, wenn du den Tab öffnest, und wenn du die Liste nach unten ziehst. Ohne Netz zeigt sie den letzten Stand.

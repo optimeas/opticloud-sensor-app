@@ -48,7 +48,6 @@ Sous **Paramètres → Envoi → Capteurs**, l’app n’affiche que les capteur
 | `activityType` | N’existe pas sur Android |
 | `steps` | Seulement à partir du premier minuit que l’app a passé en mesurant les pas sans interruption. Après un redémarrage du téléphone, cela recommence. |
 | `altitude` | Seulement à partir d’Android 14 |
-| `speed`, `course` | Seulement si la position est précise à 20 m ou mieux |
 
 Les valeurs des groupes mouvement, environnement, activité et son dépendent aussi des capteurs intégrés au téléphone. Sur Android aussi, l’app ne mesure le niveau sonore que lorsqu’elle est ouverte.
 
@@ -59,10 +58,6 @@ Dans l’onglet **Live**, vous écrivez une note avec le bouton **Note** en bas 
 ## Pages d’optiCLOUD
 
 Avec **Navigateur**, vous ouvrez la page actuelle dans le navigateur du téléphone. Vous vous y connectez vous-même. Les pages d’autres sites web s’ouvrent aussi dans le navigateur.
-
-## Supprimer le compte
-
-Sous **Paramètres → Compte**, vous trouvez **Supprimer le compte**. Si vous avez créé votre compte avec **Essayer optiCLOUD**, vous le supprimez à cet endroit avec votre mot de passe, en même temps que votre Tenant, ses appareils et toutes ses données. Cette action est irréversible. L’app arrête l’envoi et retire du téléphone l’appareil et les notes qui ne sont pas encore envoyées. Si un administrateur a créé votre compte, adressez-vous à l’administrateur de votre Tenant.
 
 ## Langue
 

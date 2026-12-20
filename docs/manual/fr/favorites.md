@@ -25,7 +25,7 @@ L’onglet **Favoris** ouvre des pages de l’application web optiCLOUD directem
 | Section | Contenu |
 |---|---|
 | tout en haut | Le Dashboard par défaut. S’il n’y en a pas, l’**Accueil optiCLOUD**. |
-| **Dans optiCLOUD** | Les favoris que vous avez créés dans l’application web optiCLOUD, dans le même ordre |
+| **Dans optiCLOUD** | Les favoris que vous avez créés dans l’application web optiCLOUD, dans le même ordre. Ils appartiennent à votre rôle dans le Tenant. |
 | **Sur ce téléphone** | Les pages que vous avez ajoutées dans l’app |
 
 Vous modifiez les favoris d’optiCLOUD dans l’application web ; l’app ne fait que les afficher. Elle les lit chaque fois que vous ouvrez l’onglet et lorsque vous tirez la liste vers le bas. Sans réseau, elle affiche le dernier état.

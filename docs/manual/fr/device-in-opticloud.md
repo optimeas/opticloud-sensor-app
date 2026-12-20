@@ -56,6 +56,7 @@ Vous pouvez définir trois réglages de l’app dans optiCLOUD, au moyen de Shar
 - Si vous supprimez le Shared Attribute, l’app conserve la dernière valeur, et le réglage peut de nouveau être modifié sur le téléphone.
 - Une valeur que l’app ne peut pas utiliser est ignorée, et l’app l’indique dans l’onglet [Diagnostic](diagnosis.md). C’est le cas, par exemple, d’une fréquence d’envoi hors de la plage ou d’un nom de capteur inconnu.
 - Si le téléphone n’est pas connecté à ce moment-là, l’app récupère les valeurs à la connexion suivante.
+- Si vous choisissez un autre appareil, l’app remet à leurs valeurs par défaut les réglages qu’optiCLOUD gérait pour l’appareil précédent, et vous pouvez de nouveau les modifier. Vos propres réglages restent. Ensuite, les Shared Attributes du nouvel appareil s’appliquent.
 
 Vous pouvez ainsi, par exemple, définir la même sélection pour tous les téléphones d’un projet, sans régler chacun individuellement.
 

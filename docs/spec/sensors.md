@@ -1,6 +1,6 @@
 # Sensors
 
-**Status: draft.** Keys, units, and the list are agreed. The iOS app implements the groups `device`, `location`, `motion`, `environment`, `activity`, and `sound`; on 2026-10-25 it sent all of them to an optiCLOUD server. Sending in the background did not hold in a first test on 2026-10-26; after a fix it did in a second test the same day. The Android app implements the same groups without `activityType`; on 2026-12-18 it sent them to an optiCLOUD server, also with the screen locked. The limit for [speed and course](#speed-and-course) is implemented in the Android app only. The group `health` is planned for stage 4. The group `test` is for checking the delivery.
+**Status: draft.** Keys, units, and the list are agreed. The iOS app implements the groups `device`, `location`, `motion`, `environment`, `activity`, and `sound`; on 2026-10-25 it sent all of them to an optiCLOUD server. Sending in the background did not hold in a first test on 2026-10-26; after a fix it did in a second test the same day. The Android app implements the same groups without `activityType`; on 2026-12-18 it sent them to an optiCLOUD server, also with the screen locked. The group `health` is planned for stage 4. The group `test` is for checking the delivery.
 
 The app offers every sensor the phone has. This document defines how sensors are found, selected, and sampled, and which keys and units their values have. How the values are sent is in [messages.md](messages.md).
 

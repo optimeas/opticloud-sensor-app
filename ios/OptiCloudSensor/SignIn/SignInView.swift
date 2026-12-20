@@ -208,6 +208,7 @@ struct ProjectListView: View {
 struct RegisterView: View {
     @Bindable var model: SignInModel
     @FocusState private var focus: Field?
+    @State private var showsTerms = false
 
     private enum Field {
         case email, firstName, lastName
@@ -215,51 +216,95 @@ struct RegisterView: View {
 
     var body: some View {
         Form {
-            Section {
-                TextField("E-mail address", text: $model.email)
-                    .textContentType(.emailAddress)
-                    .keyboardType(.emailAddress)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .focused($focus, equals: .email)
-                    .submitLabel(.next)
-                    .onSubmit { focus = .firstName }
-                TextField("First name", text: $model.firstName)
-                    .textContentType(.givenName)
-                    .focused($focus, equals: .firstName)
-                    .submitLabel(.next)
-                    .onSubmit { focus = .lastName }
-                TextField("Last name", text: $model.lastName)
-                    .textContentType(.familyName)
-                    .focused($focus, equals: .lastName)
-                    .submitLabel(.done)
-            } footer: {
-                Text("optiCLOUD creates a tenant for you and sends you an e-mail to activate the account. There you set your password.")
-            }
-
-            Section {
-                Toggle(isOn: $model.acceptsPrivacy) {
-                    Text("I accept the privacy policy of optiMEAS.")
-                }
-                Link("Privacy Policy", destination: Self.privacyPolicy)
-            }
-
-            Section {
-                Button {
-                    focus = nil
-                    Task { await model.register() }
-                } label: {
+            switch model.terms {
+            case .loading:
+                Section {
                     HStack {
-                        Text("Create Account")
+                        Text("Reading the terms of use …")
                         Spacer()
-                        if model.isWorking { ProgressView() }
+                        ProgressView()
                     }
                 }
-                .disabled(!model.canRegister)
+            case .unavailable:
+                Section {
+                    Label("New accounts cannot be created on this server at the moment.", systemImage: "exclamationmark.circle")
+                }
+            case .failed(let message):
+                Section {
+                    Text(message)
+                    Button("Try Again") { Task { await model.loadTerms() } }
+                }
+            case .loaded(let terms):
+                form(terms)
             }
         }
         .navigationTitle("Try optiCLOUD")
-        .onAppear { focus = model.email.isEmpty ? .email : .firstName }
+        .task { await model.loadTerms() }
+        .sheet(isPresented: $showsTerms) {
+            if case .loaded(let terms) = model.terms {
+                TermsView(terms: terms)
+            }
+        }
+    }
+
+    @ViewBuilder private func form(_ terms: Terms) -> some View {
+        Section {
+            TextField("E-mail address", text: $model.email)
+                .textContentType(.emailAddress)
+                .keyboardType(.emailAddress)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .focused($focus, equals: .email)
+                .submitLabel(.next)
+                .onSubmit { focus = .firstName }
+            TextField("First name", text: $model.firstName)
+                .textContentType(.givenName)
+                .focused($focus, equals: .firstName)
+                .submitLabel(.next)
+                .onSubmit { focus = .lastName }
+            TextField("Last name", text: $model.lastName)
+                .textContentType(.familyName)
+                .focused($focus, equals: .lastName)
+                .submitLabel(.done)
+        } footer: {
+            Text("optiCLOUD creates a tenant for you and sends you an e-mail to activate the account. There you set your password.")
+        }
+        .onAppear { if focus == nil { focus = model.email.isEmpty ? .email : .firstName } }
+
+        Section {
+            Button {
+                focus = nil
+                model.hasReadTerms = true
+                showsTerms = true
+            } label: {
+                Label("Terms of Use", systemImage: "doc.text")
+            }
+            Link(destination: Self.privacyPolicy) {
+                Label("Privacy Policy", systemImage: "hand.raised")
+            }
+            Toggle(isOn: $model.acceptsTerms) {
+                Text("I accept the terms of use and the privacy policy of optiMEAS.")
+            }
+            .disabled(!model.hasReadTerms)
+        } footer: {
+            if !model.hasReadTerms {
+                Text("Read the terms of use first.")
+            }
+        }
+
+        Section {
+            Button {
+                focus = nil
+                Task { await model.register() }
+            } label: {
+                HStack {
+                    Text("Create Account")
+                    Spacer()
+                    if model.isWorking { ProgressView() }
+                }
+            }
+            .disabled(!model.canRegister)
+        }
     }
 
     /// The privacy policy of optiMEAS, in German or in English.
@@ -296,7 +341,10 @@ struct ActivationView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
-                Text("No e-mail? Look in the spam folder. If the address is wrong, go back and correct it.")
+                Button("Wrong Address") {
+                    model.correctAddress()
+                }
+                Text("No e-mail? Look in the spam folder. If an account with this address exists, no e-mail comes; then sign in with it.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

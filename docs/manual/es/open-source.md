@@ -39,7 +39,7 @@ La app es también un ejemplo completo y funcional de cómo un dispositivo se co
 - aceptar y responder comandos (RPC),
 - guardar temporalmente los valores medidos sin red y entregarlos después en el orden correcto.
 
-Quien quiera conectar a optiCLOUD su propio dispositivo, gateway o software no encuentra aquí un fragmento, sino un conjunto completo que funciona en el día a día: en Swift para iOS y pronto también en Kotlin para Android.
+Quien quiera conectar a optiCLOUD su propio dispositivo, gateway o software no encuentra aquí un fragmento, sino un conjunto completo que funciona en el día a día: en Swift para iOS y en Kotlin para Android. La app para Android está en desarrollo y aún no está en Play Store.
 
 ## Una especificación abierta
 

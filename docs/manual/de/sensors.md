@@ -61,6 +61,8 @@ Umgebungslicht (`light`) gibt es nur auf Android; iOS bietet dafür keine Schnit
 | Kurs | `course` | Grad, im Uhrzeigersinn von Nord | 1 |
 | Standortgenauigkeit | `locationAccuracy` | m | 1 |
 
+Geschwindigkeit und Kurs sendet die App nur, wenn die Position auf 20 m oder besser genau ist. Schätzt das Telefon die Position ohne Satelliten, zum Beispiel drinnen, kann die Geschwindigkeit weit danebenliegen. Position, Höhe und Standortgenauigkeit sendet die App immer.
+
 Der Standort braucht deine Erlaubnis. Mit „Immer“ sendet die App auch im Hintergrund weiter (siehe [Hintergrund und Standort](background.md)).
 
 ## Aktivität

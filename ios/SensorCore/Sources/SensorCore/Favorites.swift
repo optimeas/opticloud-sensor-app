@@ -80,10 +80,10 @@ public struct DashboardInfo: Hashable, Sendable, Decodable, Identifiable {
     }
 }
 
-/// The favorites of the user in the web application, from the answer of `GET /api/auth/user`.
+/// The favorites of the user in the web application, from the answer of `GET /api/user-data`.
 /// A favorite without a title or a path is left out.
 enum WebFavorites {
-    static func favorites(inUser user: JSONValue) -> [Favorite] {
+    static func favorites(inUserData user: JSONValue) -> [Favorite] {
         guard case .object(let user) = user,
               case .object(let info)? = user["additionalInfo"],
               case .array(let pages)? = info["favoritePages"]

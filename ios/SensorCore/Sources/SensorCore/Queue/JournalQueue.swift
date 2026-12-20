@@ -79,6 +79,12 @@ public actor JournalQueue {
         try save()
     }
 
+    /// Removes every entry of a user, for example after the account was deleted.
+    public func removeAll(userId: String) throws {
+        items.removeAll { $0.userId == userId }
+        try save()
+    }
+
     /// Lets an entry that was set aside wait again, so that the next delivery sends it.
     public func retry(id: UUID) throws {
         guard let index = items.firstIndex(where: { $0.id == id }) else { return }

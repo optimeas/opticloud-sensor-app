@@ -48,7 +48,6 @@ En **Ajustes → Envío → Sensores**, la app muestra solo los sensores que tie
 | `activityType` | No existe en Android |
 | `steps` | Solo desde la primera medianoche que la app ha pasado midiendo los pasos sin pausa. Después de reiniciar el teléfono, esto empieza de nuevo. |
 | `altitude` | Solo desde Android 14 |
-| `speed`, `course` | Solo si la posición tiene una precisión de 20 m o mejor |
 
 Los valores de los grupos movimiento, entorno, actividad y sonido dependen además de los sensores que lleva el teléfono. También en Android la app mide el nivel sonoro solo mientras está abierta.
 
@@ -59,10 +58,6 @@ En la pestaña **Live** escribes una nota con el botón **Nota** de abajo a la d
 ## Páginas de optiCLOUD
 
 Con **Navegador** abres la página actual en el navegador del teléfono. Allí inicias sesión tú. Las páginas de otros sitios web también se abren en el navegador.
-
-## Eliminar la cuenta
-
-En **Ajustes → Cuenta** encuentras **Eliminar cuenta**. Si creaste tu cuenta con **Probar optiCLOUD**, la eliminas ahí con tu contraseña, junto con tu Tenant, sus dispositivos y todos los datos. No se puede deshacer. La app detiene el envío y quita del teléfono el dispositivo y las notas que aún no se han enviado. Si un administrador creó tu cuenta, dirígete al administrador de tu Tenant.
 
 ## Idioma
 

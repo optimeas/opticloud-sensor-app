@@ -55,12 +55,12 @@ Ab jetzt zeigt der Tab **Live** die gemessenen Werte, und in optiCLOUD kommen si
 
 Mit **Senden stoppen** hörst du auf zu senden.
 
-## Die drei Tabs
+## Die vier Tabs
 
 | Tab | Inhalt |
 |---|---|
 | **Live** | Senden starten und stoppen, die aktuellen Werte |
-| **Favoriten** | Seiten von optiCLOUD in Safari öffnen (siehe [Favoriten](favorites.md)) |
+| **Favoriten** | Seiten von optiCLOUD in der App öffnen, schon angemeldet (siehe [Favoriten](favorites.md)) |
 | **Diagnose** | Protokoll, Offline-Warteschlange, Testwerte senden (siehe [Diagnose](diagnosis.md)) |
 | **Einstellungen** | Gerät, Verbindung, Senden, Sensoren, Datenvolumen, Konto, Über die App |
 
@@ -71,6 +71,16 @@ Unter **Einstellungen → Konto** meldest du dich ab. Das Abmelden beendet das S
 ## Ein anderes Gerät wählen
 
 Unter **Einstellungen → Gerät** tippst du auf **Anderes Gerät wählen**. Liegen noch nicht ausgelieferte Werte in der Offline-Warteschlange, sagt die App, wie viele es sind. Sie gehören zum bisherigen Gerät und werden verworfen, wenn du ein anderes wählst.
+
+## Konto löschen
+
+Unter **Einstellungen → Konto** findest du **Konto löschen**, solange du angemeldet bist. Was gelöscht wird, hängt davon ab, wie dein Konto entstanden ist:
+
+- Hast du es mit **optiCLOUD ausprobieren** angelegt, löschst du es mit deinem Passwort zusammen mit deinem Tenant, seinen Geräten, Dashboards und allen Daten.
+- Bist du Benutzer in einem solchen Tenant, aber nicht sein Administrator, löschst du nur dein eigenes Konto. Der Tenant bleibt.
+- Hat ein Administrator dein Konto eingerichtet, wende dich an den Administrator deines Tenants.
+
+Das Löschen lässt sich nicht rückgängig machen. Die App beendet danach das Senden, meldet dich ab und entfernt das Gerät, die noch nicht gesendeten Werte und deine noch nicht gesendeten Notizen vom Telefon. Deine eigenen Einstellungen bleiben.
 
 ---
 

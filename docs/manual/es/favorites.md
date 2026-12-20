@@ -25,7 +25,7 @@ La pestaña **Favoritos** abre páginas de la aplicación web de optiCLOUD direc
 | Sección | Contenido |
 |---|---|
 | arriba del todo | El Dashboard predeterminado. Si no hay ninguno, el **Inicio de optiCLOUD**. |
-| **En optiCLOUD** | Los favoritos que has creado en la aplicación web de optiCLOUD, en el mismo orden |
+| **En optiCLOUD** | Los favoritos que has creado en la aplicación web de optiCLOUD, en el mismo orden. Pertenecen a tu rol en el Tenant. |
 | **En este teléfono** | Las páginas que has añadido en la app |
 
 Los favoritos de optiCLOUD se cambian en la aplicación web; la app solo los muestra. Los lee cada vez que abres la pestaña y cuando deslizas la lista hacia abajo. Sin red muestra el último estado.

@@ -47,6 +47,11 @@ struct ContentView: View {
         .sheet(isPresented: $isSigningIn) {
             SignInView(app: app)
         }
+        .alert("Account Is Being Deleted", isPresented: Bindable(app).accountWasDeleted) {
+            Button("OK") {}
+        } message: {
+            Text("optiCLOUD deletes your account. You are signed out, and the app no longer sends to the device.")
+        }
         .sheet(item: $startScreen, onDismiss: startScreenClosed) { sheet in
             NavigationStack {
                 WelcomeView(screen: sheet.screen, releases: sheet.releases) { startScreen = nil }

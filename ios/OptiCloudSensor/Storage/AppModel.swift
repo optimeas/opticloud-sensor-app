@@ -29,6 +29,8 @@ final class AppModel {
     private(set) var device: SelectedDevice?
     /// The random identifier of this installation; it binds devices to this phone.
     let installationId: String
+    /// The account was deleted; the start of the app says so once.
+    var accountWasDeleted = false
     /// Called after a device was picked or forgotten. `isOtherDevice` is false when the same device was picked again.
     @ObservationIgnored var deviceChanged: ((_ device: SelectedDevice?, _ isOtherDevice: Bool) -> Void)?
 

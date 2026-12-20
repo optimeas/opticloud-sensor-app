@@ -39,7 +39,7 @@ Die App ist auch ein vollständiges, lauffähiges Beispiel dafür, wie ein Gerä
 - Befehle (RPC) annehmen und beantworten,
 - Messwerte ohne Netz zwischenspeichern und in der richtigen Reihenfolge nachliefern.
 
-Wer selbst ein Gerät, ein Gateway oder eine Software an optiCLOUD anbinden will, findet hier keinen Ausschnitt, sondern ein Ganzes, das im Alltag läuft – in Swift für iOS und bald auch in Kotlin für Android.
+Wer selbst ein Gerät, ein Gateway oder eine Software an optiCLOUD anbinden will, findet hier keinen Ausschnitt, sondern ein Ganzes, das im Alltag läuft – in Swift für iOS und in Kotlin für Android. Die App für Android ist in Entwicklung und noch nicht im Play Store.
 
 ## Eine offene Spezifikation
 

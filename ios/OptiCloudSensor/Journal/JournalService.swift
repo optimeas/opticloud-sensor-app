@@ -123,6 +123,12 @@ final class JournalService {
         }
     }
 
+    /// Removes the notes of a user that were not sent, after the account was deleted.
+    func removeNotes(ofUser userId: String) async {
+        try? await queue.removeAll(userId: userId)
+        items = await queue.items
+    }
+
     func delete(_ item: JournalQueue.Item) {
         Task {
             try? await queue.remove(id: item.id)

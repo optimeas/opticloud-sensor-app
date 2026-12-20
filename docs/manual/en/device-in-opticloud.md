@@ -56,6 +56,7 @@ You can set three settings of the app in optiCLOUD through shared attributes of 
 - When you delete the shared attribute, the app keeps the last value, and the setting can be changed on the phone again.
 - A value the app cannot use is ignored and shown on the [Diagnosis](diagnosis.md) tab. This applies, for example, to a send rate outside the range or an unknown sensor name.
 - If the phone is not connected at the moment, the app fetches the values at the next connect.
+- When you pick another device, the app sets the settings that optiCLOUD managed for the previous device back to their defaults, and you can change them again. Your own settings stay. Then the shared attributes of the new device apply.
 
 This lets you, for example, set the same selection for all phones of a project without setting up each one.
 

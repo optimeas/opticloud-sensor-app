@@ -39,7 +39,7 @@ L’app est aussi un exemple complet et fonctionnel de la manière dont un appar
 - accepter des commandes (RPC) et y répondre,
 - mettre les mesures en mémoire tampon en l’absence de réseau et les livrer dans le bon ordre.
 
-Si vous souhaitez vous-même intégrer un appareil, une passerelle ou un logiciel à optiCLOUD, vous ne trouverez pas ici un extrait, mais un ensemble complet qui fonctionne au quotidien – en Swift pour iOS et bientôt aussi en Kotlin pour Android.
+Si vous souhaitez vous-même intégrer un appareil, une passerelle ou un logiciel à optiCLOUD, vous ne trouverez pas ici un extrait, mais un ensemble complet qui fonctionne au quotidien – en Swift pour iOS et en Kotlin pour Android. L’app pour Android est en développement et pas encore sur le Play Store.
 
 ## Une spécification ouverte
 

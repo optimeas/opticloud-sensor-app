@@ -25,7 +25,7 @@ Il tab **Preferiti** apre pagine dell’applicazione web optiCLOUD direttamente 
 | Sezione | Contenuto |
 |---|---|
 | in cima | Il Dashboard predefinito. Se non è impostato, la **Home di optiCLOUD**. |
-| **In optiCLOUD** | I preferiti che hai creato nell’applicazione web optiCLOUD, nello stesso ordine |
+| **In optiCLOUD** | I preferiti che hai creato nell’applicazione web optiCLOUD, nello stesso ordine. Appartengono al tuo ruolo nel Tenant. |
 | **Su questo telefono** | Le pagine che hai aggiunto nell’app |
 
 I preferiti di optiCLOUD li modifichi nell’applicazione web; l’app li mostra soltanto. Li legge ogni volta che apri il tab e quando trascini l’elenco verso il basso. Senza rete mostra l’ultimo stato.

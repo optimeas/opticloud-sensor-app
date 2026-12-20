@@ -52,7 +52,12 @@ final class SignInModel {
     // Creating an account
     var firstName = ""
     var lastName = ""
-    var acceptsPrivacy = false
+    /// The user accepts the terms of use and the privacy policy. Possible only after the terms were read.
+    var acceptsTerms = false
+    /// The terms of use for free accounts, as read when the form opened.
+    private(set) var terms: TermsState = .loading
+    /// The user opened the terms of the version in `terms`.
+    var hasReadTerms = false
 
     var path: [SignInStep] = []
     private(set) var roles: [Role] = []
@@ -215,19 +220,55 @@ final class SignInModel {
 
     var canRegister: Bool {
         let filled = [email, firstName, lastName].allSatisfy { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-        return filled && email.contains("@") && acceptsPrivacy && !isWorking && ServerAddress(parsing: addressText) != nil
+        guard case .loaded = terms else { return false }
+        return filled && email.contains("@") && acceptsTerms && hasReadTerms && !isWorking && ServerAddress(parsing: addressText) != nil
+    }
+
+    /// The two-letter code of the language the app shows.
+    static var appLanguage: String {
+        String((Bundle.main.preferredLocalizations.first ?? "en").prefix(2))
+    }
+
+    /// Reads the terms of use for free accounts when the form opens (see `docs/spec/onboarding.md`, Terms of use).
+    func loadTerms() async {
+        guard let address = ServerAddress(parsing: addressText) else { return }
+        let previous = terms
+        if case .loaded = terms {} else { terms = .loading }
+        do {
+            terms = .loaded(try await OptiCloudClient(address: address).freeAccountTerms(language: Self.appLanguage))
+        } catch OptiCloudClient.RegistrationError.unavailable {
+            terms = .unavailable
+        } catch {
+            terms = .failed(SignInError.network(error.localizedDescription).message)
+        }
+        // The consent holds only for the version the user read.
+        if terms != previous {
+            acceptsTerms = false
+            hasReadTerms = false
+        }
     }
 
     /// Creates the account. On success the next step tells the user to activate it from the e-mail.
     func register() async {
-        guard let address = ServerAddress(parsing: addressText) else { return }
+        guard let address = ServerAddress(parsing: addressText), case .loaded(let accepted) = terms else { return }
         let client = OptiCloudClient(address: address)
         await run {
             do {
-                try await client.register(email: self.email, firstName: self.firstName, lastName: self.lastName)
-            } catch OptiCloudClient.RegistrationError.accountExists {
-                throw SignInError.accountExists
-            } catch OptiCloudClient.RegistrationError.invalidInput {
+                try await client.register(email: self.email, firstName: self.firstName, lastName: self.lastName, terms: accepted)
+            } catch OptiCloudClient.RegistrationError.unavailable {
+                self.terms = .unavailable
+                throw SignInError.registrationUnavailable
+            } catch OptiCloudClient.RegistrationError.tooManyAttempts {
+                throw SignInError.tooManyRegistrations
+            } catch OptiCloudClient.RegistrationError.refused {
+                // Another version of the terms means the user accepts again; the same version, a refused address.
+                let current = try? await client.freeAccountTerms(language: Self.appLanguage)
+                if let current, current.updateTime != accepted.updateTime {
+                    self.terms = .loaded(current)
+                    self.acceptsTerms = false
+                    self.hasReadTerms = false
+                    throw SignInError.termsChanged
+                }
                 throw SignInError.invalidEmail
             }
             self.email = self.email.trimmingCharacters(in: .whitespaces).lowercased()
@@ -236,6 +277,11 @@ final class SignInModel {
             )
             self.path.append(.activation)
         }
+    }
+
+    /// Back to the form of the registration, with the input kept.
+    func correctAddress() {
+        if path.last == .activation { path.removeLast() }
     }
 
     /// Back to the sign-in form, with the e-mail address filled in.
@@ -401,10 +447,21 @@ enum SignInError: Error, Identifiable {
     case notAccessToken
     case deviceBlocked
     case step(Step, OptiCloudError)
-    case accountExists
     case invalidEmail
+    case registrationUnavailable
+    case tooManyRegistrations
+    case termsChanged
 
     var id: String { message }
+
+    /// The error of a request, as `run` shows it.
+    static func from(_ error: Error) -> SignInError {
+        switch error {
+        case let error as SignInError: error
+        case let error as OptiCloudError: .server(error)
+        default: .network(error.localizedDescription)
+        }
+    }
 
     var message: String {
         switch self {
@@ -439,10 +496,14 @@ enum SignInError: Error, Identifiable {
             return String(localized: "You do not have the permission to bind the device to this phone.")
         case .step(.readToken, _):
             return String(localized: "You do not have the permission to read the access token of the device.")
-        case .accountExists:
-            return String(localized: "An account with this e-mail address already exists. Sign in with it.")
         case .invalidEmail:
             return String(localized: "The server did not accept the e-mail address.")
+        case .registrationUnavailable:
+            return String(localized: "New accounts cannot be created on this server at the moment.")
+        case .tooManyRegistrations:
+            return String(localized: "There were too many new accounts from this network. Please try again later.")
+        case .termsChanged:
+            return String(localized: "The terms of use have changed. Please read and accept them again.")
         }
     }
 
@@ -485,4 +546,13 @@ struct PendingRegistration: Codable, Equatable {
             }
         }
     }
+}
+
+/// The terms of use for free accounts in the form "Try optiCLOUD".
+enum TermsState: Equatable {
+    case loading
+    case loaded(Terms)
+    /// Creating accounts is not possible on this server.
+    case unavailable
+    case failed(String)
 }

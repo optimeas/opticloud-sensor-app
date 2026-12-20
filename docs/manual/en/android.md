@@ -48,7 +48,6 @@ Under **Settings → Transmission → Sensors**, the app shows only the sensors 
 | `activityType` | Not available on Android |
 | `steps` | Only from the first midnight across which the app measured the steps without a gap. After a restart of the phone, this begins again. |
 | `altitude` | Only from Android 14 on |
-| `speed`, `course` | Only when the position is accurate to 20 m or better |
 
 The values of the groups motion, environment, activity, and sound also depend on the sensors built into the phone. On Android, too, the app measures the sound level only while it is open.
 
@@ -59,10 +58,6 @@ In the tab **Live**, you write a note with the button **Note** at the bottom rig
 ## Pages of optiCLOUD
 
 With **Browser** you open the current page in the browser of the phone. You sign in there yourself. Pages of other websites open in the browser, too.
-
-## Deleting the account
-
-Under **Settings → Account** you find **Delete account**. If you created your account with **Try optiCLOUD**, you delete it there with your password, together with your tenant, its devices, and all its data. This cannot be undone. The app stops sending and removes the device and the notes not yet sent from the phone. If an administrator set up your account, ask the administrator of your tenant.
 
 ## Language
 

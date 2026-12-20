@@ -25,7 +25,7 @@ The **Favorites** tab opens pages of the optiCLOUD web application right in the 
 | Section | Content |
 |---|---|
 | at the top | The default dashboard. If none is set, the **optiCLOUD Home** page. |
-| **In optiCLOUD** | The favorites you created in the optiCLOUD web application, in the same order |
+| **In optiCLOUD** | The favorites you created in the optiCLOUD web application, in the same order. They belong to your role in the tenant. |
 | **On This Phone** | Pages you added in the app |
 
 You change the favorites from optiCLOUD in the web application; the app only shows them. It reads them each time you open the tab and when you pull the list down. Without a network it shows the last state.

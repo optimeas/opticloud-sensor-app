@@ -10,7 +10,7 @@ keywords:
   - registro de cambios
   - bienvenida
 last_update:
-  date: 2026-12-15
+  date: 2026-12-20
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH y optiMEAS Switzerland GmbH
@@ -25,6 +25,16 @@ Esta página lista todas las versiones de la app para iOS, la más reciente prim
 - En el primer inicio, la app te recibe con una **pantalla de bienvenida**. Muestra en pocos puntos lo que hace la app. Con **Empezar** pasas al inicio de sesión.
 - Después de una actualización, la app muestra una vez **Novedades de optiCLOUD Sensor** con los cambios más importantes de la versión. Si te has saltado versiones, muestra los de cada versión desde la última que viste. Con **Continuar** cierras la pantalla. Los builds nuevos de la misma versión no la vuelven a mostrar.
 - Encuentras las dos pantallas en cualquier momento en **Ajustes** → **Acerca de optiCLOUD Sensor**: **Bienvenida** e **Historial de versiones**. En el historial, cada cambio está marcado como nuevo (✦), mejorado (↑) o corregido (llave).
+
+## Versión 1.2.0
+
+20 de diciembre de 2026
+
+- **Nuevo:** En Ajustes → Cuenta puedes eliminar tu cuenta. Si la creaste con Probar optiCLOUD, también se elimina tu Tenant con sus dispositivos y datos.
+- **Mejorado:** Si eliges otro dispositivo, los ajustes que optiCLOUD gestionaba para el dispositivo anterior vuelven a sus valores predeterminados. Tus propios ajustes se mantienen.
+- **Corregido:** Con una posición imprecisa, por ejemplo en interiores, la app podía enviar una velocidad muy equivocada. Ahora envía la velocidad y el rumbo solo si la posición tiene una precisión de 20 m o mejor.
+- **Corregido:** Con el teléfono orientado al norte, la app podía enviar la dirección yaw como 360°. Ahora envía 0°.
+- **Corregido:** La sección En optiCLOUD de la pestaña Favoritos quedaba vacía. Ahora muestra los favoritos de tu rol en el Tenant.
 
 ## Versión 1.1.0
 

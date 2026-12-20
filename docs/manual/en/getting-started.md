@@ -55,12 +55,12 @@ From now on the **Live** tab shows the measured values, and they arrive in optiC
 
 **Stop Sending** stops sending.
 
-## The three tabs
+## The four tabs
 
 | Tab | Content |
 |---|---|
 | **Live** | Start and stop sending, the current values |
-| **Favorites** | Opening pages of optiCLOUD in Safari (see [Favorites](favorites.md)) |
+| **Favorites** | Opening pages of optiCLOUD in the app, already signed in (see [Favorites](favorites.md)) |
 | **Diagnosis** | Log, offline queue, sending test values (see [Diagnosis](diagnosis.md)) |
 | **Settings** | Device, connection, transmission, sensors, data volume, account, about the app |
 
@@ -71,6 +71,16 @@ Under **Settings → Account** you sign out. Signing out does not stop sending: 
 ## Choosing another device
 
 Under **Settings → Device** tap **Choose Another Device**. If values that have not been delivered yet are in the offline queue, the app says how many. They belong to the previous device and are discarded when you choose another one.
+
+## Deleting the account
+
+Under **Settings → Account** you find **Delete Account** while you are signed in. What is deleted depends on how your account came about:
+
+- If you created it with **Try optiCLOUD**, you delete it with your password together with your tenant, its devices, dashboards, and all its data.
+- If you are a user in such a tenant but not its administrator, you delete only your own account. The tenant stays.
+- If an administrator set up your account, ask the administrator of your tenant.
+
+Deleting cannot be undone. Afterwards the app stops sending, signs you out, and removes the device, the values not yet sent, and your notes not yet sent from the phone. Your own settings stay.
 
 ---
 

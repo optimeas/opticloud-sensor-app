@@ -61,6 +61,9 @@ struct SettingsView: View {
         Section {
             if app.isSignedIn {
                 Button("Sign Out", role: .destructive) { app.signOut() }
+                NavigationLink("Delete Account") {
+                    AccountDeletionView()
+                }
             } else {
                 Button("Sign In") { isSigningIn = true }
             }

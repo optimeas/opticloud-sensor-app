@@ -61,6 +61,8 @@ La luz ambiental (`light`) solo existe en Android; iOS no ofrece ninguna interfa
 | Rumbo | `course` | grados, en el sentido de las agujas del reloj desde el norte | 1 |
 | Precisión de la ubicación | `locationAccuracy` | m | 1 |
 
+La app envía la velocidad y el rumbo solo si la posición tiene una precisión de 20 m o mejor. Cuando el teléfono estima la posición sin satélites, por ejemplo en interiores, la velocidad puede estar muy equivocada. La posición, la altitud y la precisión de la ubicación se envían siempre.
+
 La ubicación necesita tu permiso. Con «Siempre», la app sigue enviando también en segundo plano (consulta [Segundo plano y ubicación](background.md)).
 
 ## Actividad
