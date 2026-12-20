@@ -367,6 +367,7 @@ final class SensorService {
     private func deviceChanged(_ device: SelectedDevice?, isOtherDevice: Bool) {
         callLink { await $0.stop() }
         if isOtherDevice {
+            forgetManagedSettings()
             Task {
                 try? await queue.removeAll()
                 refreshQueueStatus()
@@ -379,6 +380,20 @@ final class SensorService {
             connect()
         }
         if let device { readSharedAttributes(of: device) }
+    }
+
+    /// Forgets the settings optiCLOUD managed for the device before: they go back to their defaults and are no longer
+    /// locked. The settings of the user stay (see `docs/spec/configuration.md`, Signing out and changing the device).
+    private func forgetManagedSettings() {
+        guard !settings.managed.isEmpty else { return }
+        let defaults = TransmissionSettings()
+        let before = settings
+        if settings.managed.contains("sendRate") { settings.sendRate = defaults.sendRate }
+        if settings.managed.contains("sensors") { settings.sensors = defaults.sensors }
+        if settings.managed.contains("dashboard") { settings.dashboard = defaults.dashboard }
+        settings.managed = []
+        log.add(.sharedAttribute, String(localized: "Settings managed by optiCLOUD forgotten"), detail: before.managed.sorted().joined(separator: ", "))
+        if settings.sensors != before.sensors { selectionChanged() }
     }
 
     /// Reads the shared attributes of a newly picked device through REST, so that a default dashboard set in optiCLOUD

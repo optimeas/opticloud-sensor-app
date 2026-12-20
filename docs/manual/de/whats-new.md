@@ -30,8 +30,10 @@ Diese Seite listet alle Versionen der App für iOS, die neueste zuerst.
 
 20. Dezember 2026
 
+- **Verbessert:** Wählst du ein anderes Gerät, gehen die Einstellungen, die optiCLOUD für das bisherige Gerät verwaltet hat, auf ihre Grundwerte zurück. Deine eigenen Einstellungen bleiben.
 - **Behoben:** Bei einer ungenauen Position, zum Beispiel drinnen, konnte die App eine weit falsche Geschwindigkeit senden. Geschwindigkeit und Kurs sendet sie jetzt nur, wenn die Position auf 20 m oder besser genau ist.
 - **Behoben:** Zeigte das Telefon nach Norden, konnte die App die Richtung yaw als 360° senden. Jetzt sendet sie 0°.
+- **Behoben:** Der Abschnitt In optiCLOUD im Tab Favoriten blieb leer. Jetzt zeigt er die Favoriten deiner Rolle im Tenant.
 
 ## Version 1.1.0
 

@@ -6370,6 +6370,35 @@
         }
       }
     },
+    "Settings managed by optiCLOUD forgotten" : {
+      "comment" : "Log entry: another device was picked, and the settings optiCLOUD managed for the previous one went back to their defaults",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von optiCLOUD verwaltete Einstellungen vergessen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages gérés par optiCLOUD oubliés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni gestite da optiCLOUD dimenticate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes gestionados por optiCLOUD olvidados"
+          }
+        }
+      }
+    },
     "Shared attributes after connect" : {
       "localizations" : {
         "de" : {
@@ -8121,6 +8150,35 @@
         }
       }
     },
+    "The section In optiCLOUD of the tab Favorites stayed empty. It now shows the favorites of your role in the tenant." : {
+      "comment" : "Change in version 1.2",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Abschnitt In optiCLOUD im Tab Favoriten blieb leer. Jetzt zeigt er die Favoriten deiner Rolle im Tenant."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La section Dans optiCLOUD de l’onglet Favoris restait vide. Elle affiche maintenant les favoris de votre rôle dans le Tenant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sezione In optiCLOUD della scheda Preferiti restava vuota. Ora mostra i preferiti del tuo ruolo nel Tenant."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sección En optiCLOUD de la pestaña Favoritos quedaba vacía. Ahora muestra los favoritos de tu rol en el Tenant."
+          }
+        }
+      }
+    },
     "The server cannot be reached." : {
       "localizations" : {
         "de" : {
@@ -9441,6 +9499,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuando creas un dispositivo, la app crea además un Dashboard para él en optiCLOUD y lo convierte en el Dashboard predeterminado. Un interruptor del formulario lo desactiva."
+          }
+        }
+      }
+    },
+    "When you pick another device, the settings that optiCLOUD managed for the previous device go back to their defaults. Your own settings stay." : {
+      "comment" : "Change in version 1.2",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wählst du ein anderes Gerät, gehen die Einstellungen, die optiCLOUD für das bisherige Gerät verwaltet hat, auf ihre Grundwerte zurück. Deine eigenen Einstellungen bleiben."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous choisissez un autre appareil, les réglages qu’optiCLOUD gérait pour l’appareil précédent reviennent à leurs valeurs par défaut. Vos propres réglages restent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se scegli un altro dispositivo, le impostazioni che optiCLOUD gestiva per il dispositivo precedente tornano ai valori predefiniti. Le tue impostazioni restano."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si eliges otro dispositivo, los ajustes que optiCLOUD gestionaba para el dispositivo anterior vuelven a sus valores predeterminados. Tus propios ajustes se mantienen."
           }
         }
       }

@@ -35,7 +35,7 @@ final class FavoritesModel {
             phoneFavorites = []
             return
         }
-        webKey = "webFavorites.\(address.host).\(claims.userId ?? "")"
+        webKey = "webFavorites.\(address.host).\(claims.userId ?? "").\(claims.tenantId ?? "")"
         phoneKey = "phoneFavorites.\(address.host).\(claims.tenantId ?? "")"
         webFavorites = load(webKey)
         phoneFavorites = load(phoneKey)

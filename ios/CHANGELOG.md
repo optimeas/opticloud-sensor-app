@@ -4,10 +4,15 @@ Every version of the iOS app, newest first, in the format of [Keep a Changelog](
 
 ## 1.2.0 – 2026-12-20
 
+### Changed
+
+- When you pick another device, the settings that optiCLOUD managed for the previous device go back to their defaults. Your own settings stay.
+
 ### Fixed
 
 - With a rough position, for example indoors, the app could send a speed that was far off. It now sends speed and course only when the position is accurate to 20 m or better.
 - A phone facing north could send the direction yaw as 360°. It now sends 0°.
+- The section In optiCLOUD of the tab Favorites stayed empty. It now shows the favorites of your role in the tenant.
 
 ## 1.1.0 – 2026-12-15
 

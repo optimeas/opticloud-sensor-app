@@ -56,7 +56,7 @@ struct OptiCloudClientTests {
 
     @Test func webFavoritesLeaveOutIncompleteEntries() async throws {
         let transport = MockTransport([.init(status: 200, body: """
-            {"id":{"id":"u1"},"email":"user@example.com","additionalInfo":{"lang":"de","favoritePages":[
+            {"id":{"id":"u1"},"email":"user@example.com","authority":"TENANT_ADMIN","additionalInfo":{"lang":"de","favoritePages":[
               {"title":"Overview","icon":"dashboard","path":"/dashboards/d1","isLandingPage":true},
               {"title":"","icon":"star","path":"/devices"},
               {"title":"No path","icon":"star"},
@@ -68,7 +68,21 @@ struct OptiCloudClientTests {
         #expect(favorites == [Favorite(title: "Overview", path: "/dashboards/d1"), Favorite(title: "Website", path: "https://www.example.com/")])
         #expect(favorites.map(\.kind) == [.dashboard, .external])
         #expect(favorites.first?.dashboardId == "d1")
-        #expect(transport.requests.first?.url?.path() == "/api/auth/user")
+        #expect(transport.requests.first?.url?.path() == "/api/user-data")
+        let query = URLComponents(url: transport.requests[0].url!, resolvingAgainstBaseURL: false)!.queryItems ?? []
+        #expect(query == [URLQueryItem(name: "projectId", value: "p1")])
+    }
+
+    @Test(arguments: [
+        (#"{"tenant":{"origin":"SELF_SIGNUP"},"authority":"TENANT_ADMIN"}"#, AccountDeletion.tenant),
+        (#"{"tenant":{"origin":"SELF_SIGNUP"},"authority":"CUSTOMER_USER"}"#, .ownAccount),
+        (#"{"tenant":{"origin":"ADMIN"},"authority":"TENANT_ADMIN"}"#, .askAdministrator),
+        (#"{"tenant":{},"authority":"TENANT_ADMIN"}"#, .askAdministrator),
+    ])
+    func userDataSaysWhatMayBeDeleted(body: String, deletion: AccountDeletion) async throws {
+        let transport = MockTransport([.init(status: 200, body: body)])
+        let client = OptiCloudClient(address: address, tokens: TokenPair(token: validToken, refreshToken: "r"), transport: transport, now: { now })
+        #expect(try await client.userData().deletion == deletion)
     }
 
     @Test func webFavoritesMayBeMissing() async throws {

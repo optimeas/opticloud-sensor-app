@@ -235,10 +235,19 @@ public actor OptiCloudClient {
 
     // MARK: Favorites
 
-    /// The favorites the user keeps in the web application (see `docs/spec/favorites.md`).
+    /// The data of the signed-in user in the project of the session: the favorites of the role
+    /// (see `docs/spec/favorites.md`) and who the user is (see `docs/spec/onboarding.md`, Deleting the account).
+    public func userData() async throws -> UserData {
+        guard let projectId = claims?.projectId else { throw OptiCloudError.unexpectedAnswer }
+        let data: JSONValue = try await authorized(
+            "GET", "/api/user-data", query: [URLQueryItem(name: "projectId", value: projectId)]
+        )
+        return UserData(data)
+    }
+
+    /// The favorites the user keeps in the web application, for the role of the session (see `docs/spec/favorites.md`).
     public func webFavorites() async throws -> [Favorite] {
-        let user: JSONValue = try await authorized("GET", "/api/auth/user")
-        return WebFavorites.favorites(inUser: user)
+        try await userData().favorites
     }
 
     /// All dashboards of a project.
