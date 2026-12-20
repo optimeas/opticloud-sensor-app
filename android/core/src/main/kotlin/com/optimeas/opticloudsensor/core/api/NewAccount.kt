@@ -28,3 +28,21 @@ data class PendingAccount(val email: String, val firstName: String) {
     /** The name of the first device: the name of the phone, followed by the first name. */
     fun deviceName(phoneName: String) = "$phoneName $firstName".trim()
 }
+
+/**
+ * The terms of use for free accounts, as the server keeps them. The user accepts this [version] in this [lang];
+ * [html] is the text (see `docs/spec/onboarding.md`, Terms of use).
+ */
+data class FreeAccountTerms(val version: Long, val lang: String, val html: String)
+
+/** What deleting the account removes (see `docs/spec/onboarding.md`, Deleting the account). */
+enum class AccountDeletion {
+    /** The tenant with everything in it: the user administers a tenant created by "Try optiCLOUD". */
+    TENANT,
+
+    /** Only the user's own account in such a tenant. */
+    USER,
+
+    /** The app cannot delete the account; an administrator set it up. */
+    NOT_OFFERED,
+}

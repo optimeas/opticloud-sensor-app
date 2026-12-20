@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import com.optimeas.opticloudsensor.core.Catalog
 import com.optimeas.opticloudsensor.core.SendMode
+import com.optimeas.opticloudsensor.core.api.AccountDeletion
 import com.optimeas.opticloudsensor.core.connection.ConnectionState
 import com.optimeas.opticloudsensor.core.connection.DeviceSettings
 import com.optimeas.opticloudsensor.storage.AppState
@@ -74,10 +75,16 @@ interface SettingsActions {
 
     fun signOut()
 
+    /** What deleting the account removes; throws when the server cannot tell. */
+    suspend fun accountDeletion(): AccountDeletion
+
+    /** Deletes the account. The app then has no device any more and leaves this screen. */
+    suspend fun deleteAccount(password: String)
+
     fun openAbout()
 }
 
-private enum class Dialog { SEND_RATE, SEND_MODE, CHANGE_DEVICE }
+private enum class Dialog { SEND_RATE, SEND_MODE, CHANGE_DEVICE, DELETE_ACCOUNT }
 
 /** Device, connection, transmission, and account (see `docs/spec/configuration.md`), and the way to About. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -105,6 +112,7 @@ fun SettingsScreen(state: SettingsScreenState, actions: SettingsActions, modifie
             if (state.app.signedIn) {
                 Action(R.string.settings_sign_out, MaterialTheme.colorScheme.error, actions::signOut)
                 SectionNote(stringResource(R.string.settings_signed_in_note))
+                Action(R.string.delete_account, MaterialTheme.colorScheme.error) { dialog = Dialog.DELETE_ACCOUNT }
             } else {
                 Action(R.string.sign_in_title, onClick = actions::chooseDevice)
                 SectionNote(stringResource(R.string.settings_signed_out_note))
@@ -120,6 +128,7 @@ fun SettingsScreen(state: SettingsScreenState, actions: SettingsActions, modifie
         Dialog.SEND_RATE -> SendRateDialog(state.settings.sendRate, actions::setSendRate) { dialog = null }
         Dialog.SEND_MODE -> SendModeDialog(state.settings.sendMode, actions::setSendMode) { dialog = null }
         Dialog.CHANGE_DEVICE -> ChangeDeviceDialog(state.waitingSamples.toInt(), actions::chooseDevice) { dialog = null }
+        Dialog.DELETE_ACCOUNT -> DeleteAccountDialog(state.app.address, actions) { dialog = null }
         null -> Unit
     }
 }

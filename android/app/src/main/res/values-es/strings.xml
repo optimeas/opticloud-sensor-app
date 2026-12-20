@@ -59,6 +59,15 @@
     <string name="settings_sign_out">Cerrar sesión</string>
     <string name="settings_signed_in_note">Cerrar sesión no detiene el envío al dispositivo.</string>
     <string name="settings_signed_out_note">Sin sesión iniciada. Las notas y los favoritos necesitan un usuario con sesión iniciada.</string>
+    <string name="delete_account">Eliminar cuenta</string>
+    <string name="delete_account_title">¿Eliminar la cuenta?</string>
+    <string name="delete_account_tenant">Se eliminan tu cuenta y tu Tenant con todos los usuarios, dispositivos, Dashboards, valores medidos y archivos. No se puede deshacer. Introduce tu contraseña para confirmarlo.</string>
+    <string name="delete_account_user">Se elimina tu propia cuenta. El Tenant, sus dispositivos y sus datos se conservan. No se puede deshacer. Introduce tu contraseña para confirmarlo.</string>
+    <string name="delete_account_not_offered">Un administrador creó tu cuenta, por eso la app no puede eliminarla. Dirígete al administrador de tu Tenant.</string>
+    <string name="delete_account_more">Qué se elimina</string>
+    <string name="delete_account_button">Eliminar</string>
+    <string name="delete_account_done">Se está eliminando tu cuenta.</string>
+    <string name="error_wrong_password">La contraseña no es correcta.</string>
     <string name="change_device_title">¿Elegir otro dispositivo?</string>
     <plurals name="change_device_text">
         <item quantity="one">%1$d muestra aún no se ha enviado. Pertenece al dispositivo actual y se descarta si eliges otro.</item>
@@ -337,6 +346,7 @@
     <string name="change_improved">Mejorado</string>
     <string name="change_fixed">Corregido</string>
     <string name="change_1_0_1_speed">Sin velocidad ni rumbo erróneos en reposo: ambos se envían solo si la posición tiene una precisión de 20 m o mejor.</string>
+    <string name="change_1_0_1_delete_account">Eliminar en los ajustes una cuenta creada con «Probar optiCLOUD».</string>
     <string name="change_1_0_0_sign_in">Inicio de sesión en optiCLOUD y elección del dispositivo de este teléfono.</string>
     <string name="change_1_0_0_trial">Probar optiCLOUD sin cuenta: la app crea una con un Tenant propio y configura un dispositivo y un Dashboard.</string>
     <string name="change_1_0_0_sensors">Sensores de movimiento, entorno, ubicación, actividad, dispositivo y sonido, y una señal de prueba.</string>
@@ -368,14 +378,17 @@
     <string name="trial_first_name">Nombre</string>
     <string name="trial_last_name">Apellidos</string>
     <string name="trial_explanation">optiCLOUD crea un Tenant para ti y te envía un correo electrónico para activar la cuenta. Allí estableces tu contraseña.</string>
-    <string name="trial_accept_privacy">Acepto la política de privacidad de optiMEAS.</string>
+    <string name="trial_accept">Acepto las condiciones de uso de las cuentas gratuitas y la política de privacidad de optiMEAS.</string>
+    <string name="trial_terms">Condiciones de uso</string>
     <string name="trial_privacy_policy">Política de privacidad</string>
     <string name="trial_create">Crear cuenta</string>
     <string name="activation_title">Activar cuenta</string>
     <string name="activation_heading">Revisa tu correo</string>
     <string name="activation_text">Hemos enviado un correo electrónico a %1$s. Abre el enlace que contiene y establece tu contraseña. Después vuelve aquí e inicia sesión.</string>
-    <string name="activation_no_email">¿No te ha llegado? Mira en la carpeta de spam. Si la dirección es incorrecta, vuelve atrás y corrígela.</string>
-    <string name="error_account_exists">Ya existe una cuenta con esta dirección de correo electrónico. Inicia sesión con ella.</string>
+    <string name="activation_no_email">¿No te ha llegado? Mira en la carpeta de spam. Si la dirección es incorrecta, vuelve atrás y corrígela. Si ya tienes una cuenta con esta dirección, no llega ningún correo: inicia sesión con ella.</string>
+    <string name="error_sign_up_unavailable">En este momento no se pueden crear cuentas nuevas en este servidor.</string>
+    <string name="error_terms_changed">Las condiciones de uso han cambiado. Léelas y acéptalas de nuevo.</string>
+    <string name="error_too_many_sign_ups">Demasiadas cuentas nuevas desde tu red. Vuelve a intentarlo más tarde.</string>
     <string name="error_email_refused">El servidor no ha aceptado la dirección de correo electrónico.</string>
     <string name="activation_wrong_address">Dirección incorrecta</string>
 </resources>

@@ -60,6 +60,10 @@ Im Tab **Live** schreibst du eine Notiz mit der Schaltfläche **Notiz** unten re
 
 Mit **Browser** öffnest du die aktuelle Seite im Browser des Telefons. Dort meldest du dich selbst an. Seiten anderer Websites öffnen sich ebenfalls im Browser.
 
+## Konto löschen
+
+Unter **Einstellungen → Konto** findest du **Konto löschen**. Hast du dein Konto mit **optiCLOUD ausprobieren** angelegt, löschst du es dort mit deinem Passwort, zusammen mit deinem Tenant, seinen Geräten und allen Daten. Das lässt sich nicht rückgängig machen. Die App beendet das Senden und entfernt das Gerät und die noch nicht gesendeten Notizen vom Telefon. Hat ein Administrator dein Konto eingerichtet, wende dich an den Administrator deines Tenants.
+
 ## Sprache
 
 Die App folgt der Sprache des Telefons. Ab Android 13 kannst du in den Systemeinstellungen der App eine eigene Sprache wählen.

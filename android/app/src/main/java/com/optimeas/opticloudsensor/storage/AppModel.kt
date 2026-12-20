@@ -30,6 +30,7 @@ import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -175,6 +176,22 @@ class AppModel(context: Context, foreground: StateFlow<Boolean>) {
 
     /** Deletes the session tokens. The device, its token, and the settings stay. */
     fun signOut() = client.signOut()
+
+    /**
+     * Deletes the account of the signed-in user and then everything on the phone that belongs to it (see
+     * `docs/spec/onboarding.md`, Deleting the account). Once started it runs to its end, also when the caller is gone.
+     */
+    suspend fun deleteAccount(password: String) = scope.async {
+        val client = client
+        val userId = client.claims?.userId
+        client.deleteAccount(password)
+        connection.setTransmitting(false)
+        connection.disconnect()
+        forgetDevice()
+        userId?.let(journal.queue::deleteAllOf)
+        pendingAccount = null
+        _state.update { it.copy(device = null) }
+    }.await()
 
     /**
      * Uses [choice] from now on. The samples in the queue belong to the old device and are discarded; the user was

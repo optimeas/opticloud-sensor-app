@@ -60,6 +60,10 @@ En la pestaña **Live** escribes una nota con el botón **Nota** de abajo a la d
 
 Con **Navegador** abres la página actual en el navegador del teléfono. Allí inicias sesión tú. Las páginas de otros sitios web también se abren en el navegador.
 
+## Eliminar la cuenta
+
+En **Ajustes → Cuenta** encuentras **Eliminar cuenta**. Si creaste tu cuenta con **Probar optiCLOUD**, la eliminas ahí con tu contraseña, junto con tu Tenant, sus dispositivos y todos los datos. No se puede deshacer. La app detiene el envío y quita del teléfono el dispositivo y las notas que aún no se han enviado. Si un administrador creó tu cuenta, dirígete al administrador de tu Tenant.
+
 ## Idioma
 
 La app sigue el idioma del teléfono. Desde Android 13 puedes elegir un idioma propio para la app en sus ajustes del sistema.

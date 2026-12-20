@@ -60,6 +60,10 @@ In the tab **Live**, you write a note with the button **Note** at the bottom rig
 
 With **Browser** you open the current page in the browser of the phone. You sign in there yourself. Pages of other websites open in the browser, too.
 
+## Deleting the account
+
+Under **Settings → Account** you find **Delete account**. If you created your account with **Try optiCLOUD**, you delete it there with your password, together with your tenant, its devices, and all its data. This cannot be undone. The app stops sending and removes the device and the notes not yet sent from the phone. If an administrator set up your account, ask the administrator of your tenant.
+
 ## Language
 
 The app follows the language of the phone. From Android 13 on, you can choose a separate language in the system settings of the app.

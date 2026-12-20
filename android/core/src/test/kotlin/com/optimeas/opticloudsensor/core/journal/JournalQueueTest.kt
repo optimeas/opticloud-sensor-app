@@ -64,6 +64,16 @@ class JournalQueueTest {
     }
 
     @Test
+    fun theEntriesOfADeletedAccountAreRemoved() {
+        val queue = JournalQueue(MemoryJournalStore())
+        queue.add(entry("deleted"), "device", "user")
+        queue.add(entry("kept"), "device", "other")
+        queue.deleteAllOf("user")
+        assertEquals(listOf("other"), queue.entries().map { it.userId })
+        assertEquals(1, queue.status.value.waiting)
+    }
+
+    @Test
     fun withoutASessionTheEntriesWaitAndTheUserIsAskedToSignIn() = runTest {
         val queue = JournalQueue(MemoryJournalStore())
         queue.add(entry("first"), "device", "user")
