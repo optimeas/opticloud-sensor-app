@@ -48,7 +48,6 @@ Sous **Paramètres → Envoi → Capteurs**, l’app n’affiche que les capteur
 | `activityType` | N’existe pas sur Android |
 | `steps` | Seulement à partir du premier minuit que l’app a passé en mesurant les pas sans interruption. Après un redémarrage du téléphone, cela recommence. |
 | `altitude` | Seulement à partir d’Android 14 |
-| `speed`, `course` | Seulement si la position est précise à 20 m ou mieux |
 
 Les valeurs des groupes mouvement, environnement, activité et son dépendent aussi des capteurs intégrés au téléphone. Sur Android aussi, l’app ne mesure le niveau sonore que lorsqu’elle est ouverte.
 

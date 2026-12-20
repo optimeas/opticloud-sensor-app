@@ -23,6 +23,8 @@ public enum Orientation {
             if east.length > 0, north.length > 0 {
                 var yaw = degrees(atan2(east.y / east.length, north.y / north.length))
                 if yaw < 0 { yaw += 360 }
+                // A value that rounds to 360 is the same direction as 0 and is sent as 0.
+                if let resolution = Catalog.resolution(ofValueKey: "yaw"), resolution.round(yaw) >= 360 { yaw = 0 }
                 values["yaw"] = .number(yaw)
             }
         }

@@ -70,6 +70,8 @@ final class LocationSampler: NSObject {
         if location.verticalAccuracy >= 0 {
             values["altitude"] = .number(location.altitude)
         }
+        // Speed and course of a rough fix can be far off (see `docs/spec/sensors.md`, Speed and course).
+        guard LocationMovement.isSent(accuracy: location.horizontalAccuracy) else { return values }
         if location.speed >= 0 && location.speedAccuracy >= 0 {
             values["speed"] = .number(location.speed * 3.6)
         }

@@ -61,6 +61,8 @@ La luce ambientale (`light`) esiste solo su Android; iOS non offre un’interfac
 | Rotta | `course` | gradi, in senso orario dal nord | 1 |
 | Precisione della posizione | `locationAccuracy` | m | 1 |
 
+L’app invia velocità e rotta solo se la posizione è precisa entro 20 m. Quando il telefono stima la posizione senza satelliti, per esempio al chiuso, la velocità può essere molto sbagliata. Posizione, altitudine e precisione della posizione vengono sempre inviate.
+
 La posizione richiede la tua autorizzazione. Con «Sempre» l’app continua a inviare anche in background (vedi [Background e posizione](background.md)).
 
 ## Attività

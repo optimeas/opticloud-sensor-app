@@ -94,6 +94,20 @@ struct VectorTests {
         #expect(rounded.mapValues { $0.map { Catalog.resolution(ofValueKey: "yaw")!.round($0) } } == expected)
     }
 
+    // MARK: location-movement.json
+
+    struct LocationMovementCase: Decodable, CustomTestStringConvertible {
+        let name: String
+        let accuracy: Double?
+        let sent: Bool
+        var testDescription: String { name }
+    }
+
+    @Test(arguments: try TestVectors.cases("location-movement", as: LocationMovementCase.self))
+    func locationMovement(_ vector: LocationMovementCase) {
+        #expect(LocationMovement.isSent(accuracy: vector.accuracy) == vector.sent)
+    }
+
     // MARK: sound-level.json
 
     struct SoundLevelCase: Decodable, CustomTestStringConvertible {

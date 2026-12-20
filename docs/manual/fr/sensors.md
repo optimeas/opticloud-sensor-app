@@ -61,6 +61,8 @@ La lumière ambiante (`light`) n’existe que sur Android ; iOS n’offre pas d�
 | Cap | `course` | degré, dans le sens des aiguilles d’une montre à partir du nord | 1 |
 | Précision de la localisation | `locationAccuracy` | m | 1 |
 
+L’app n’envoie la vitesse et le cap que si la position est précise à 20 m ou mieux. Quand le téléphone estime la position sans satellites, par exemple à l’intérieur, la vitesse peut être très fausse. L’app envoie toujours la position, l’altitude et la précision de la localisation.
+
 La localisation nécessite votre autorisation. Avec « Toujours », l’app continue d’envoyer aussi en arrière-plan (voir [Arrière-plan et localisation](background.md)).
 
 ## Activité

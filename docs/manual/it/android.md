@@ -48,7 +48,6 @@ In **Impostazioni → Invio → Sensori** l’app mostra solo i sensori presenti
 | `activityType` | Non esiste su Android |
 | `steps` | Solo dalla prima mezzanotte che l’app ha attraversato misurando i passi senza pause. Dopo un riavvio del telefono si ricomincia. |
 | `altitude` | Solo da Android 14 |
-| `speed`, `course` | Solo se la posizione è precisa entro 20 m |
 
 I valori dei gruppi movimento, ambiente, attività e suono dipendono inoltre dai sensori integrati nel telefono. Anche su Android l’app misura il livello sonoro solo mentre è aperta.
 

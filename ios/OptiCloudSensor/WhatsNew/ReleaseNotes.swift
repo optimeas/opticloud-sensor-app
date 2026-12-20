@@ -40,6 +40,14 @@ enum ReleaseNotes {
 
     static let all: [Release] = [
         Release(
+            version: "1.2.0", build: nil, date: day(2026, 12, 20),
+            highlights: [],
+            changes: [
+                Change(.fixed, LocalizedStringResource("With a rough position, for example indoors, the app could send a speed that was far off. It now sends speed and course only when the position is accurate to 20 m or better.", comment: "Change in version 1.2")),
+                Change(.fixed, LocalizedStringResource("A phone facing north could send the direction yaw as 360°. It now sends 0°.", comment: "Change in version 1.2")),
+            ]
+        ),
+        Release(
             version: "1.1.0", build: nil, date: day(2026, 12, 15),
             highlights: [
                 Highlight(

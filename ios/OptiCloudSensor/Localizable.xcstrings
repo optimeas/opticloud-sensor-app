@@ -460,6 +460,35 @@
         }
       }
     },
+    "A phone facing north could send the direction yaw as 360°. It now sends 0°." : {
+      "comment" : "Change in version 1.2",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigte das Telefon nach Norden, konnte die App die Richtung yaw als 360° senden. Jetzt sendet sie 0°."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un téléphone orienté vers le nord pouvait envoyer la direction yaw comme 360°. L’app envoie maintenant 0°."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con il telefono rivolto a nord, l’app poteva inviare la direzione yaw come 360°. Ora invia 0°."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con el teléfono orientado al norte, la app podía enviar la dirección yaw como 360°. Ahora envía 0°."
+          }
+        }
+      }
+    },
     "A sensor that needs a permission asks for it when transmission starts." : {
       "localizations" : {
         "de" : {
@@ -9525,6 +9554,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wi-Fi"
+          }
+        }
+      }
+    },
+    "With a rough position, for example indoors, the app could send a speed that was far off. It now sends speed and course only when the position is accurate to 20 m or better." : {
+      "comment" : "Change in version 1.2",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei einer ungenauen Position, zum Beispiel drinnen, konnte die App eine weit falsche Geschwindigkeit senden. Geschwindigkeit und Kurs sendet sie jetzt nur, wenn die Position auf 20 m oder besser genau ist."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec une position imprécise, par exemple à l’intérieur, l’app pouvait envoyer une vitesse très fausse. Elle n’envoie désormais la vitesse et le cap que si la position est précise à 20 m ou mieux."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con una posizione imprecisa, per esempio al chiuso, l’app poteva inviare una velocità molto sbagliata. Ora invia velocità e rotta solo se la posizione è precisa entro 20 m."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con una posición imprecisa, por ejemplo en interiores, la app podía enviar una velocidad muy equivocada. Ahora envía la velocidad y el rumbo solo si la posición tiene una precisión de 20 m o mejor."
           }
         }
       }

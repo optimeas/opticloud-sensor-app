@@ -10,7 +10,7 @@ keywords:
   - historique des modifications
   - bienvenue
 last_update:
-  date: 2026-12-15
+  date: 2026-12-20
   author: optiMEAS GmbH
 license: CC-BY-4.0
 copyright: © 2026 optiMEAS GmbH et optiMEAS Switzerland GmbH
@@ -25,6 +25,13 @@ Cette page liste toutes les versions de l’app pour iOS, la plus récente en pr
 - Au premier démarrage, l’app vous accueille avec un **écran de bienvenue**. Il montre en quelques points ce que fait l’app. **Commencer** vous mène à la connexion.
 - Après une mise à jour, l’app affiche une fois **Nouveautés d’optiCLOUD Sensor** avec les principales nouveautés de la version. Si vous avez sauté des versions, elle montre celles de chaque version depuis la dernière que vous avez vue. **Continuer** ferme l’écran. Les nouveaux builds de la même version ne l’affichent plus.
 - Vous trouvez les deux écrans à tout moment sous **Réglages** → **À propos d’optiCLOUD Sensor** : **Bienvenue** et **Historique des versions**. Dans l’historique, chaque modification est marquée comme nouvelle (✦), améliorée (↑) ou corrigée (clé).
+
+## Version 1.2.0
+
+20 décembre 2026
+
+- **Corrigé :** Avec une position imprécise, par exemple à l’intérieur, l’app pouvait envoyer une vitesse très fausse. Elle n’envoie désormais la vitesse et le cap que si la position est précise à 20 m ou mieux.
+- **Corrigé :** Un téléphone orienté vers le nord pouvait envoyer la direction yaw comme 360°. L’app envoie maintenant 0°.
 
 ## Version 1.1.0
 

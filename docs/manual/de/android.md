@@ -48,7 +48,6 @@ Unter **Einstellungen → Senden → Sensoren** zeigt die App nur Sensoren, die 
 | `activityType` | Gibt es auf Android nicht |
 | `steps` | Erst ab der ersten Mitternacht, über die die App die Schritte ohne Pause gemessen hat. Nach einem Neustart des Telefons beginnt das von vorn. |
 | `altitude` | Erst ab Android 14 |
-| `speed`, `course` | Nur, wenn die Position auf 20 m oder besser genau ist |
 
 Die Werte der Gruppen Bewegung, Umgebung, Aktivität und Schall hängen außerdem davon ab, welche Sensoren das Telefon eingebaut hat. Den Schallpegel misst die App auch auf Android nur, solange sie geöffnet ist.
 

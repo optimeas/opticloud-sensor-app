@@ -2,6 +2,13 @@
 
 Every version of the iOS app, newest first, in the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The app shows the same changes in its version history (`OptiCloudSensor/WhatsNew/ReleaseNotes.swift`), and the user manual on the page [What's New](../docs/manual/en/whats-new.md). A change to one goes into all three. The behavior of the screens is in [docs/spec/whats-new.md](../docs/spec/whats-new.md).
 
+## 1.2.0 – 2026-12-20
+
+### Fixed
+
+- With a rough position, for example indoors, the app could send a speed that was far off. It now sends speed and course only when the position is accurate to 20 m or better.
+- A phone facing north could send the direction yaw as 360°. It now sends 0°.
+
 ## 1.1.0 – 2026-12-15
 
 ### Added
