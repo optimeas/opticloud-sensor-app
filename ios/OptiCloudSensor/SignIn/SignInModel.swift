@@ -232,7 +232,8 @@ final class SignInModel {
     /// Reads the terms of use for free accounts when the form opens (see `docs/spec/onboarding.md`, Terms of use).
     func loadTerms() async {
         guard let address = ServerAddress(parsing: addressText) else { return }
-        terms = .loading
+        let previous = terms
+        if case .loaded = terms {} else { terms = .loading }
         do {
             terms = .loaded(try await OptiCloudClient(address: address).freeAccountTerms(language: Self.appLanguage))
         } catch OptiCloudClient.RegistrationError.unavailable {
@@ -240,8 +241,11 @@ final class SignInModel {
         } catch {
             terms = .failed(SignInError.network(error.localizedDescription).message)
         }
-        acceptsTerms = false
-        hasReadTerms = false
+        // The consent holds only for the version the user read.
+        if terms != previous {
+            acceptsTerms = false
+            hasReadTerms = false
+        }
     }
 
     /// Creates the account. On success the next step tells the user to activate it from the e-mail.
