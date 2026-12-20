@@ -55,12 +55,12 @@ Ab jetzt zeigt der Tab **Live** die gemessenen Werte, und in optiCLOUD kommen si
 
 Mit **Senden stoppen** hörst du auf zu senden.
 
-## Die drei Tabs
+## Die vier Tabs
 
 | Tab | Inhalt |
 |---|---|
 | **Live** | Senden starten und stoppen, die aktuellen Werte |
-| **Favoriten** | Seiten von optiCLOUD in Safari öffnen (siehe [Favoriten](favorites.md)) |
+| **Favoriten** | Seiten von optiCLOUD in der App öffnen, schon angemeldet (siehe [Favoriten](favorites.md)) |
 | **Diagnose** | Protokoll, Offline-Warteschlange, Testwerte senden (siehe [Diagnose](diagnosis.md)) |
 | **Einstellungen** | Gerät, Verbindung, Senden, Sensoren, Datenvolumen, Konto, Über die App |
 

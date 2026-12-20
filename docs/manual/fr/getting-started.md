@@ -55,12 +55,12 @@ Dès lors, l’onglet **Live** affiche les valeurs mesurées, et elles arrivent 
 
 Avec **Arrêter l’envoi**, vous cessez d’envoyer.
 
-## Les trois onglets
+## Les quatre onglets
 
 | Onglet | Contenu |
 |---|---|
 | **Live** | Démarrer et arrêter l’envoi, les valeurs actuelles |
-| **Favoris** | Ouvrir des pages d’optiCLOUD dans Safari (voir [Favoris](favorites.md)) |
+| **Favoris** | Ouvrir des pages d’optiCLOUD dans l’app, déjà connecté (voir [Favoris](favorites.md)) |
 | **Diagnostic** | Journal, file hors ligne, envoi de valeurs de test (voir [Diagnostic](diagnosis.md)) |
 | **Réglages** | Appareil, connexion, envoi, capteurs, volume de données, compte, à propos de l’app |
 

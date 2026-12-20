@@ -55,12 +55,12 @@ Da questo momento il tab **Live** mostra i valori misurati, e in optiCLOUD arriv
 
 Con **Interrompi invio** smetti di inviare.
 
-## I tre tab
+## I quattro tab
 
 | Tab | Contenuto |
 |---|---|
 | **Live** | Avviare e interrompere l’invio, i valori attuali |
-| **Preferiti** | Aprire pagine di optiCLOUD in Safari (vedi [Preferiti](favorites.md)) |
+| **Preferiti** | Aprire pagine di optiCLOUD nell’app, con l’accesso già effettuato (vedi [Preferiti](favorites.md)) |
 | **Diagnostica** | Registro, coda offline, invio di valori di prova (vedi [Diagnostica](diagnosis.md)) |
 | **Impostazioni** | Dispositivo, Connessione, Invio, Sensori, Volume dati, Account, Informazioni |
 

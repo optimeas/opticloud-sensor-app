@@ -55,12 +55,12 @@ From now on the **Live** tab shows the measured values, and they arrive in optiC
 
 **Stop Sending** stops sending.
 
-## The three tabs
+## The four tabs
 
 | Tab | Content |
 |---|---|
 | **Live** | Start and stop sending, the current values |
-| **Favorites** | Opening pages of optiCLOUD in Safari (see [Favorites](favorites.md)) |
+| **Favorites** | Opening pages of optiCLOUD in the app, already signed in (see [Favorites](favorites.md)) |
 | **Diagnosis** | Log, offline queue, sending test values (see [Diagnosis](diagnosis.md)) |
 | **Settings** | Device, connection, transmission, sensors, data volume, account, about the app |
 

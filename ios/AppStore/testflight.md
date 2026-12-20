@@ -65,6 +65,35 @@ Necesitas una cuenta de optiCLOUD con permiso para crear dispositivos. La app in
 
 Además en la app: notas rápidas con un toque o con Siri, tus Dashboards y favoritos en una pestaña, una Actividad en Vivo en la pantalla bloqueada mientras envía y un control para el centro de control. La app es de código abierto con licencia MIT.
 
+## What to test – version 1.1.0
+
+Entered for build 1.1.0 (112) on 2026-12-19: the text of [version 1.0.0](#what-to-test--version-100) with these two points at the start of the list.
+
+### English
+
+- New in 1.1.0: Create a new device. The app also creates a dashboard for it in optiCLOUD, which you find in the Favorites tab.
+- Choose another dashboard of the project as the default dashboard in the Favorites tab.
+
+### Deutsch
+
+- Neu in 1.1.0: Lege ein neues Gerät an. Die App erstellt dazu ein Dashboard in optiCLOUD, das du im Tab Favoriten findest.
+- Wähle im Tab Favoriten ein anderes Dashboard des Projekts als Standard-Dashboard.
+
+### Français
+
+- Nouveau dans la version 1.1.0 : créez un nouvel appareil. L’app crée aussi pour lui un Dashboard dans optiCLOUD, que vous trouvez dans l’onglet Favoris.
+- Dans l’onglet Favoris, choisissez un autre Dashboard du projet comme Dashboard par défaut.
+
+### Italiano
+
+- Novità della versione 1.1.0: crea un nuovo dispositivo. L’app crea anche un Dashboard in optiCLOUD, che trovi nella scheda Preferiti.
+- Nella scheda Preferiti scegli un altro Dashboard del progetto come Dashboard predefinito.
+
+### Español
+
+- Novedad de la versión 1.1.0: crea un nuevo dispositivo. La app crea además un Dashboard para él en optiCLOUD, que encuentras en la pestaña Favoritos.
+- En la pestaña Favoritos, elige otro Dashboard del proyecto como Dashboard predeterminado.
+
 ## What to test – version 1.0.0
 
 ### English

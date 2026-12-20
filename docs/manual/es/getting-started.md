@@ -55,12 +55,12 @@ A partir de ahora, la pestaña **Live** muestra los valores medidos, y en optiCL
 
 Con **Detener envío** dejas de enviar.
 
-## Las tres pestañas
+## Las cuatro pestañas
 
 | Pestaña | Contenido |
 |---|---|
 | **Live** | Iniciar y detener el envío, los valores actuales |
-| **Favoritos** | Abrir páginas de optiCLOUD en Safari (consulta [Favoritos](favorites.md)) |
+| **Favoritos** | Abrir páginas de optiCLOUD en la app, con la sesión ya iniciada (consulta [Favoritos](favorites.md)) |
 | **Diagnóstico** | Registro, cola sin conexión, enviar valores de prueba (consulta [Diagnóstico](diagnosis.md)) |
 | **Ajustes** | Dispositivo, Conexión, Envío, Sensores, Volumen de datos, Cuenta, Acerca de |
 
