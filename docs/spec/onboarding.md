@@ -4,6 +4,8 @@
 
 On 2026-12-20 the registration changed: it needs the accepted version of the terms of use, answers the same for a new and an existing address, and can be switched off on the server; deleting the account is new. This page describes the changed interfaces, read from the optiCLOUD source. Both apps follow them. On 2026-12-20 the registration with the terms, a change of the terms in between, the automatic setup, and deleting a tenant passed on Android in the emulator against a simulated server. On the same day an administrator switched creating accounts on on the test server and stored the [terms of use](terms-free-accounts.md) in English and German. The server answers in English for French, Spanish, and Italian. In the evening the Android app on a phone signed up there with a Gmail address: it read and showed the terms, the server accepted the registration, and the app showed [Waiting for activation](#waiting-for-activation). The server logged the activation e-mail as sent, but it did not arrive, not even in the spam folder (see open point 1). The activation, the first sign-in with the automatic setup, and deleting the account are therefore not yet tested against an optiCLOUD server.
 
+On 2026-12-22 the test server got three more changes, read from the optiCLOUD source on the same day: a request whether creating accounts is switched on, a request to [send the activation e-mail again](#sending-the-e-mail-again), and a marker in the answer to a registration with terms that changed in between. The Android app follows them. Against the test server on 2026-12-22: it reported creating accounts as switched on, and a registration with an old version of the terms got status 400 with the marker. Sending the e-mail again got status 503 without a body, also without the app, so that a new link and the wait of 60 seconds are not yet tested against an optiCLOUD server.
+
 A new user should see values of their own phone in optiCLOUD within a few minutes. There are two kinds of new users:
 
 - **Customers** already have a tenant and an account. They sign in as described in [sign-in.md](sign-in.md).
@@ -46,7 +48,8 @@ Each e-mail address can have only one account. If a user with this address exist
 | Answer | What the app does |
 | --- | --- |
 | 2xx (202 without a body) | Shows [Waiting for activation](#waiting-for-activation) |
-| 400 | Reads the terms again. If their version changed, it shows that they changed and the user accepts them again; otherwise it says that the server did not accept the address |
+| 400 with `"details": "TERMS_VERSION_MISMATCH"` | The terms changed or were removed since the form read them. The app reads them again, clears the consent, says that they changed, and the user accepts them again; the input stays. If the server no longer has terms, see [Terms of use](#terms-of-use) |
+| Other 400 | Says that the server did not accept the address. An older server answers a changed version of the terms with a 400 without `details`; so the app also reads the terms again here, and if their version changed, it acts as above |
 | 404 | Says that new accounts cannot be created on this server at the moment: creating accounts is switched off |
 | `errorCode` 33 | Says that there were too many new accounts from this network and that the user tries again later |
 | No network, 5xx | Says that optiCLOUD cannot be reached; the form keeps its content |
@@ -71,11 +74,36 @@ GET /api/noauth/policy-template?type=FREE_ACCOUNT&lang=<language>
 The app says that it has sent an e-mail to the address, that the user sets the password there, and that they then come back to the app. It adds that no e-mail comes if an account with this address exists, and that the user then signs in with it. It offers:
 
 - **Sign in**: the sign-in with the e-mail address filled in.
+- **Send the e-mail again**: see [Sending the e-mail again](#sending-the-e-mail-again).
 - **Wrong address**: back to the form, with the input kept.
 
 The app keeps the e-mail address and the first name until the first sign-in, so that the sign-in can be filled in and the device can be named after it also after a restart of the app.
 
 The activation happens in the web application. The app does not receive the password or a session from it.
+
+### Sending the e-mail again
+
+A user whose e-mail did not arrive asks for it again; the app does not send the registration a second time. The request needs no sign-in and only the address, in lower case and without white space around it:
+
+```
+POST /api/noauth/registration/resend
+{ "email": "anna@example.com" }
+```
+
+The server sends a new link only for an account created by the registration that is not yet activated and not yet expired. The new link expires when the account would expire anyway, 7 days after the registration; links sent before stay valid. The server answers the same whether it sent an e-mail or not, so that nobody can find out who has an account. It lets an address ask for an e-mail at most once a minute, counting the e-mail of the registration, and limits the requests per address and per network.
+
+| Answer | What the app does |
+| --- | --- |
+| 2xx (202 without a body) | Says that, if the address has an account waiting for activation, a new e-mail is on its way, and waits 60 seconds before it offers the request again |
+| 400 | Says that the server did not accept the address; the user goes back to the form to correct it |
+| 404 | Says that new accounts cannot be created on this server at the moment, and does not offer the request any more |
+| 429 | Says that there were too many requests and that the user tries again later |
+| 503 and other 5xx | Says that the server reported an error; the user can try again. 503 means that the server cannot build a trustworthy link, a fault of its setup |
+| No network | Says that optiCLOUD cannot be reached; the user can try again |
+
+The 60 seconds also start when the registration was accepted, because the server sent the first e-mail then. The wait lasts while the screen is open; it does not need to survive a restart of the app, because the server enforces it anyway.
+
+A user who comes back later, for example after a restart of the app, finds the request on the form of "Try optiCLOUD" as well ("Already registered? Send the e-mail again"). It uses the address in the form. When the server has taken the request, the app goes on to [Waiting for activation](#waiting-for-activation) with the note that a new e-mail is on its way and with the wait of 60 seconds; otherwise the form stays open with the message, so that the address can be corrected. If the app does not keep the address and the first name of a registration for this address, for example after it was installed again, and the form has both names, it keeps them now, so that the first sign-in sets up the device as after a registration.
 
 ## Automatic setup
 
@@ -186,6 +214,6 @@ Solved in optiCLOUD, as read from the source on 2026-12-20, and not yet on the p
 
 1. **Delivery of the e-mails (blocker).** Newcomers activate their account with the link in an e-mail, so it must reach the common free mail services. On 2026-12-16 it did not reach a Gmail address, not even its spam folder. Since then the sender domain publishes SPF and DMARC. On 2026-12-20 the e-mail of a registration on the test server again did not reach a Gmail address, while a test e-mail from the same server reached an address of optiMEAS; the cause is not yet confirmed. Needed: a test with Gmail, Outlook.com, and iCloud Mail. The same applies to the e-mails for resetting a password and for confirmation codes.
 2. **The text of the terms of use (blocker).** The text is [terms-free-accounts.md](terms-free-accounts.md), a draft that is stored on the test server since 2026-12-20 and that a lawyer still has to review. The server has it in English and German and answers in English for the other languages of the app. The privacy policy of optiMEAS still says that accounts cannot be created or deleted in the app; it has to change as well.
-3. **Sending the activation e-mail again.** optiCLOUD has no interface for it. A user whose e-mail got lost can register again only after the account that was not activated is deleted, 7 days later, or after an administrator of the server deletes it.
+3. ~~**Sending the activation e-mail again.**~~ Solved on the test server on 2026-12-22, see [Sending the e-mail again](#sending-the-e-mail-again); not yet on the production server.
 4. **Returning to the app** after the activation, for example with a link that opens the app; for now the user switches back by hand.
 5. **News of a sign-up.** optiMEAS learns about every new account created by "Try optiCLOUD" by e-mail to its info addresses in Switzerland and Germany. Not yet confirmed.

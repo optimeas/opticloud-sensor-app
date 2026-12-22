@@ -1,5 +1,6 @@
 package com.optimeas.opticloudsensor.signin
 
+import android.os.SystemClock
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -46,8 +47,16 @@ sealed interface Step {
     /** "Try optiCLOUD": creating an account (see `docs/spec/onboarding.md`). */
     data object Register : Step
 
-    /** The note to activate the account from the e-mail. */
-    data class Activation(val email: String) : Step
+    /**
+     * The note to activate the account from the e-mail. The e-mail can be asked for again from [resendAt] on, a time of
+     * [android.os.SystemClock.elapsedRealtime]; [resent] says that it was, [resendOffered] that the server allows it.
+     */
+    data class Activation(
+        val email: String,
+        val resendAt: Long = 0,
+        val resent: Boolean = false,
+        val resendOffered: Boolean = true,
+    ) : Step
 
     data class Tenants(val roles: List<Role>) : Step
 
@@ -111,7 +120,10 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
         go(Step.Register)
         step {
             val address = ServerAddress.parse(addressText) ?: return@step
-            val terms = app.registrationClient(address).freeAccountTerms(language)
+            val client = app.registrationClient(address)
+            // An older server does not know whether it is switched on (null); its terms of use tell then.
+            if (client.registrationEnabled() == false) throw OptiCloudException.RegistrationUnavailable()
+            val terms = client.freeAccountTerms(language)
             _state.update { it.copy(terms = terms) }
         }
     }
@@ -132,19 +144,77 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
             val client = app.registrationClient(address)
             try {
                 client.register(account, accepted)
+            } catch (e: OptiCloudException.TermsChanged) {
+                termsChanged(client.freeAccountTerms(language))
+                return@step
             } catch (e: OptiCloudException.RegistrationRefused) {
-                // The server refuses an old version of the terms like a wrong address; only the version tells.
+                // An older server refuses an old version of the terms like a wrong address; only the version tells.
                 val current = client.freeAccountTerms(language)
                 if (current.version == accepted.version) throw e
-                _state.update { it.copy(terms = current) }
-                show(UserMessage(R.string.error_terms_changed))
+                termsChanged(current)
                 return@step
             }
             app.pendingAccount = account.pending
             _state.update { it.copy(form = form.copy(email = account.email)) }
-            go(Step.Activation(account.email))
+            // The server sent the first e-mail just now and allows the next one after a minute.
+            go(Step.Activation(account.email, resendAt = SystemClock.elapsedRealtime() + RESEND_WAIT_MILLIS))
         }
     }
+
+    /** The user accepts the [current] terms again; the form keeps its input. */
+    private fun termsChanged(current: FreeAccountTerms) {
+        _state.update { it.copy(terms = current) }
+        show(UserMessage(R.string.error_terms_changed))
+    }
+
+    /**
+     * From the form of "Try optiCLOUD": the account was created before, and its e-mail is asked for again (see
+     * `docs/spec/onboarding.md`, Sending the e-mail again).
+     */
+    fun resendFromForm(form: AccountForm) {
+        _state.update { it.copy(form = form) }
+        val email = form.email.trim().lowercase()
+        if (NewAccount.of(email, "-", "-") == null) return show(UserMessage(R.string.error_email_refused))
+        step {
+            // The form stays open until the server has taken the request, so that the user can correct the input.
+            if (!requestResend(email)) return@step
+            // After a new installation the app no longer knows the account; with the names filled in it sets it up
+            // at the first sign-in as after a registration.
+            if (app.pendingAccount?.isFor(email) != true) {
+                NewAccount.of(email, form.firstName, form.lastName)?.let { app.pendingAccount = it.pending }
+            }
+            _state.update { it.copy(form = form.copy(email = email)) }
+            go(Step.Activation(email, resendAt = SystemClock.elapsedRealtime() + RESEND_WAIT_MILLIS, resent = true))
+        }
+    }
+
+    /** Asks the server to send the activation e-mail again. */
+    fun resendActivation() {
+        val current = _state.value.step as? Step.Activation ?: return
+        if (!current.resendOffered || SystemClock.elapsedRealtime() < current.resendAt) return
+        step {
+            try {
+                if (!requestResend(current.email)) return@step
+            } catch (e: OptiCloudException.RegistrationUnavailable) {
+                updateActivation { it.copy(resendOffered = false) }
+                throw e
+            }
+            updateActivation { it.copy(resent = true, resendAt = SystemClock.elapsedRealtime() + RESEND_WAIT_MILLIS) }
+        }
+    }
+
+    /** Sends the request for the activation e-mail; false when the address of the server is not usable. */
+    private suspend fun requestResend(email: String): Boolean {
+        val address = ServerAddress.parse(_state.value.form.address)?.takeIf(Trial::isOffered) ?: run {
+            show(UserMessage(R.string.error_address))
+            return false
+        }
+        app.registrationClient(address).resendActivation(email)
+        return true
+    }
+
+    private fun updateActivation(change: (Step.Activation) -> Step.Activation) =
+        _state.update { state -> (state.step as? Step.Activation)?.let { state.copy(step = change(it)) } ?: state }
 
     /** To the sign-in, with the e-mail address of the new account filled in. */
     fun signInAfterRegistration() = go(Step.Credentials)
@@ -384,6 +454,7 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
         is IOException -> UserMessage(R.string.error_network, e.message)
         is OptiCloudException.RegistrationUnavailable -> UserMessage(R.string.error_sign_up_unavailable)
         is OptiCloudException.RegistrationRefused -> UserMessage(R.string.error_email_refused, e.serverMessage)
+        is OptiCloudException.TooManyRequests -> UserMessage(R.string.error_too_many_resends, e.serverMessage)
         is OptiCloudException.NotSignedIn -> sessionExpired(null)
         is OptiCloudException.UnexpectedAnswer -> UserMessage(R.string.error_unexpected, e.detail)
         is OptiCloudException.Api -> {
@@ -426,4 +497,9 @@ class SignInViewModel(private val app: AppModel) : ViewModel() {
 
     private fun invalidMessage(): Int =
         if (_state.value.step is Step.Devices) R.string.error_device_name else R.string.error_invalid
+
+    private companion object {
+        /** The server sends an address at most one activation e-mail a minute. */
+        const val RESEND_WAIT_MILLIS = 60_000L
+    }
 }

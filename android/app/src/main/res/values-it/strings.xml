@@ -346,6 +346,7 @@
     <string name="change_improved">Migliorato</string>
     <string name="change_fixed">Corretto</string>
     <string name="change_1_0_1_speed">Niente più velocità e rotta errate da fermi: entrambe vengono inviate solo se la posizione è precisa entro 20 m.</string>
+    <string name="change_1_0_2_resend_activation">“Prova optiCLOUD”: inviare di nuovo l’e-mail di attivazione, anche più tardi dal modulo.</string>
     <string name="change_1_0_1_delete_account">Eliminare nelle impostazioni un account creato con “Prova optiCLOUD”.</string>
     <string name="change_1_0_0_sign_in">Accesso a optiCLOUD e scelta del dispositivo di questo telefono.</string>
     <string name="change_1_0_0_trial">Provare optiCLOUD senza account: l’app ne crea uno con un tuo tenant e configura un dispositivo e un Dashboard.</string>
@@ -391,4 +392,9 @@
     <string name="error_too_many_sign_ups">Troppi nuovi account dalla tua rete. Riprova più tardi.</string>
     <string name="error_email_refused">Il server non ha accettato l’indirizzo e-mail.</string>
     <string name="activation_wrong_address">Indirizzo sbagliato</string>
+    <string name="activation_resend">Invia di nuovo l’e-mail</string>
+    <string name="activation_resend_wait">Invia di nuovo l’e-mail (%1$d s)</string>
+    <string name="activation_resent">Se %1$s ha un account in attesa di attivazione, è in arrivo una nuova e-mail.</string>
+    <string name="trial_resend">Già registrato? Invia di nuovo l’e-mail</string>
+    <string name="error_too_many_resends">Troppe richieste. Riprova più tardi.</string>
 </resources>

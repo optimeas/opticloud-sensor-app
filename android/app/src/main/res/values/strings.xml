@@ -344,6 +344,7 @@
     <string name="change_improved">Improved</string>
     <string name="change_fixed">Fixed</string>
     <string name="change_1_0_1_speed">No more false speed and course while the phone is at rest: both are sent only when the position is accurate to 20 m or better.</string>
+    <string name="change_1_0_2_resend_activation">“Try optiCLOUD”: send the activation e-mail again, also later from the form.</string>
     <string name="change_1_0_1_delete_account">Delete an account created with “Try optiCLOUD” in Settings.</string>
     <string name="change_1_0_0_sign_in">Sign in to optiCLOUD and choose the device of this phone.</string>
     <string name="change_1_0_0_trial">Try optiCLOUD without an account: the app creates one with a tenant of your own and sets up a device and a dashboard.</string>
@@ -389,4 +390,9 @@
     <string name="error_too_many_sign_ups">Too many new accounts from your network. Please try again later.</string>
     <string name="error_email_refused">The server did not accept the e-mail address.</string>
     <string name="activation_wrong_address">Wrong address</string>
+    <string name="activation_resend">Send the e-mail again</string>
+    <string name="activation_resend_wait">Send the e-mail again (%1$d s)</string>
+    <string name="activation_resent">If %1$s has an account that is waiting for activation, a new e-mail is on its way.</string>
+    <string name="trial_resend">Already registered? Send the e-mail again</string>
+    <string name="error_too_many_resends">Too many requests. Please try again later.</string>
 </resources>

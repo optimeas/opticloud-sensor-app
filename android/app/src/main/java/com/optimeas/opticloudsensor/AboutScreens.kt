@@ -287,7 +287,8 @@ private fun HighlightRow(highlight: Highlight) {
 private fun VersionHistoryScreen(back: () -> Unit) {
     Page(stringResource(R.string.version_history), back) { modifier ->
         LazyColumn(modifier.fillMaxSize()) {
-            for (release in ReleaseNotes.all) {
+            // A version whose changes are all in builds that offer "Try optiCLOUD" has none in the others.
+            for (release in ReleaseNotes.all.filter { it.changes.isNotEmpty() }) {
                 item {
                     Text(
                         releaseTitle(release),

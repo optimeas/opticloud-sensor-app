@@ -1,5 +1,6 @@
 package com.optimeas.opticloudsensor.signin
 
+import android.os.SystemClock
 import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
@@ -38,8 +39,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -64,6 +68,7 @@ import com.optimeas.opticloudsensor.core.api.Binding
 import com.optimeas.opticloudsensor.core.api.FreeAccountTerms
 import com.optimeas.opticloudsensor.core.api.NewAccount
 import com.optimeas.opticloudsensor.core.api.ServerAddress
+import kotlinx.coroutines.delay
 
 /** The flow of sign-in and device selection. [phoneName] is proposed as the name of a new device. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -98,7 +103,7 @@ fun SignInFlow(state: SignInState, phoneName: String, model: SignInViewModel) {
             when (step) {
                 Step.Credentials -> CredentialsStep(state.form, state.busy, model)
                 Step.Register -> RegisterStep(state.form, state.terms, state.busy, model)
-                is Step.Activation -> ActivationStep(step, model)
+                is Step.Activation -> ActivationStep(step, state.busy, model)
                 is Step.Tenants -> TenantStep(step, state.busy, model)
                 is Step.Code -> CodeStep(step, state.busy, model)
                 is Step.Projects -> ProjectStep(step, state.busy, model)
@@ -247,6 +252,13 @@ private fun RegisterStep(form: AccountForm, terms: FreeAccountTerms?, busy: Bool
         ) {
             Text(stringResource(R.string.trial_create))
         }
+        // A user who registered before and did not get the e-mail asks for it again instead of registering twice.
+        TextButton(
+            onClick = { model.resendFromForm(form.copy(email = email, firstName = firstName, lastName = lastName)) },
+            enabled = !busy && email.isNotBlank(),
+        ) {
+            Text(stringResource(R.string.trial_resend))
+        }
     }
     if (showTerms && terms != null) {
         AlertDialog(
@@ -264,7 +276,15 @@ private fun privacyPolicyUrl(language: String) =
 
 /** After creating an account: the user activates it from the e-mail and comes back to sign in. */
 @Composable
-private fun ActivationStep(step: Step.Activation, model: SignInViewModel) {
+private fun ActivationStep(step: Step.Activation, busy: Boolean, model: SignInViewModel) {
+    // The seconds until the e-mail can be asked for again, counted down on the screen.
+    var secondsLeft by remember(step.resendAt) { mutableLongStateOf(secondsUntil(step.resendAt)) }
+    LaunchedEffect(step.resendAt) {
+        while (secondsLeft > 0) {
+            delay(1_000)
+            secondsLeft = secondsUntil(step.resendAt)
+        }
+    }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(stringResource(R.string.activation_heading), style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(R.string.activation_text, step.email))
@@ -272,9 +292,21 @@ private fun ActivationStep(step: Step.Activation, model: SignInViewModel) {
             Text(stringResource(R.string.sign_in_button))
         }
         Hint(R.string.activation_no_email)
+        if (step.resent) Text(stringResource(R.string.activation_resent, step.email))
+        if (step.resendOffered) {
+            OutlinedButton(onClick = model::resendActivation, enabled = !busy && secondsLeft <= 0, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    if (secondsLeft > 0) stringResource(R.string.activation_resend_wait, secondsLeft.toInt())
+                    else stringResource(R.string.activation_resend),
+                )
+            }
+        }
         TextButton(onClick = model::back) { Text(stringResource(R.string.activation_wrong_address)) }
     }
 }
+
+/** Whole seconds from now until [time], a time of [SystemClock.elapsedRealtime]; 0 when it has passed. */
+private fun secondsUntil(time: Long): Long = ((time - SystemClock.elapsedRealtime() + 999) / 1_000).coerceAtLeast(0)
 
 @Composable
 private fun TenantStep(step: Step.Tenants, busy: Boolean, model: SignInViewModel) {
