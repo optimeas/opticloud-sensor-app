@@ -218,6 +218,60 @@ class OptiCloudClientTest {
     }
 
     @Test
+    fun registrationTellsChangedTermsByTheMarkerOfTheServer() = runTest {
+        val transport = FakeTransport()
+        val client = OptiCloudClient(address, transport = transport, nowMillis = { now })
+        val account = NewAccount.of("anna@example.com", "Anna", "Muster")!!
+        transport.on("POST", "/api/noauth/registration") {
+            HttpResponse(400, """{"status":400,"message":"The current terms of use must be accepted!","errorCode":31,"details":"TERMS_VERSION_MISMATCH"}""".toByteArray())
+        }
+        assertFailsWith<OptiCloudException.TermsChanged> { client.register(account, terms) }
+        // Details that are not this marker, or not a text, leave a refused registration.
+        transport.on("POST", "/api/noauth/registration") {
+            HttpResponse(400, """{"status":400,"message":"no","errorCode":31,"details":{"field":"email"}}""".toByteArray())
+        }
+        assertFailsWith<OptiCloudException.RegistrationRefused> { client.register(account, terms) }
+    }
+
+    @Test
+    fun whetherCreatingAccountsIsSwitchedOn() = runTest {
+        val transport = FakeTransport()
+        val client = OptiCloudClient(address, transport = transport, nowMillis = { now })
+        transport.on("GET", "/api/noauth/registration") { ok("""{"enabled":true}""") }
+        assertEquals(true, client.registrationEnabled())
+        assertNull(transport.requests.single().headers["X-Authorization"])
+        transport.on("GET", "/api/noauth/registration") { ok("""{"enabled":false}""") }
+        assertEquals(false, client.registrationEnabled())
+        // An older server does not know the request.
+        transport.on("GET", "/api/noauth/registration") { HttpResponse(404, ByteArray(0)) }
+        assertNull(client.registrationEnabled())
+        transport.on("GET", "/api/noauth/registration") { ok("""{}""") }
+        assertFailsWith<OptiCloudException.UnexpectedAnswer> { client.registrationEnabled() }
+        transport.on("GET", "/api/noauth/registration") { HttpResponse(503, ByteArray(0)) }
+        assertEquals(503, assertFailsWith<OptiCloudException.Api> { client.registrationEnabled() }.status)
+    }
+
+    @Test
+    fun resendingTheActivationEmail() = runTest {
+        val transport = FakeTransport()
+        val client = OptiCloudClient(address, transport = transport, nowMillis = { now })
+        val path = "/api/noauth/registration/resend"
+        transport.on("POST", path) { HttpResponse(202, ByteArray(0)) }
+        client.resendActivation(" Anna@Example.com ")
+        val request = transport.requests.single()
+        assertEquals("""{"email":"anna@example.com"}""", request.json().toString())
+        assertNull(request.headers["X-Authorization"])
+        transport.on("POST", path) { error(400, 31) }
+        assertFailsWith<OptiCloudException.RegistrationRefused> { client.resendActivation("anna@example.com") }
+        transport.on("POST", path) { HttpResponse(404, ByteArray(0)) }
+        assertFailsWith<OptiCloudException.RegistrationUnavailable> { client.resendActivation("anna@example.com") }
+        transport.on("POST", path) { HttpResponse(429, ByteArray(0)) }
+        assertFailsWith<OptiCloudException.TooManyRequests> { client.resendActivation("anna@example.com") }
+        transport.on("POST", path) { HttpResponse(503, ByteArray(0)) }
+        assertEquals(503, assertFailsWith<OptiCloudException.Api> { client.resendActivation("anna@example.com") }.status)
+    }
+
+    @Test
     fun termsOfUseOfFreeAccounts() = runTest {
         val transport = FakeTransport()
         val client = OptiCloudClient(address, transport = transport, nowMillis = { now })

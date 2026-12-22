@@ -154,7 +154,10 @@ enum class Binding {
  * answers write it as a name such as `UNAUTHORIZED`; the status comes from the HTTP response.
  */
 @Serializable
-data class ApiErrorBody(val message: String? = null, val errorCode: Int? = null)
+data class ApiErrorBody(val message: String? = null, val errorCode: Int? = null, val details: JsonElement? = null) {
+    /** `details` when it is a text, such as a marker that tells one kind of error from another. */
+    val detailsText: String? get() = (details as? JsonPrimitive)?.takeIf { it.isString }?.content
+}
 
 /** A dashboard of a project (see `docs/spec/favorites.md`, Favorites on this phone). */
 @Serializable

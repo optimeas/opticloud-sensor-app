@@ -15,7 +15,7 @@ import kotlinx.serialization.json.contentOrNull
 /** Errors of the REST interface. */
 sealed class OptiCloudException(message: String) : Exception(message) {
     /** The server answered with an error. [errorCode] decides what the app does (see `docs/spec/sign-in.md`, Errors). */
-    class Api(val status: Int, val errorCode: Int?, val serverMessage: String?, val path: String) :
+    class Api(val status: Int, val errorCode: Int?, val serverMessage: String?, val path: String, val details: String? = null) :
         OptiCloudException("HTTP $status at $path, errorCode $errorCode: $serverMessage")
 
     /**
@@ -29,6 +29,12 @@ sealed class OptiCloudException(message: String) : Exception(message) {
 
     /** The server did not accept the input of the registration: the e-mail address or the version of the terms of use. */
     class RegistrationRefused(val serverMessage: String?) : OptiCloudException("registration refused: $serverMessage")
+
+    /** The terms of use changed or were removed since the user accepted them; nothing was created. */
+    class TermsChanged : OptiCloudException("terms of use changed")
+
+    /** The server refused a request without sign-in because there were too many from this network or address. */
+    class TooManyRequests(val serverMessage: String?) : OptiCloudException("too many requests: $serverMessage")
 
     /** The password that confirms the deletion of the account is wrong. */
     class WrongPassword : OptiCloudException("wrong password")
@@ -112,6 +118,21 @@ class OptiCloudClient(
     }
 
     /**
+     * Whether the server lets people create accounts. Null when the server does not know the request (an older
+     * server); the terms of use then tell. Needs no sign-in.
+     */
+    suspend fun registrationEnabled(): Boolean? {
+        val answer = try {
+            send("GET", "/api/noauth/registration", JsonObject.serializer())
+        } catch (e: OptiCloudException.Api) {
+            if (e.status == 404) return null
+            throw e
+        }
+        val enabled = answer["enabled"] as? JsonPrimitive ?: throw OptiCloudException.UnexpectedAnswer("registration without enabled")
+        return enabled.contentOrNull?.toBooleanStrictOrNull() ?: throw OptiCloudException.UnexpectedAnswer("enabled is not a boolean")
+    }
+
+    /**
      * Creates a tenant and a user in it, who accepted [terms] and gets an e-mail to activate the account (see
      * `docs/spec/onboarding.md`, Creating an account). The server does not tell when the address already has an
      * account. Needs no sign-in.
@@ -128,9 +149,28 @@ class OptiCloudClient(
                 ),
             )
         } catch (e: OptiCloudException.Api) {
+            throw when {
+                e.status == 400 && e.details == TERMS_VERSION_MISMATCH -> OptiCloudException.TermsChanged()
+                e.status == 400 -> OptiCloudException.RegistrationRefused(e.serverMessage)
+                e.status == 404 -> OptiCloudException.RegistrationUnavailable()
+                else -> e
+            }
+        }
+    }
+
+    /**
+     * Asks the server to send the activation e-mail of an account created by the registration again (see
+     * `docs/spec/onboarding.md`, Sending the e-mail again). The server answers the same whether it sent one or not.
+     * Needs no sign-in.
+     */
+    suspend fun resendActivation(email: String) {
+        try {
+            send<Unit>("POST", "/api/noauth/registration/resend", null, body = obj("email" to email.trim().lowercase()))
+        } catch (e: OptiCloudException.Api) {
             throw when (e.status) {
                 400 -> OptiCloudException.RegistrationRefused(e.serverMessage)
                 404 -> OptiCloudException.RegistrationUnavailable()
+                429 -> OptiCloudException.TooManyRequests(e.serverMessage)
                 else -> e
             }
         }
@@ -391,7 +431,7 @@ class OptiCloudClient(
         val text = response.body.toString(Charsets.UTF_8)
         if (response.status !in 200..299) {
             val error = runCatching { json.decodeFromString(ApiErrorBody.serializer(), text) }.getOrNull()
-            throw OptiCloudException.Api(response.status, error?.errorCode, error?.message, path)
+            throw OptiCloudException.Api(response.status, error?.errorCode, error?.message, path, error?.detailsText)
         }
         if (answer == null) return Unit as T
         return try {
@@ -417,6 +457,9 @@ class OptiCloudClient(
 
         /** The type of the terms of use for free accounts. */
         private const val FREE_ACCOUNT = "FREE_ACCOUNT"
+
+        /** The `details` of the answer to a registration whose terms of use are no longer the current ones. */
+        private const val TERMS_VERSION_MISMATCH = "TERMS_VERSION_MISMATCH"
 
         private val json = Json { ignoreUnknownKeys = true }
     }

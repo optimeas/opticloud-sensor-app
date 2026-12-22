@@ -39,6 +39,14 @@ object ReleaseNotes {
 
     val all = listOf(
         Release(
+            version = "1.0.2",
+            date = LocalDate.of(2026, 12, 22),
+            changes = listOfNotNull(
+                // Only in the builds that offer "Try optiCLOUD".
+                Change(Change.Kind.NEW, R.string.change_1_0_2_resend_activation).takeIf { Trial.isOffered(ServerAddress.OFFICIAL) },
+            ),
+        ),
+        Release(
             version = "1.0.1",
             date = LocalDate.of(2026, 12, 20),
             changes = listOf(

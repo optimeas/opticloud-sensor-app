@@ -346,6 +346,7 @@
     <string name="change_improved">Mejorado</string>
     <string name="change_fixed">Corregido</string>
     <string name="change_1_0_1_speed">Sin velocidad ni rumbo erróneos en reposo: ambos se envían solo si la posición tiene una precisión de 20 m o mejor.</string>
+    <string name="change_1_0_2_resend_activation">«Probar optiCLOUD»: enviar de nuevo el correo de activación, también más tarde desde el formulario.</string>
     <string name="change_1_0_1_delete_account">Eliminar en los ajustes una cuenta creada con «Probar optiCLOUD».</string>
     <string name="change_1_0_0_sign_in">Inicio de sesión en optiCLOUD y elección del dispositivo de este teléfono.</string>
     <string name="change_1_0_0_trial">Probar optiCLOUD sin cuenta: la app crea una con un Tenant propio y configura un dispositivo y un Dashboard.</string>
@@ -391,4 +392,9 @@
     <string name="error_too_many_sign_ups">Demasiadas cuentas nuevas desde tu red. Vuelve a intentarlo más tarde.</string>
     <string name="error_email_refused">El servidor no ha aceptado la dirección de correo electrónico.</string>
     <string name="activation_wrong_address">Dirección incorrecta</string>
+    <string name="activation_resend">Enviar el correo de nuevo</string>
+    <string name="activation_resend_wait">Enviar el correo de nuevo (%1$d s)</string>
+    <string name="activation_resent">Si %1$s tiene una cuenta pendiente de activación, hay un nuevo correo en camino.</string>
+    <string name="trial_resend">¿Ya te has registrado? Envía el correo de nuevo</string>
+    <string name="error_too_many_resends">Demasiadas solicitudes. Inténtalo de nuevo más tarde.</string>
 </resources>
